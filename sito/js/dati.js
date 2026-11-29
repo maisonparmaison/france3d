@@ -1,4 +1,5 @@
 // Carrega geo + comuni + snapshot e monta o modelo usado pelo site.
+import { TERRENO } from './terreno-versao.js';
 import { livelloDi } from './regole.js';
 
 // baixa com até 3 tentativas (rede de celular cai no meio) e marca em window.__fasi o que já chegou (diagnóstico do index.html)
@@ -31,7 +32,7 @@ export async function carregar(versao, demo = false) {
     // ?demo=1: dados fictícios (nomes com hífen, que não existem no Instagram)
     baixar(`data/${demo ? 'demo/' : ''}snapshot.json?t=${Date.now()}`, 'json', 'snapshot'),
     baixar(`data/rilievo.bin${v}`, 'arrayBuffer', 'rilievo'),
-    imagem(`data/terreno.png${v}`),
+    imagem(`data/${TERRENO}`),   // nome pelo conteúdo: a CDN da Hostinger ignora ?v= em PNG
     // patrocínios de Natal (opcional): { sponsor: {id}, negozi: [id], avvento: {"AAAA-MM-DD": id}, bonus }
     fetch(`data/natale.json?t=${Date.now()}`).then(r => (r.ok ? r.json() : {})).catch(() => ({})),
   ]);

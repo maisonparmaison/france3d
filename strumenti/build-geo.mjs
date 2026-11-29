@@ -293,6 +293,18 @@ for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
 }
 gravarPNG(path.join(SAIDA, 'terreno.png'), W, H, rgb);
 log(`terreno.png ${(fs.statSync(path.join(SAIDA, 'terreno.png')).size / 1e6).toFixed(1)} MB`);
+// 29/11: a CDN da Hostinger guarda PNG por 24 h e IGNORA "?v=" → mapa novo não chegava. O site carrega uma cópia com
+// nome pelo conteúdo (terreno-<hash>.png), escrito em sito/js/terreno-versao.js (JS não fica na CDN).
+// terreno.png continua (gravadores de reels).
+{
+  const { createHash } = await import('node:crypto');
+  const buf = fs.readFileSync(path.join(SAIDA, 'terreno.png'));
+  const nome = `terreno-${createHash('md5').update(buf).digest('hex').slice(0, 10)}.png`;
+  for (const f of fs.readdirSync(SAIDA)) if (/^terreno-[0-9a-f]+\.png$/.test(f) && f !== nome) fs.unlinkSync(path.join(SAIDA, f));
+  fs.writeFileSync(path.join(SAIDA, nome), buf);
+  fs.writeFileSync(path.join(RAIZ, 'sito', 'js', 'terreno-versao.js'), `// gerado por strumenti/build-geo.mjs: nome da textura pelo conteúdo (a CDN ignora ?v=)\nexport const TERRENO = '${nome}';\n`);
+  log(`site usa ${nome}`);
+}
 
 // ---------- 5. grade de altitude para a malha ----------
 const GW = Math.round((BBOX.x1 - BBOX.x0) / 2.5) + 1, GH = Math.round((BBOX.z1 - BBOX.z0) / 2.5) + 1;

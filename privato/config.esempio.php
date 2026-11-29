@@ -14,3 +14,5 @@ define('BREVO_API_KEY', '');   // opcional (só se usar Brevo para e-mails)
 define('STRIPE_WEBHOOK_SECRET', '');
 // e-mail que recebe aviso de pagamento / pedido novo (pode ser o seu pessoal)
 define('EMAIL_AVVISI', '');
+// robô a cada 10 min (privato/disparo-robo.php, cron da Hostinger): token fine-grained SÓ do repo france3d, "Actions: Read and write"
+define('GITHUB_DISPARO_TOKEN', '');
