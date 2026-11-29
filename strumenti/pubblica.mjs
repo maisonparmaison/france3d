@@ -37,8 +37,9 @@ export function curl(cfg, args, inseguro = false) {
     const r = spawnSync(CURL, [...base, ...args], { input: `user = ${aspas(`${cfg.utente}:${cfg.password}`)}\n`, encoding: 'utf8', maxBuffer: 1 << 24 });
     const linhas = (r.stderr ?? '').split(/\r?\n/).filter(l => l.trim() && !/insecure option/i.test(l));
     res = { ok: r.status === 0, codigo: r.status, saida: r.stdout ?? '', erro: linhas.join(' | ').trim() };
-    // não insiste em erro de certificado (tratado por quem chama) nem em senha errada (67)
-    if (res.ok || [35, 51, 60, 67].includes(r.status)) break;
+    // não insiste em erro de certificado (tratado por quem chama), senha errada (67) nem arquivo/pasta que não existe
+    // no servidor (78, 9): antes do 1º jogador o robô perdia ~5 min por rodada esperando arquivos que ainda não existem
+    if (res.ok || [9, 35, 51, 60, 67, 78].includes(r.status)) break;
     espera(5000 * (t + 1));
   }
   return res;

@@ -21,8 +21,8 @@ Comandos (depois de mudar algo, rode "node strumenti/aggiorna.mjs --senza-instag
   correggi "<texto>" <comune>            ensina: esse texto = esse comune (nome, "Nome (SIGLA)" ou código ISTAT)
   assegna <conta> <comune>               define a cidade de uma conta
   blocca <conta> | sblocca <conta>       esconde/mostra a casa de uma conta
-  storia <conta> ["AAAA-MM-GG HH:MM"]    credita uma story manualmente (hora de Roma; padrão: agora)
-  doppi "<início>" "<fim>" [storia|tutto]  pontos em dobro (hora de Roma, ex.: "2026-11-08 10:00")
+  storia <conta> ["AAAA-MM-GG HH:MM"]    credita uma story manualmente (hora de Paris; padrão: agora)
+  doppi "<início>" "<fim>" [storia|tutto]  pontos em dobro (hora de Paris, ex.: "2026-11-08 10:00")
   doppi lista | doppi limpa
 
   Lojas e outdoors (pedidos feitos em negozio.html):
@@ -58,7 +58,7 @@ function comune(arg) {
 }
 const horaRoma = s => {
   const m = s?.match(/^(\d{4})-(\d{2})-(\d{2})[ T](\d{2}):(\d{2})$/);
-  if (!m) throw new Error(`Data inválida "${s}". Use "AAAA-MM-GG HH:MM" (hora de Roma).`);
+  if (!m) throw new Error(`Data inválida "${s}". Use "AAAA-MM-GG HH:MM" (hora de Paris).`);
   return new Date(daRoma(+m[1], +m[2], +m[3], +m[4], +m[5])).toISOString();
 };
 
@@ -125,7 +125,7 @@ try {
       if (!['storia', 'tutto'].includes(d.tipi[0])) throw new Error('tipo deve ser "storia" ou "tutto"');
       l.push(d);
       gravar(arq, l);
-      console.log(`ok: pontos em dobro (${d.tipi[0]}) de ${args[0]} a ${args[1]} (hora de Roma)`);
+      console.log(`ok: pontos em dobro (${d.tipi[0]}) de ${args[0]} a ${args[1]} (hora de Paris)`);
       break;
     }
     case 'negozi': case 'vedi': case 'approva': case 'rifiuta': {

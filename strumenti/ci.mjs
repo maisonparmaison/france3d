@@ -51,7 +51,7 @@ try {
     const u = new URL(env('STORIE_URL'));
     const r = await fetch(`${u.origin}/api/recupero.php?chiave=${encodeURIComponent(u.searchParams.get('chiave') ?? '')}`);
     const j = await r.json();
-    console.log(`recuperação de carrinho: ${j.inviati} e-mail(s) enviado(s) (${j.ora_roma}h em Roma)`);
+    console.log(`recuperação de carrinho: ${j.inviati} e-mail(s) enviado(s) (${j.ora_roma}h em Paris)`);
   } catch (e) { console.log(`recuperação de carrinho falhou: ${e.message}`); }
 
   // token renovado nesta execução: guarda no servidor para as próximas
