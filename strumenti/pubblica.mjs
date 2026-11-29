@@ -112,7 +112,9 @@ export function pubblicare({ tutto = false, privato = false, config = false, log
     // data/decori.json é escrito no servidor pelo webhook da Stripe: nunca sobrescrever com a cópia do PC
     // data/proprieta.json (ville e castelli comprados com crediti) é escrito pelo api/conto.php: idem
     // data/natale.json (Noël sur la carte) é escrito pelo webhook da Stripe ao pagar: idem (ajustes à mão: strumenti/natale.mjs)
-    const todos = listarPasta(path.join(RAIZ, 'sito'), '', rel => rel.startsWith('video') || rel.startsWith('data/demo') || rel === 'data/decori.json' || rel === 'data/proprieta.json' || rel === 'data/natale.json').map(a => ({ local: path.join(RAIZ, 'sito', a.nome), remoto: ftp.web + a.nome }));
+    // data/snapshot.json + versao.txt são do robô do GitHub (a cada 10 min): o --tutto mandava a cópia VELHA do PC por cima
+    // (29/11: site mostrava "mis à jour le 27 novembre"; com jogadores, casas sumiriam até a próxima rodada)
+    const todos = listarPasta(path.join(RAIZ, 'sito'), '', rel => rel.startsWith('video') || rel.startsWith('data/demo') || rel === 'data/decori.json' || rel === 'data/proprieta.json' || rel === 'data/natale.json' || rel === 'data/snapshot.json' || rel === 'data/versao.txt').map(a => ({ local: path.join(RAIZ, 'sito', a.nome), remoto: ftp.web + a.nome }));
     arquivos = [...todos.filter(a => !a.remoto.includes('data/')), ...todos.filter(a => a.remoto.includes('data/') && !a.remoto.endsWith('versao.txt')), ...todos.filter(a => a.remoto.endsWith('versao.txt'))];
   } else {
     arquivos = ['data/snapshot.json', 'data/versao.txt'].map(n => ({ local: path.join(RAIZ, 'sito', n), remoto: ftp.web + n }));

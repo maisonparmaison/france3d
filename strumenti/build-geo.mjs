@@ -217,7 +217,31 @@ halo = borrar(borrar(halo, 7), 7);
 // 28/11: terra vizinha some no mar perto da borda do quadro (antes acabava num retângulo reto, visível nos reels);
 // relevo do vizinho também desce até 0 nessa faixa. A França (idRegiao) não é tocada.
 const BANDA = 50 / RES;   // 50 km
-const bordaF = i => { const x = i % W, y = (i / W) | 0, d = Math.min(x, W - 1 - x, y, H - 1 - y) / BANDA; return d >= 1 ? 1 : d * d * (3 - 2 * d); };
+const bordaQ = i => { const x = i % W, y = (i / W) | 0, d = Math.min(x, W - 1 - x, y, H - 1 - y) / BANDA; return d >= 1 ? 1 : d * d * (3 - 2 * d); };
+// 29/11: mesmo com a faixa acima, Inglaterra/Espanha/Suíça/Itália ainda acabavam em LINHA RETA na borda do quadro
+// (no site, de longe, aparecia um retângulo). Agora a terra vizinha (e a água rasa dela) some conforme se afasta
+// da França: inteira até VIZ_PERTO km da fronteira/costa francesa, vira mar em VIZ_LONGE km, curva suave no meio.
+// Distância = transformada de chanfro (2 passadas, pesos 1 e √2) a partir dos pixels da França.
+const VIZ_PERTO = 40 / RES, VIZ_LONGE = 110 / RES;
+const distFr = new Float32Array(W * H).fill(1e9);
+for (let i = 0; i < W * H; i++) if (idRegiao[i]) distFr[i] = 0;
+{
+  const D = Math.SQRT2;
+  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+    const i = y * W + x; let d = distFr[i];
+    if (x > 0) d = Math.min(d, distFr[i - 1] + 1);
+    if (y > 0) { d = Math.min(d, distFr[i - W] + 1); if (x > 0) d = Math.min(d, distFr[i - W - 1] + D); if (x < W - 1) d = Math.min(d, distFr[i - W + 1] + D); }
+    distFr[i] = d;
+  }
+  for (let y = H - 1; y >= 0; y--) for (let x = W - 1; x >= 0; x--) {
+    const i = y * W + x; let d = distFr[i];
+    if (x < W - 1) d = Math.min(d, distFr[i + 1] + 1);
+    if (y < H - 1) { d = Math.min(d, distFr[i + W] + 1); if (x < W - 1) d = Math.min(d, distFr[i + W + 1] + D); if (x > 0) d = Math.min(d, distFr[i + W - 1] + D); }
+    distFr[i] = d;
+  }
+}
+const longeF = i => { const t = (distFr[i] - VIZ_PERTO) / (VIZ_LONGE - VIZ_PERTO); if (t <= 0) return 1; if (t >= 1) return 0; const s = 1 - t; return s * s * (3 - 2 * s); };
+const bordaF = i => Math.min(bordaQ(i), longeF(i));
 for (let i = 0; i < W * H; i++) if (!idRegiao[i]) { const f = bordaF(i); if (f < 1) { alt[i] *= f; halo[i] *= f; } }
 
 // mesma cor de COR_MAR em sito/js/mappa.js (#8EBFD2)
