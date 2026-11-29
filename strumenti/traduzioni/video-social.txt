@@ -1,0 +1,107 @@
+@@ DE
+font-size:96px">GLI 8 SINDACI<br><span class="g">PIÙ FORTI</span><br>D'ITALIA 👑</div>
+@@ PARA
+font-size:90px">LES 8 MAIRES<br><span class="g">LES PLUS FORTS</span><br>DE FRANCE 👑</div>
+@@ FIM
+@@ DE
+<span class="pill">📊 punti di questa settimana · scorri ➡️</span>
+@@ PARA
+<span class="pill">📊 points de la semaine · fais défiler ➡️</span>
+@@ FIM
+@@ DE
+<div class="rank">${i}°</div>
+@@ PARA
+<div class="rank">${i === 1 ? '1er' : `${i}e`}</div>
+@@ FIM
+@@ DE
+🏛️ SINDACO DI<br>
+@@ PARA
+🏛️ MAIRE DE<br>
+@@ FIM
+@@ DE
+⭐ ${num(s.pts)} punti questa settimana</div></div>`);
+@@ PARA
+⭐ ${num(s.pts)} points cette semaine</div></div>`);
+@@ FIM
+@@ DE
+font-size:100px">LA TUA<br>CITTÀ<br><span class="g">NON C'È?</span></div>
+@@ PARA
+font-size:100px">TA<br>VILLE<br><span class="g">N'Y EST PAS ?</span></div>
+@@ FIM
+@@ DE
+💬 Commenta qui sotto<br>la tua città 👇<br><span style="color:#5B6475;font-size:38px">ricevi la tua casa 3D e domenica<br>puoi diventare sindaco</span></div>`);
+@@ PARA
+💬 Commente ta ville<br>juste en dessous 👇<br><span style="color:#5B6475;font-size:38px">tu reçois ta maison 3D et dimanche<br>tu peux devenir maire</span></div>`);
+@@ FIM
+@@ DE
+med = ['🥇', '🥈', '🥉', '4°', '5°'];
+@@ PARA
+med = ['🥇', '🥈', '🥉', '4e', '5e'];
+@@ FIM
+@@ DE
+font-size:92px">CHI SARÀ<br><span class="g">PRESIDENTE?</span> 👑</div>
+@@ PARA
+font-size:84px">QUI SERA<br><span class="g">PRÉSIDENT ?</span> 👑</div>
+@@ FIM
+@@ DE
+⏰ DOMENICA ORE 21 · SI VOTA</div>
+@@ PARA
+⏰ DIMANCHE 21 H · ON VOTE</div>
+@@ FIM
+@@ DE
+💬 Commenta la tua città → entri in gara</span>
+@@ PARA
+💬 Commente ta ville → tu entres dans la course</span>
+@@ FIM
+@@ DE
+    const L = D.luoghi.find(l => l.nome === 'Roma');
+@@ PARA
+    const L = D.luoghi.find(l => l.nome === 'Paris') ?? D.luoghi[0];
+@@ FIM
+@@ DE
+font-size:100px">🎄 NATALE<br>SULLA MAPPA</div>
+@@ PARA
+font-size:100px">🎄 NOËL<br>SUR LA CARTE</div>
+@@ FIM
+@@ DE
+<span class="g">TRA 2 GIORNI</span>
+@@ PARA
+<span class="g">DANS 2 JOURS</span>
+@@ FIM
+@@ DE
+🏪 Hai un negozio?<br>Calendario dell'Avvento: <span style="color:#D3252B">solo 24 posti</span><br><span style="font-size:38px;color:#5B6475">scrivi NATALE in direct ✉️</span></div>`);
+@@ PARA
+🏪 Tu as un commerce ?<br>Calendrier de l'Avent : <span style="color:#D3252B">24 places seulement</span><br><span style="font-size:38px;color:#5B6475">écris NOËL en message privé ✉️</span></div>`);
+@@ FIM
+@@ DE
+    const cm = D.commerci.find(c => /Vonde Monadi/.test(c.nome));
+@@ PARA
+    // commerce do dia: ?negozio=<id> na URL (padrão: o mais recente)
+    const qid = new URLSearchParams(location.search).get('negozio');
+    const cm = D.commerci.find(c => String(c.id) === qid) ?? D.commerci.at(-1);
+    if (!cm) throw new Error('nenhum commerce no snapshot');
+    const tp = tipoDi(cm.tipo);
+@@ FIM
+@@ DE
+font-size:84px">🏪 NEGOZIO<br><span class="g">DEL GIORNO</span></div>
+@@ PARA
+font-size:84px">🏪 COMMERCE<br><span class="g">DU JOUR</span></div>
+@@ FIM
+@@ DE
+<div style="font-size:54px;font-weight:900;color:#152033;line-height:1.1">Vonde Monadi's 🍺</div>
+        <div style="font-size:36px;font-weight:900;color:#5B6475;margin-top:6px">📍 Trivignano Udinese · pub friulano</div></div>
+@@ PARA
+<div style="font-size:54px;font-weight:900;color:#152033;line-height:1.1">${esc(cm.nome)} ${tp[1]}</div>
+        <div style="font-size:36px;font-weight:900;color:#5B6475;margin-top:6px">📍 ${esc(cm.luogo.nome)} · ${esc(tp[2].toLowerCase())}</div></div>
+@@ FIM
+@@ DE
+➕ Il tuo negozio sulla mappa · link in bio</span>
+@@ PARA
+➕ Ton commerce sur la carte · lien en bio</span>
+@@ FIM
+@@ DE
+import { $, ceu, esc, num } from './kit.js';
+@@ PARA
+import { $, ceu, esc, num } from './kit.js';
+import { tipoDi } from '../js/commerci.js';
+@@ FIM

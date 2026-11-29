@@ -1,0 +1,31 @@
+@@ DE
+const ESTR = { Roma: 'Rome', Milano: 'Milan', Napoli: 'Naples', Firenze: 'Florence', Venezia: 'Venice', Torino: 'Turin' };
+@@ PARA
+const ESTR = { Marseille: 'Marseilles', Lyon: 'Lyons', Dunkerque: 'Dunkirk', Paris: 'Paname' };
+@@ FIM
+@@ DE
+  const f = [`${n}`, `${n}, ${r}`, `Sono di ${n} (${sigla})`, `${n.toLowerCase()} ${r.toLowerCase()} 🔥`, `${n} ❤️`, `vivo a ${n}`, `${n} ${sigla}`][Math.floor(rnd() * 7)];
+  return f;
+}
+const ENCHE = ['🔥🔥', 'ci sono!', 'dai dai', 'bellissimo', 'forza!!', '😍', 'voglio la torre', 'eccomi', ''];
+@@ PARA
+  const f = [`${n}`, `${n}, ${r}`, `Je suis de ${n} (${sigla})`, `${n.toLowerCase()} ${sigla} 🔥`, `${n} ❤️`, `j'habite à ${n}`, `${n} ${sigla}`][Math.floor(rnd() * 7)];
+  return f;
+}
+const ENCHE = ['🔥🔥', 'présent !', 'allez allez', 'trop bien', 'allez !!', '😍', 'je veux le château', 'me voilà', ''];
+@@ FIM
+@@ DE
+caption: 'Commenta città e regione!'
+@@ PARA
+caption: 'Commente ta ville et ton département !'
+@@ FIM
+@@ DE
+Use "Nome (SIGLA)" ou o código ISTAT.
+@@ PARA
+Use "Nome (département)" ou o código INSEE.
+@@ FIM
+@@ DE
+      formato: 'italia-casa-per-casa/snapshot@1',
+@@ PARA
+      formato: 'france-maison-par-maison/snapshot@1',
+@@ FIM

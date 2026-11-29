@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<base href="../">
+<title>Registra reel rivali · Italia Casa per Casa</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900&display=block" rel="stylesheet">
+<script type="importmap">{ "imports": { "three": "./vendor/three.module.min.js", "three/addons/": "./vendor/addons/" } }</script>
+<style>
+  :root { --ink: #152033; --giallo: #FFC93C; --rosso: #E0473C; --verde: #2E9B55; --blu: #3FA9F5; --teal: #14B8A6; --coral: #E8553A; --grigio: #5B6475; --crema: #FFF6E6; }
+  html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: #8EBFD2; font-family: 'Nunito', sans-serif; }
+  #mappa { position: absolute; inset: 0; width: 1080px; height: 1920px; display: block; }
+  #velo { position: absolute; inset: 0; background: #fff; opacity: 0; pointer-events: none; }
+  .forte { color: #fff; font-weight: 900; -webkit-text-stroke: 16px var(--ink); paint-order: stroke fill; text-transform: uppercase; letter-spacing: 1px; }
+  .forte .g, .g { color: var(--giallo); }
+  .forte .t { color: #5EEAD4; }
+  #sott { position: absolute; left: 40px; right: 40px; top: 1330px; text-align: center; font-size: 92px; line-height: 1.1; }
+  #fisso { position: absolute; left: 50%; top: 1588px; transform: translateX(-50%); white-space: nowrap; background: rgba(255, 255, 255, .94); color: var(--ink); font-size: 36px; font-weight: 900; border: 4px solid var(--ink); border-radius: 999px; padding: 6px 26px; box-shadow: 0 5px 0 rgba(21,32,51,.25); }
+  .stamp { position: absolute; left: 0; right: 0; text-align: center; opacity: 0; line-height: 1.04; }
+  .el { position: absolute; opacity: 0; }
+  /* passo numerato */
+  #passo { left: 60px; top: 150px; width: 128px; height: 128px; border-radius: 50%; background: var(--giallo); border: 8px solid var(--ink); box-shadow: 0 8px 0 rgba(21,32,51,.3); font-size: 78px; font-weight: 900; color: var(--ink); display: flex; align-items: center; justify-content: center; z-index: 3; }
+  /* bio do Instagram */
+  #bio { left: 90px; right: 90px; top: 300px; background: #fff; border: 8px solid var(--ink); border-radius: 40px; padding: 28px 34px; box-shadow: 0 14px 0 rgba(21,32,51,.3); }
+  #bio .h { display: flex; align-items: center; gap: 26px; }
+  #bio .av { width: 150px; height: 150px; border-radius: 50%; background: linear-gradient(135deg, #FFC93C, #E0473C, #C13584); padding: 7px; box-sizing: border-box; flex: none; }
+  #bio .av span { display: flex; width: 100%; height: 100%; border-radius: 50%; background: #8EBFD2; border: 5px solid #fff; box-sizing: border-box; align-items: center; justify-content: center; font-size: 70px; }
+  #bio b { display: block; font-size: 50px; font-weight: 900; color: var(--ink); }
+  #bio small { display: block; font-size: 34px; font-weight: 800; color: var(--grigio); }
+  #bio .lk { display: inline-block; margin-top: 24px; font-size: 46px; font-weight: 900; color: #0B5FD3; background: #E6F0FF; border: 5px solid #0B5FD3; border-radius: 999px; padding: 8px 30px; }
+  /* barra delle schede (come nel sito) */
+  #barra { left: 40px; right: 40px; top: 820px; display: flex; gap: 6px; justify-content: center; background: #fff; border: 8px solid var(--ink); border-radius: 999px; padding: 12px; box-shadow: 0 10px 0 rgba(21,32,51,.3); }
+  #barra span { font-size: 42px; font-weight: 900; padding: 16px 20px; border-radius: 999px; color: var(--ink); white-space: nowrap; }
+  #barra .gi { background: linear-gradient(180deg, #2DD4BF, #0F9F8F); color: #fff; text-shadow: 0 2px 0 rgba(21,32,51,.35); }
+  #barra .ve { background: linear-gradient(180deg, #FF8A5C, #E8553A); color: #fff; text-shadow: 0 2px 0 rgba(21,32,51,.35); }
+  #barra .gi i { font-style: normal; display: inline-block; margin-left: 8px; background: var(--rosso); color: #fff; font-size: 24px; padding: 2px 12px; border-radius: 99px; vertical-align: 6px; }
+  /* pannello del gioco */
+  #tel { left: 80px; right: 80px; top: 200px; background: #fff; border: 9px solid var(--ink); border-radius: 46px; box-shadow: 0 16px 0 rgba(21,32,51,.3); padding: 34px 40px 40px; }
+  #tel h2 { margin: 0 0 6px; font-size: 62px; font-weight: 900; color: var(--ink); line-height: 1.1; }
+  #tel .sub { font-size: 34px; font-weight: 800; color: var(--grigio); }
+  .campo { display: flex; align-items: center; gap: 14px; border: 6px solid var(--ink); border-radius: 26px; padding: 14px 22px; margin-top: 22px; font-size: 52px; font-weight: 900; color: var(--ink); background: #fff; min-height: 64px; }
+  .campo span { color: var(--grigio); }
+  .campo .cur { display: inline-block; width: 5px; height: 56px; background: var(--ink); vertical-align: -8px; margin-left: 2px; }
+  .sug { margin-top: 14px; }
+  .sug div { background: var(--crema); border: 5px solid var(--ink); border-radius: 22px; padding: 14px 22px; margin-bottom: 12px; font-size: 44px; font-weight: 900; color: var(--ink); opacity: 0; }
+  .sug small { font-size: 32px; color: var(--grigio); margin-left: 8px; }
+  .sug div.on { background: #D5F7EF; border-color: var(--teal); }
+  .lbl { font-size: 38px; font-weight: 900; color: var(--ink); margin-top: 22px; }
+  .indizio { border: 6px solid var(--ink); border-radius: 26px; padding: 16px 24px; margin-top: 18px; font-size: 44px; font-weight: 800; color: var(--ink); line-height: 1.25; opacity: 0; }
+  .indizio small { display: block; color: #0E7490; font-size: 28px; font-weight: 900; letter-spacing: 3px; }
+  .altro { margin-top: 18px; border: 5px dashed var(--ink); border-radius: 26px; padding: 14px; text-align: center; font-size: 40px; font-weight: 900; color: var(--ink); }
+  .altro small { color: var(--grigio); }
+  .rispondi { margin-top: 20px; background: var(--verde); color: #fff; border: 6px solid var(--ink); border-radius: 999px; text-align: center; font-size: 50px; font-weight: 900; padding: 18px; opacity: .35; }
+  .meter { position: absolute; right: 36px; top: 30px; background: var(--giallo); border: 6px solid var(--ink); border-radius: 999px; padding: 6px 24px; font-size: 44px; font-weight: 900; color: var(--ink); }
+  .esito { text-align: center; }
+  .esito .big { font-size: 96px; font-weight: 900; color: var(--ink); }
+  .esito .c { font-size: 48px; font-weight: 800; color: var(--ink); margin-top: 6px; }
+  .esito .q { font-size: 110px; letter-spacing: 16px; margin: 16px 0; }
+  .esito .p { display: inline-block; background: #E8F6EC; border: 6px solid var(--verde); border-radius: 26px; padding: 14px 30px; font-size: 52px; font-weight: 900; color: var(--ink); }
+  .codice { text-align: center; }
+  .codice .k { display: inline-block; margin: 20px 0 6px; font-size: 104px; font-weight: 900; letter-spacing: 6px; color: var(--ink); background: #FFF1C9; border: 8px dashed var(--ink); border-radius: 30px; padding: 6px 34px; }
+  /* commento Instagram */
+  #ig { left: 80px; right: 80px; top: 780px; background: #fff; border: 8px solid var(--ink); border-radius: 40px; box-shadow: 0 14px 0 rgba(21,32,51,.3); padding: 24px 30px; }
+  #ig .post { display: flex; align-items: center; gap: 18px; font-size: 38px; font-weight: 900; color: var(--ink); }
+  #ig .post i { width: 74px; height: 74px; border-radius: 50%; background: #8EBFD2; display: flex; align-items: center; justify-content: center; font-style: normal; font-size: 40px; border: 4px solid var(--ink); }
+  #ig .cm { display: flex; align-items: center; gap: 16px; margin-top: 20px; font-size: 42px; font-weight: 800; color: var(--ink); opacity: 0; }
+  #ig .cm b { font-weight: 900; }
+  #ig .in { display: flex; align-items: center; gap: 14px; margin-top: 20px; border-top: 3px solid #DCE1E8; padding-top: 18px; font-size: 44px; font-weight: 800; color: var(--ink); }
+  #ig .in .tx { flex: 1; }
+  #ig .in em { font-style: normal; color: #0B5FD3; font-weight: 900; }
+  #collegato { left: 0; right: 0; top: 1180px; text-align: center; }
+  #collegato span { display: inline-block; background: #E8F6EC; border: 6px solid var(--verde); border-radius: 999px; padding: 10px 34px; font-size: 46px; font-weight: 900; color: var(--ink); box-shadow: 0 8px 0 rgba(21,32,51,.25); }
+  /* podio */
+  #podio { left: 70px; right: 70px; top: 420px; display: flex; align-items: flex-end; justify-content: center; gap: 22px; height: 760px; }
+  #podio > div { width: 280px; text-align: center; opacity: 0; }
+  #podio .m { font-size: 120px; line-height: 1; }
+  #podio .col { margin-top: 10px; border: 8px solid var(--ink); border-radius: 30px 30px 0 0; box-shadow: 0 12px 0 rgba(21,32,51,.3); display: flex; align-items: flex-start; justify-content: center; padding-top: 24px; font-size: 64px; font-weight: 900; color: var(--ink); }
+  #podio .pt { display: inline-block; margin-top: 16px; background: var(--giallo); border: 6px solid var(--ink); border-radius: 999px; padding: 6px 22px; font-size: 52px; font-weight: 900; color: var(--ink); opacity: 0; }
+  /* série */
+  #giorni { left: 60px; right: 60px; top: 330px; display: flex; justify-content: center; gap: 14px; }
+  #giorni i { width: 118px; height: 118px; border-radius: 50%; border: 7px solid var(--ink); background: #fff; display: flex; align-items: center; justify-content: center; font-style: normal; font-size: 50px; font-weight: 900; color: var(--ink); box-shadow: 0 7px 0 rgba(21,32,51,.25); opacity: 0; }
+  #giorni i.ok { background: #FFE9D6; }
+  #premi { left: 50px; right: 50px; top: 230px; display: flex; justify-content: center; gap: 22px; }
+  #premi > div { width: 300px; background: #fff; border: 8px solid var(--ink); border-radius: 34px; box-shadow: 0 12px 0 rgba(21,32,51,.3); text-align: center; padding: 14px 8px 18px; opacity: 0; }
+  #premi b { display: block; font-size: 110px; line-height: 1.1; }
+  #premi span { font-size: 40px; font-weight: 900; color: var(--ink); }
+  #etichetta { left: 0; top: 0; transform-origin: 50% 100%; }
+  #etichetta .box { transform: translate(-50%, -100%); background: linear-gradient(180deg, #5EEAD4, #14B8A6); border: 7px solid var(--ink); border-radius: 28px; padding: 10px 30px 12px; text-align: center; box-shadow: 0 10px 0 rgba(21,32,51,.3); white-space: nowrap; }
+  #etichetta .box b { display: block; font-size: 52px; font-weight: 900; color: #fff; -webkit-text-stroke: 8px var(--ink); paint-order: stroke fill; }
+  #etichetta .box small { display: block; font-size: 32px; font-weight: 900; color: var(--ink); letter-spacing: 2px; }
+  #contatti { left: 80px; right: 80px; top: 300px; background: #fff; border: 8px solid var(--ink); border-radius: 36px; box-shadow: 0 14px 0 rgba(21,32,51,.3); padding: 20px 26px; }
+  #contatti .h { font-size: 44px; font-weight: 900; color: var(--grigio); margin-bottom: 10px; text-align: center; }
+  #contatti .r { display: flex; align-items: center; gap: 22px; padding: 12px 0; opacity: 0; }
+  #contatti .r b { width: 120px; height: 120px; border-radius: 50%; border: 6px solid var(--ink); display: flex; align-items: center; justify-content: center; font-size: 70px; flex: none; }
+  #contatti .r span { font-size: 46px; font-weight: 900; color: var(--ink); flex: 1; line-height: 1.15; }
+  #contatti .r span small { display: block; font-size: 32px; color: var(--grigio); }
+  #contatti .r em { font-style: normal; font-size: 40px; font-weight: 900; color: #fff; background: var(--blu); border: 5px solid var(--ink); border-radius: 999px; padding: 4px 22px; }
+  #aereo { left: 0; top: 0; font-size: 150px; }
+  #tocco { position: absolute; width: 130px; height: 130px; margin: -65px 0 0 -65px; border-radius: 50%; background: rgba(255,255,255,.55); border: 6px solid #fff; opacity: 0; pointer-events: none; z-index: 5; }
+  #monete i { position: absolute; left: 0; top: 0; font-style: normal; font-size: 84px; opacity: 0; }
+  #classifica { left: 70px; right: 70px; top: 220px; background: #fff; border: 9px solid var(--ink); border-radius: 46px; box-shadow: 0 16px 0 rgba(21,32,51,.3); padding: 26px 30px 30px; }
+  #classifica h2 { margin: 0 0 14px; font-size: 56px; font-weight: 900; color: var(--ink); text-align: center; }
+  #classifica .r { display: flex; align-items: center; gap: 18px; padding: 16px 18px; border-radius: 26px; border-bottom: 4px dashed #DCE1E8; opacity: 0; }
+  #classifica .r.on { background: #FFF1C9; }
+  #classifica .r .m { font-size: 84px; width: 100px; text-align: center; line-height: 1; }
+  #classifica .r .n { flex: 1; min-width: 0; font-size: 46px; font-weight: 900; color: var(--ink); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  #classifica .r .n small { display: block; font-size: 30px; color: var(--grigio); }
+  #classifica .r .p { font-size: 64px; font-weight: 900; color: var(--ink); font-variant-numeric: tabular-nums; }
+  #classifica .r .d { font-size: 36px; font-weight: 900; color: #fff; background: var(--rosso); border: 4px solid var(--ink); border-radius: 999px; padding: 2px 14px; opacity: 0; }
+  #classifica .gap { margin-top: 20px; text-align: center; opacity: 0; }
+  #classifica .gap span { display: inline-block; background: var(--rosso); color: #fff; border: 7px solid var(--ink); border-radius: 999px; padding: 8px 34px; font-size: 56px; font-weight: 900; box-shadow: 0 8px 0 rgba(21,32,51,.3); }
+  #enigma { left: 80px; right: 80px; top: 300px; background: #fff; border: 9px solid var(--ink); border-radius: 46px; box-shadow: 0 16px 0 rgba(21,32,51,.3); padding: 34px 40px; text-align: center; }
+  #enigma h2 { margin: 0; font-size: 66px; font-weight: 900; color: var(--ink); }
+  #enigma .q { font-size: 150px; letter-spacing: 20px; margin: 14px 0; }
+  #enigma .go { display: inline-block; background: var(--verde); color: #fff; border: 7px solid var(--ink); border-radius: 999px; padding: 14px 50px; font-size: 56px; font-weight: 900; }
+  #serie { left: 90px; right: 90px; top: 520px; background: #fff; border: 9px solid var(--ink); border-radius: 44px; box-shadow: 0 14px 0 rgba(21,32,51,.3); padding: 22px 30px 28px; text-align: center; }
+  #serie .n { font-size: 170px; font-weight: 900; color: var(--coral); line-height: 1; }
+  #serie b { display: block; font-size: 50px; font-weight: 900; color: var(--ink); }
+  #serie small { display: block; font-size: 38px; font-weight: 800; color: var(--grigio); }
+  #giorni i { flex-direction: column; font-size: 26px; line-height: 1; gap: 4px; }
+  #giorni i span { font-size: 46px; }
+  #giorni i.ok { background: #FFE9D6; }
+  #giorni i.ban { background: #FFF1C9; border-color: #E0A100; }
+  #passeggia { left: 0; right: 0; top: 1060px; height: 200px; }
+  #passeggia .omino { position: absolute; top: 0; font-size: 170px; filter: drop-shadow(0 10px 0 rgba(21,32,51,.3)); }
+  #passeggia .orma { position: absolute; top: 150px; font-size: 54px; opacity: 0; }
+  #buio { position: absolute; inset: 0; background: radial-gradient(circle at 50% 45%, rgba(21,32,51,0), rgba(21,32,51,.6)); opacity: 0; pointer-events: none; }
+  #enigma { top: 420px; }
+  #classifica .r { padding: 9px 16px; }
+  #classifica .r .m { font-size: 62px; width: 86px; }
+  #classifica .r .p { font-size: 58px; }</style>
+</head>
+<body>
+<canvas id="mappa"></canvas>
+<div id="velo"></div>
+<div id="buio"></div>
+<div id="etichetta" class="el"><div class="box"><b>🏆 CHI SARÀ</b><small>IL CAMPIONE DEI GIOCHI?</small></div></div>
+<div id="classifica" class="el"><h2>🏆 Classifica dei giochi</h2><div class="rows"></div><div class="gap"><span></span></div></div>
+<div id="podio" class="el"></div>
+<div id="giorni" class="el"></div>
+<div id="serie" class="el"><div class="n">0</div><b>🔥 GIOCATORI</b><small>3 giorni di fila, senza saltarne uno</small></div>
+<div id="passeggia" class="el"><span class="omino">🚶</span></div>
+<div id="enigma" class="el"><h2>🗺️ Il comune di oggi</h2><div class="q">❓❓❓</div><div class="go">▶ Gioca ora</div></div>
+<div id="contatti" class="el"><div class="h">📤 Invia a…</div>
+  <div class="r"><b style="background:#FFE9D6">😤</b><span>Marco<small>il tuo rivale</small></span><em>INVIA</em></div></div>
+<div id="aereo" class="el">✈️</div>
+<div id="stampi"></div>
+<div id="tocco"></div>
+<div id="sott" class="forte"></div>
+<div id="fisso">🎮 Gioca anche tu · link in bio</div>
+<script type="module" src="video/rivali.js"></script>
+</body>
+</html>

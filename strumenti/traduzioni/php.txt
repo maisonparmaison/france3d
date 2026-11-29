@@ -1,0 +1,567 @@
+@@ DE
+'Troppe richieste. Riprova tra un’ora.'
+@@ PARA
+'Trop de demandes. Réessaie dans une heure.'
+@@ FIM
+@@ DE
+'Troppe richieste. Riprova tra un po’.'
+@@ PARA
+'Trop de demandes. Réessaie un peu plus tard.'
+@@ FIM
+@@ DE
+'Richiesta non valida.'
+@@ PARA
+'Demande non valide.'
+@@ FIM
+@@ DE
+'Metodo non valido.'
+@@ PARA
+'Méthode non valide.'
+@@ FIM
+@@ DE
+'Account non valido.'
+@@ PARA
+'Compte non valide.'
+@@ FIM
+@@ DE
+'Riprova tra un attimo.'
+@@ PARA
+'Réessaie dans un instant.'
+@@ FIM
+@@ DE
+'Ricarica la pagina e riprova.'
+@@ PARA
+'Recharge la page et réessaie.'
+@@ FIM
+@@ DE
+"@$conta non ha ancora una casa sulla mappa. Commenta la tua città sotto un post per averla!"
+@@ PARA
+"@$conta n’a pas encore de maison sur la carte. Commente ta ville sous un post pour en avoir une !"
+@@ FIM
+@@ DE
+'Le missioni tornano presto.'
+@@ PARA
+'Les jeux reviennent bientôt.'
+@@ FIM
+@@ DE
+'Le missioni iniziano presto!'
+@@ PARA
+'Les jeux commencent bientôt !'
+@@ FIM
+@@ DE
+"Oggi @$conta ha già giocato da un altro telefono."
+@@ PARA
+"Aujourd’hui, @$conta a déjà joué depuis un autre téléphone."
+@@ FIM
+@@ DE
+"Da questo telefono oggi ha già giocato @$outra."
+@@ PARA
+"Aujourd’hui, @$outra a déjà joué depuis ce téléphone."
+@@ FIM
+@@ DE
+"Da questo telefono oggi ha già giocato @$outra. Una partita al giorno per telefono."
+@@ PARA
+"Aujourd’hui, @$outra a déjà joué depuis ce téléphone. Une partie par jour et par téléphone."
+@@ FIM
+@@ DE
+'Troppe partite da questa connessione oggi.'
+@@ PARA
+'Trop de parties depuis cette connexion aujourd’hui.'
+@@ FIM
+@@ DE
+'Nessuna partita in corso.'
+@@ PARA
+'Aucune partie en cours.'
+@@ FIM
+@@ DE
+"Oggi @$conta ha già giocato alla Torre da un altro telefono."
+@@ PARA
+"Aujourd’hui, @$conta a déjà joué à la Tour Eiffel depuis un autre téléphone."
+@@ FIM
+@@ DE
+'Azione non valida.'
+@@ PARA
+'Action non valide.'
+@@ FIM
+@@ DE
+'Scrivi il nome dell’attività (da 2 a 40 caratteri).'
+@@ PARA
+'Écris le nom du commerce (de 2 à 40 caractères).'
+@@ FIM
+@@ DE
+'Solo lettere, numeri, punto e trattino basso (fino a 30).'
+@@ PARA
+'Seulement des lettres, chiffres, points et tirets bas (jusqu’à 30).'
+@@ FIM
+@@ DE
+if (strlen($cifre) < 8 || strlen($cifre) > 15) erro('whatsapp', 'Scrivi il numero WhatsApp (con prefisso internazionale se non è italiano).');
+@@ PARA
+if (strlen($cifre) < 9 || strlen($cifre) > 15) erro('whatsapp', 'Écris le numéro WhatsApp (avec l’indicatif international s’il n’est pas français).');
+@@ FIM
+@@ DE
+'Scrivi il tuo numero WhatsApp vero: i clienti ti scrivono lì.'
+@@ PARA
+'Écris ton vrai numéro WhatsApp : tes clients t’écrivent là.'
+@@ FIM
+@@ DE
+'Solo lettere, numeri, punto e trattino basso.'
+@@ PARA
+'Seulement des lettres, chiffres, points et tirets bas.'
+@@ FIM
+@@ DE
+'Controlla la tua email.'
+@@ PARA
+'Vérifie ton e-mail.'
+@@ FIM
+@@ DE
+preg_match('/^(test|prova|esempio|example|asd|aaa+|xxx+)@|@(example|test)\./i', $email)) erro('email', 'Scrivi la tua email vera: ti mandiamo lì la conferma.');
+@@ PARA
+preg_match('/^(test|essai|exemple|example|asd|aaa+|xxx+)@|@(example|exemple|test)\./i', $email)) erro('email', 'Écris ton vrai e-mail : on t’envoie la confirmation là.');
+@@ FIM
+@@ DE
+preg_match('/@(gmail|hotmail|libero|yahoo|outlook|icloud|live|alice|virgilio)\.(con|cm|om|co|comm)$|@(gmial|gmai|gamil|hotmial|hotmal)\./i', $email)) erro('email', 'Controlla la tua email: sembra esserci un errore di battitura.');
+@@ PARA
+preg_match('/@(gmail|hotmail|orange|free|sfr|laposte|wanadoo|yahoo|outlook|icloud|live)\.(con|cm|om|co|comm)$|@(gmial|gmai|gamil|hotmial|hotmal|ornage)\./i', $email)) erro('email', 'Vérifie ton e-mail : il semble y avoir une faute de frappe.');
+@@ FIM
+@@ DE
+'Per continuare, accetta le condizioni.'
+@@ PARA
+'Pour continuer, accepte les conditions.'
+@@ FIM
+@@ DE
+'Questo testo non è adatto alla mappa: riscrivilo, per favore.'
+@@ PARA
+'Ce texte n’est pas adapté à la carte : réécris-le, s’il te plaît.'
+@@ FIM
+@@ DE
+'Il logo deve essere PNG, JPG o WebP.'
+@@ PARA
+'Le logo doit être en PNG, JPG ou WebP.'
+@@ FIM
+@@ DE
+'Il logo deve essere PNG, JPG o WebP fino a 1 MB.'
+@@ PARA
+'Le logo doit être en PNG, JPG ou WebP, jusqu’à 1 Mo.'
+@@ FIM
+@@ DE
+"Nuova richiesta: $nome ($prodotto)", "Pedido $id\n$nome · $prodotto · ISTAT $istat
+@@ PARA
+"Nouvelle demande : $nome ($prodotto)", "Pedido $id\n$nome · $prodotto · INSEE $istat
+@@ FIM
+@@ DE
+'Colori non validi.'
+@@ PARA
+'Couleurs non valides.'
+@@ FIM
+@@ DE
+'Effetto non valido.'
+@@ PARA
+'Effet non valide.'
+@@ FIM
+@@ DE
+'Scegli almeno un effetto.'
+@@ PARA
+'Choisis au moins un effet.'
+@@ FIM
+@@ DE
+'Scegli la casa d’oro o i colori della squadra, non tutti e due.'
+@@ PARA
+'Choisis la maison en or ou les couleurs de l’équipe, pas les deux.'
+@@ FIM
+@@ DE
+'Scrivi il tuo @.'
+@@ PARA
+'Écris ton @.'
+@@ FIM
+@@ DE
+'Non puoi fare un regalo a te stesso.'
+@@ PARA
+'Tu ne peux pas te faire un cadeau à toi-même.'
+@@ FIM
+@@ DE
+"@$conta non ha ancora una casa sulla mappa."
+@@ PARA
+"@$conta n’a pas encore de maison sur la carte."
+@@ FIM
+@@ DE
+"@$da non ha ancora una casa sulla mappa."
+@@ PARA
+"@$da n’a pas encore de maison sur la carte."
+@@ FIM
+@@ DE
+"Natale Italia: $offNat
+@@ PARA
+"Noël France: $offNat
+@@ FIM
+@@ DE
+'Questa casa non è ancora arredata.'
+@@ PARA
+'Cette maison n’est pas encore meublée.'
+@@ FIM
+@@ DE
+'Entra nel tuo account per continuare.'
+@@ PARA
+'Connecte-toi à ton compte pour continuer.'
+@@ FIM
+@@ DE
+'Collega prima il tuo Instagram.'
+@@ PARA
+'Relie d’abord ton Instagram.'
+@@ FIM
+@@ DE
+'Ti serve la casa con interni.'
+@@ PARA
+'Il te faut la maison avec intérieur.'
+@@ FIM
+@@ DE
+'Il tuo saldo è negativo per un rimborso: la casa resta bloccata finché non torna positivo.'
+@@ PARA
+'Ton solde est négatif à cause d’un remboursement : la maison reste bloquée jusqu’à ce qu’il redevienne positif.'
+@@ FIM
+@@ DE
+'Instagram: solo lettere, numeri, punto e trattino basso.'
+@@ PARA
+'Instagram : seulement des lettres, chiffres, points et tirets bas.'
+@@ FIM
+@@ DE
+    $assunto = "La tua attività a $citta è quasi sulla mappa 📍";
+    $corpo = "Ciao!\n\nHai iniziato a mettere «{$p['nome']}» sulla mappa 3D di France Maison par Maison, a $citta, ma il pagamento non è stato completato.\n\n"
+        . 'I posti a ' . $citta . ' sono limitati: ' . ($restano === 1 ? 'ne resta 1' : "ne restano $restano") . ". Completa qui in 1 minuto:\n$link\n\n"
+        . ($mis ? '🎨 Hai scelto «su misura»: nella pagina di pagamento, sotto «Acquista insieme», tocca «Aggiungi all\'acquisto» su «Negozio su misura» (+' . $euro((int)($cfg['su_misura']['prezzo'] ?? 990)) . " + IVA).\n\n" : '')
+        . ($mis ? "• Paghi con carta, PayPal o addebito bancario.\n" : "• Paghi con carta, PayPal (tocca «Mostra di più»), Klarna «paga in 30 giorni» o bonifico SEPA.\n")
+        . "• Hai Partita IVA? Inseriscila nel pagamento: l'IVA viene azzerata.\n"
+        . "• Controlliamo ogni attività prima di pubblicarla; se non la approviamo, ti restituiamo l'importo.\n\n"
+        . "Se hai avuto un problema col pagamento, rispondi a questa e-mail e ti aiutiamo.\n\n"
+@@ PARA
+    $assunto = "Ton commerce à $citta est presque sur la carte 📍";
+    $corpo = "Bonjour !\n\nTu as commencé à mettre « {$p['nome']} » sur la carte 3D de France Maison par Maison, à $citta, mais le paiement n’a pas été finalisé.\n\n"
+        . 'Les places à ' . $citta . ' sont limitées : ' . ($restano === 1 ? 'il en reste 1' : "il en reste $restano") . ". Termine ici en 1 minute :\n$link\n\n"
+        . ($mis ? '🎨 Tu as choisi « sur mesure » : sur la page de paiement, sous « Acheter ensemble », ajoute « Boutique sur mesure » (+' . $euro((int)($cfg['su_misura']['prezzo'] ?? 990)) . " HT).\n\n" : '')
+        . ($mis ? "• Tu paies par carte, PayPal ou prélèvement bancaire.\n" : "• Tu paies par carte, PayPal, Klarna ou virement SEPA.\n")
+        . "• Tu as un numéro de TVA intracommunautaire ? Saisis-le au paiement : la TVA est retirée.\n"
+        . "• Nous vérifions chaque commerce avant de le publier ; si nous ne l’approuvons pas, nous te remboursons.\n\n"
+        . "Si tu as eu un problème avec le paiement, réponds à cet e-mail et on t’aide.\n\n"
+@@ FIM
+@@ DE
+    $msg = $ok ? '✅ Fatto: il tuo account è uscito da tutti i dispositivi.<br>Per rientrare serve un nuovo codice, che arriva solo sulla tua email.'
+        : 'Questo link è già stato usato o non è più valido: se l’hai già toccato, i dispositivi sono già stati disconnessi.';
+@@ PARA
+    $msg = $ok ? '✅ C’est fait : ton compte est déconnecté de tous les appareils.<br>Pour revenir, il faut un nouveau code, qui arrive uniquement sur ton e-mail.'
+        : 'Ce lien a déjà été utilisé ou n’est plus valable : si tu l’as déjà touché, les appareils sont déjà déconnectés.';
+@@ FIM
+@@ DE
+<title>Account · France Maison par Maison</title>
+@@ PARA
+<title>Compte · France Maison par Maison</title>
+@@ FIM
+@@ DE
+<h1 style=\"font-size:22px\">🔒 Sicurezza dell’account</h1><p>$msg</p><p><a href=\"/#conto\" style=\"color:#152033\">Torna alla mappa</a></p>
+@@ PARA
+<h1 style=\"font-size:22px\">🔒 Sécurité du compte</h1><p>$msg</p><p><a href=\"/#conto\" style=\"color:#152033\">Retour à la carte</a></p>
+@@ FIM
+@@ DE
+'Scrivi un’email valida.'
+@@ PARA
+'Écris un e-mail valide.'
+@@ FIM
+@@ DE
+'Hai chiesto troppi codici. Riprova tra un’ora.'
+@@ PARA
+'Tu as demandé trop de codes. Réessaie dans une heure.'
+@@ FIM
+@@ DE
+'Troppe richieste in questo momento. Riprova tra qualche ora.'
+@@ PARA
+'Trop de demandes en ce moment. Réessaie dans quelques heures.'
+@@ FIM
+@@ DE
+    $corpo = "Ciao!\n\nIl tuo codice per entrare in France Maison par Maison è:\n\n    $cod\n\nVale 30 minuti. Se non l'hai chiesto tu, ignora questa email: nessuno può entrare senza il codice.\n\nFrance Maison par Maison\nhttps://maisonparmaison.com";
+@@ PARA
+    $corpo = "Bonjour !\n\nTon code pour te connecter à France Maison par Maison :\n\n    $cod\n\nIl est valable 30 minutes. Si tu ne l’as pas demandé, ignore cet e-mail : personne ne peut entrer sans le code.\n\nFrance Maison par Maison\nhttps://maisonparmaison.com";
+@@ FIM
+@@ DE
+conti_smtp($email, "Il tuo codice: $cod", $corpo);
+@@ PARA
+conti_smtp($email, "Ton code : $cod", $corpo);
+@@ FIM
+@@ DE
+'Non riusciamo a inviare l’email adesso. Riprova tra un minuto.'
+@@ PARA
+'Impossible d’envoyer l’e-mail pour le moment. Réessaie dans une minute.'
+@@ FIM
+@@ DE
+'Codice non valido.'
+@@ PARA
+'Code non valide.'
+@@ FIM
+@@ DE
+'Troppi tentativi. Riprova tra un’ora.'
+@@ PARA
+'Trop de tentatives. Réessaie dans une heure.'
+@@ FIM
+@@ DE
+'Codice sbagliato. Controlla l’email e riprova.'
+@@ PARA
+'Code incorrect. Vérifie l’e-mail et réessaie.'
+@@ FIM
+@@ DE
+'crediti di prova del proprietario'
+@@ PARA
+'crédits de test du propriétaire'
+@@ FIM
+@@ DE
+'Il codice è scaduto. Chiedine uno nuovo.'
+@@ PARA
+'Le code a expiré. Demande-en un nouveau.'
+@@ FIM
+@@ DE
+'Troppi tentativi. Chiedi un nuovo codice.'
+@@ PARA
+'Trop de tentatives. Demande un nouveau code.'
+@@ FIM
+@@ DE
+'Codice sbagliato. Usa il codice dell’ultima email e riprova.'
+@@ PARA
+'Code incorrect. Utilise le code du dernier e-mail et réessaie.'
+@@ FIM
+@@ DE
+    $corpo = "Ciao!\n\nC'è stato un nuovo accesso al tuo account di France Maison par Maison:\n\n"
+        . "• Quando: " . conti_ora_roma() . " (heure de Paris)\n• Dispositivo: " . conti_dispositivo() . "\n\n"
+        . "Se l'accesso è tuo, non devi fare niente.\n\n"
+        . "Non riconosci questo accesso? Tocca qui per uscire da tutti i dispositivi:\n$link\n\n"
+        . "Senza il codice che arriva su questa email nessuno può entrare nel tuo account.\n\nFrance Maison par Maison\nhttps://maisonparmaison.com";
+    conti_smtp($email, 'Nuovo accesso al tuo account', $corpo);
+@@ PARA
+    $corpo = "Bonjour !\n\nUne nouvelle connexion a eu lieu sur ton compte France Maison par Maison :\n\n"
+        . "• Quand : " . conti_ora_roma() . " (heure de Paris)\n• Appareil : " . conti_dispositivo() . "\n\n"
+        . "Si c’est toi, tu n’as rien à faire.\n\n"
+        . "Tu ne reconnais pas cette connexion ? Touche ici pour te déconnecter de tous les appareils :\n$link\n\n"
+        . "Sans le code qui arrive sur cet e-mail, personne ne peut entrer dans ton compte.\n\nFrance Maison par Maison\nhttps://maisonparmaison.com";
+    conti_smtp($email, 'Nouvelle connexion à ton compte', $corpo);
+@@ FIM
+@@ DE
+'Entra nel tuo account per continuare.', 401, ['uscito' => true]
+@@ PARA
+'Connecte-toi à ton compte pour continuer.', 401, ['uscito' => true]
+@@ FIM
+@@ DE
+'Account non trovato. Entra di nuovo.'
+@@ PARA
+'Compte introuvable. Reconnecte-toi.'
+@@ FIM
+@@ DE
+'Scrivi il tuo nome Instagram, senza spazi.'
+@@ PARA
+'Écris ton nom Instagram, sans espaces.'
+@@ FIM
+@@ DE
+"@$conta non ha ancora una casa sulla mappa. Commenta la tua città sotto un nostro post per averla, poi torna qui."
+@@ PARA
+"@$conta n’a pas encore de maison sur la carte. Commente ta ville sous un de nos posts pour en avoir une, puis reviens ici."
+@@ FIM
+@@ DE
+'Scegli Uomo o Donna.'
+@@ PARA
+'Choisis Homme ou Femme.'
+@@ FIM
+@@ DE
+'Il tuo saldo è negativo per un rimborso: ricarica per tornare a comprare.'
+@@ PARA
+'Ton solde est négatif à cause d’un remboursement : recharge pour pouvoir acheter à nouveau.'
+@@ FIM
+@@ DE
+'Troppe modifiche. Riprova tra un po’.'
+@@ PARA
+'Trop de modifications. Réessaie un peu plus tard.'
+@@ FIM
+@@ DE
+'Account del proprietario: il premio del giorno resta ai giocatori.'
+@@ PARA
+'Compte du propriétaire : le cadeau du jour est réservé aux joueurs.'
+@@ FIM
+@@ DE
+'Collega prima il tuo Instagram per ricevere i crediti del giorno.'
+@@ PARA
+'Relie d’abord ton Instagram pour recevoir les crédits du jour.'
+@@ FIM
+@@ DE
+"@$conta non ha più una casa sulla mappa."
+@@ PARA
+"@$conta n’a plus de maison sur la carte."
+@@ FIM
+@@ DE
+'Collega prima il tuo Instagram per raccogliere i tesori.'
+@@ PARA
+'Relie d’abord ton Instagram pour ramasser les trésors.'
+@@ FIM
+@@ DE
+'Troppi tesori in poco tempo. Riprova più tardi.'
+@@ PARA
+'Trop de trésors en peu de temps. Réessaie plus tard.'
+@@ FIM
+@@ DE
+'Tesoro non valido.'
+@@ PARA
+'Trésor non valide.'
+@@ FIM
+@@ DE
+'Le ricariche aprono presto!'
+@@ PARA
+'Les recharges ouvrent bientôt !'
+@@ FIM
+@@ DE
+'Pacchetto non disponibile.'
+@@ PARA
+'Pack non disponible.'
+@@ FIM
+@@ DE
+erro("Puoi ricaricare al massimo " . number_format($lim, 0, ',', '.') . " € ogni 30 giorni.");
+@@ PARA
+erro("Tu peux recharger au maximum " . number_format($lim, 0, ',', ' ') . " € tous les 30 jours.");
+@@ FIM
+@@ DE
+'Azione sconosciuta.'
+@@ PARA
+'Action inconnue.'
+@@ FIM
+@@ DE
+'dispositivo sconosciuto'
+@@ PARA
+'appareil inconnu'
+@@ FIM
+@@ DE
+$nav = preg_match('/Instagram/i', $ua) ? 'app di Instagram' : (preg_match('/FBAN|FBAV/i', $ua) ? 'app di Facebook'
+@@ PARA
+$nav = preg_match('/Instagram/i', $ua) ? 'appli Instagram' : (preg_match('/FBAN|FBAV/i', $ua) ? 'appli Facebook'
+@@ FIM
+@@ DE
+'navigateur'
+@@ PARA
+'navigateur'
+@@ FIM
+@@ DE
+$tipo = str_starts_with($assunto, 'Il tuo codice') ? 'codice' : (str_starts_with($assunto, 'Nuovo accesso') ? 'accesso' : 'altro');
+@@ PARA
+$tipo = str_starts_with($assunto, 'Ton code') ? 'codice' : (str_starts_with($assunto, 'Nouvelle connexion') ? 'accesso' : 'altro');
+@@ FIM
+@@ DE
+['nome' => 'La tua casa (dentro e fuori)',
+@@ PARA
+['nome' => 'Ta maison (dedans et dehors)',
+@@ FIM
+@@ DE
+return [null, 'Account non trovato.'];
+@@ PARA
+return [null, 'Compte introuvable.'];
+@@ FIM
+@@ DE
+"@$conta non ha una casa sulla mappa."
+@@ PARA
+"@$conta n’a pas de maison sur la carte."
+@@ FIM
+@@ DE
+'Prima sblocca la tua casa: poi la decori dentro e fuori quando vuoi, per sempre.'
+@@ PARA
+'Débloque d’abord ta maison : ensuite tu la décores dedans et dehors quand tu veux, pour toujours.'
+@@ FIM
+@@ DE
+"@$conta ha già la sua casa: la decora da solo/a."
+@@ PARA
+"@$conta a déjà sa maison : il la décore lui-même."
+@@ FIM
+@@ DE
+$err = 'Crediti insufficienti: ti mancano ' . number_format($prezzo - (int)$u['saldo'], 0, ',', '.') . ' 💰.';
+@@ PARA
+$err = 'Crédits insuffisants : il te manque ' . number_format($prezzo - (int)$u['saldo'], 0, ',', ' ') . ' 💰.';
+@@ FIM
+@@ DE
+"Hai regalato una decorazione alla casa di @$conta, per sempre. 🎁", "deco $conta", "Ricevuta regalo per @$conta"
+@@ PARA
+"Tu as offert une décoration à la maison de @$conta, pour toujours. 🎁", "deco $conta", "Reçu cadeau pour @$conta"
+@@ FIM
+@@ DE
+'Questo oggetto non è in vendita.'
+@@ PARA
+'Cet objet n’est pas en vente.'
+@@ FIM
+@@ DE
+$err = 'Ce l’hai già!';
+@@ PARA
+$err = 'Tu l’as déjà !';
+@@ FIM
+@@ DE
+'Collega prima il tuo Instagram: è la casa del tuo @ sulla mappa.'
+@@ PARA
+'Relie d’abord ton Instagram : c’est la maison de ton @ sur la carte.'
+@@ FIM
+@@ DE
+'Prima ti serve la casa con interni.'
+@@ PARA
+'Il te faut d’abord la maison avec intérieur.'
+@@ FIM
+@@ DE
+'Hai già tutti i capi di questo outfit!' : 'Hai già tutti i mobili di questo pacchetto!'
+@@ PARA
+'Tu as déjà tous les vêtements de cette tenue !' : 'Tu as déjà tous les meubles de ce pack !'
+@@ FIM
+@@ DE
+'Non troviamo la regione della tua casa. Riprova più tardi.'
+@@ PARA
+'Impossible de trouver la région de ta maison. Réessaie plus tard.'
+@@ FIM
+@@ DE
+"Il castello della regione {$regione['nome']} è già di @$chi. Solo 1 per regione!"
+@@ PARA
+"Le château de la région {$regione['nome']} appartient déjà à @$chi. Un seul par région !"
+@@ FIM
+@@ DE
+$err = 'Hai già un castello!';
+@@ PARA
+$err = 'Tu as déjà un château !';
+@@ FIM
+@@ DE
+$err = 'Crediti insufficienti: ti mancano ' . number_format($x['prezzo'] - (int)$u['saldo'], 0, ',', '.') . ' 💰.';
+@@ PARA
+$err = 'Crédits insuffisants : il te manque ' . number_format($x['prezzo'] - (int)$u['saldo'], 0, ',', ' ') . ' 💰.';
+@@ FIM
+@@ DE
+"Castello della regione {$regione['nome']}"
+@@ PARA
+"Château de la région {$regione['nome']}"
+@@ FIM
+@@ DE
+"Hai comprato: $nome. Buon divertimento! 🎉", $item, "Ricevuta acquisto: $nome"
+@@ PARA
+"Tu as acheté : $nome. Amuse-toi bien ! 🎉", $item, "Reçu d’achat : $nome"
+@@ FIM
+@@ DE
+'Ricarica ricevuta, grazie! 🎉' . ($bonus ? "\n🎁 Prima ricarica: +" . number_format($bonus, 0, ',', '.') . ' crediti in regalo (crediti doppi).' : '')
+@@ PARA
+'Recharge reçue, merci ! 🎉' . ($bonus ? "\n🎁 Première recharge : +" . number_format($bonus, 0, ',', ' ') . ' crédits offerts (crédits doublés).' : '')
+@@ FIM
+@@ DE
+'Il pagamento è stato rimborsato: abbiamo tolto i crediti di quella ricarica.'
+@@ PARA
+'Le paiement a été remboursé : nous avons retiré les crédits de cette recharge.'
+@@ FIM
+@@ DE
+    $fmt = fn(int $v) => ($v > 0 ? '+' : ($v < 0 ? '−' : '')) . number_format(abs($v), 0, ',', '.');
+    $corpo = "Ciao!\n\n$titolo\n\n"
+        . "• Crediti: " . $fmt($delta) . " 💰\n"
+        . "• Saldo attuale: " . number_format((int)$u['saldo'], 0, ',', '.') . " 💰\n"
+        . "• Quando: " . conti_ora_roma() . " (heure de Paris)\n"
+        . ($rif !== '' ? "• Riferimento: $rif\n" : '')
+        . "\nTutti i movimenti sono nel tuo account: https://maisonparmaison.com/#conto\n"
+        . "Domande su questo movimento? Rispondi a questa email.\n\nFrance Maison par Maison\nhttps://maisonparmaison.com";
+    return conti_smtp((string)$u['email'], $assunto ?? (($delta >= 0 ? 'Ricevuta: ' : 'Rimborso: ') . $fmt($delta) . ' crediti'), $corpo);
+@@ PARA
+    $fmt = fn(int $v) => ($v > 0 ? '+' : ($v < 0 ? '−' : '')) . number_format(abs($v), 0, ',', ' ');
+    $corpo = "Bonjour !\n\n$titolo\n\n"
+        . "• Crédits : " . $fmt($delta) . " 💰\n"
+        . "• Solde actuel : " . number_format((int)$u['saldo'], 0, ',', ' ') . " 💰\n"
+        . "• Quand : " . conti_ora_roma() . " (heure de Paris)\n"
+        . ($rif !== '' ? "• Référence : $rif\n" : '')
+        . "\nTous les mouvements sont dans ton compte : https://maisonparmaison.com/#conto\n"
+        . "Une question sur ce mouvement ? Réponds à cet e-mail.\n\nFrance Maison par Maison\nhttps://maisonparmaison.com";
+    return conti_smtp((string)$u['email'], $assunto ?? (($delta >= 0 ? 'Reçu : ' : 'Remboursement : ') . $fmt($delta) . ' crédits'), $corpo);
+@@ FIM

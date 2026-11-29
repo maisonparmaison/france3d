@@ -1,0 +1,46 @@
+@@ DE
+  linha(g, 'IN VENDITA', w / 2, h * 0.4, w - 60, 92);
+  linha(g, 'tagga un amico', w / 2, h * 0.74, w - 80, 46, 800);
+@@ PARA
+  linha(g, 'À VENDRE', w / 2, h * 0.4, w - 60, 92);
+  linha(g, 'identifie un ami', w / 2, h * 0.74, w - 80, 46, 800);
+@@ FIM
+@@ DE
+  linha(g, 'LAVORI', w / 2, h * 0.27, w - 60, 84);
+  linha(g, 'IN CORSO', w / 2, h * 0.56, w - 60, 72);
+@@ PARA
+  linha(g, 'TRAVAUX', w / 2, h * 0.27, w - 60, 84);
+  linha(g, 'EN COURS', w / 2, h * 0.56, w - 60, 72);
+@@ FIM
+@@ DE
+  linha(g, 'SPAZIO DISPONIBILE', w / 2, 60, w - 120, 58);
+  linha(g, 'LA TUA', w / 2, h * 0.42, w - 120, 120);
+@@ PARA
+  linha(g, 'ESPACE DISPONIBLE', w / 2, 60, w - 120, 58);
+  linha(g, 'VOTRE', w / 2, h * 0.42, w - 120, 120);
+@@ FIM
+@@ DE
+  linha(g, 'PUBBLICITÀ QUI', w / 2, h * 0.68, w - 100, 112);
+@@ PARA
+  linha(g, 'PUB ICI', w / 2, h * 0.68, w - 100, 112);
+@@ FIM
+@@ DE
+  linha(g, 'italiacasapercasa.com', w / 2, h * 0.89, w - 200, 40, 800);
+@@ PARA
+  linha(g, 'maisonparmaison.com', w / 2, h * 0.89, w - 200, 40, 800);
+@@ FIM
+@@ DE
+<small>FONDATORE</small>
+@@ PARA
+<small>FONDATEUR</small>
+@@ FIM
+@@ DE
+'Ops! Qualcosa è andato storto. Ricarica la pagina.'
+@@ PARA
+'Oups ! Quelque chose s’est mal passé. Recharge la page.'
+@@ FIM
+@@ DE
+{ id: 'palazzina', emoji: '🏢', nome: 'Palazzina', art: 'una nuova palazzina',
+@@ PARA
+{ id: 'palazzina', emoji: '🏢', nome: 'Immeuble', art: 'un nouvel immeuble',
+@@ FIM

@@ -1,0 +1,92 @@
+{
+  "aperto": true,
+  "durata_giorni": 30,
+  "decora": {
+    "attivo": true,
+    "prezzo": 499,
+    "giorni": 30,
+    "checkout": "https://buy.stripe.com/test_aFa9AT5lcgKt6KTfmS63K0f"
+  },
+  "su_misura": {
+    "attivo": true,
+    "prezzo": 990,
+    "posti_per_citta": 6,
+    "checkout": ""
+  },
+  "piani": [
+    {
+      "id": "metropoli",
+      "nome": "Métropole",
+      "da": 250000,
+      "posti": {
+        "negozio": 12,
+        "cartellone": 4
+      },
+      "prezzo": {
+        "negozio": {
+          "pieno": 3990,
+          "lancio": 1990
+        },
+        "cartellone": {
+          "pieno": 5990,
+          "lancio": 2990
+        }
+      }
+    },
+    {
+      "id": "citta",
+      "nome": "Ville",
+      "da": 30000,
+      "posti": {
+        "negozio": 8,
+        "cartellone": 4
+      },
+      "prezzo": {
+        "negozio": {
+          "pieno": 2990,
+          "lancio": 1490
+        },
+        "cartellone": {
+          "pieno": 3990,
+          "lancio": 1990
+        }
+      }
+    },
+    {
+      "id": "borgo",
+      "nome": "Village",
+      "da": 0,
+      "posti": {
+        "negozio": 6,
+        "cartellone": 2
+      },
+      "prezzo": {
+        "negozio": {
+          "pieno": 1990,
+          "lancio": 990
+        },
+        "cartellone": {
+          "pieno": 2990,
+          "lancio": 1490
+        }
+      }
+    }
+  ],
+  "checkout": {
+    "metropoli": {
+      "negozio": "https://buy.stripe.com/test_00w5kDbJAbq92uDeiO63K06",
+      "cartellone": "https://buy.stripe.com/test_aFacN514W0Lv1qzeiO63K07",
+      "negozio_misura": "https://buy.stripe.com/test_28EeVdaFweCl4CLdeK63K08"
+    },
+    "citta": {
+      "negozio": "https://buy.stripe.com/test_6oU14n8xo65P1qz8Yu63K09",
+      "cartellone": "https://buy.stripe.com/test_bJe3cv14WcudedlcaG63K0a",
+      "negozio_misura": "https://buy.stripe.com/test_28EcN53d43XHglt6Qm63K0b"
+    },
+    "borgo": {
+      "negozio": "https://buy.stripe.com/test_4gM00j7tkdyhedl4Ie63K0c",
+      "cartellone": "https://buy.stripe.com/test_fZu00j3d4gKt2uD6Qm63K0d",
+      "negozio_misura": "https://buy.stripe.com/test_dRmdR9bJA3XHb193Ea63K0e"
+    }
+  }
+}

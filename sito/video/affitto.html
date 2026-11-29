@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<base href="../">
+<title>Registra reel affitto · Italia Casa per Casa</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900&display=block" rel="stylesheet">
+<script type="importmap">{ "imports": { "three": "./vendor/three.module.min.js", "three/addons/": "./vendor/addons/" } }</script>
+<style>
+  :root { --ink: #152033; --giallo: #FFC93C; --rosso: #E0473C; --verde: #2E9B55; --blu: #3FA9F5; --grigio: #5B6475; }
+  html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: #8EBFD2; font-family: 'Nunito', sans-serif; }
+  #mappa { position: absolute; inset: 0; width: 1080px; height: 1920px; display: block; }
+  #velo { position: absolute; inset: 0; background: #fff; opacity: 0; pointer-events: none; }
+  #vignetta { position: absolute; inset: 0; pointer-events: none; opacity: 0; background: radial-gradient(ellipse at 50% 45%, transparent 55%, rgba(10, 15, 50, .6) 100%); }
+  .forte { color: #fff; font-weight: 900; -webkit-text-stroke: 16px var(--ink); paint-order: stroke fill; text-transform: uppercase; letter-spacing: 1px; }
+  .forte .g, .g { color: var(--giallo); }
+  .forte .r { color: #FF6B5E; }
+  #sott { position: absolute; left: 40px; right: 40px; top: 1330px; text-align: center; font-size: 92px; line-height: 1.1; }
+  #fisso { position: absolute; left: 50%; top: 1588px; transform: translateX(-50%); white-space: nowrap; background: rgba(255, 255, 255, .94); color: var(--ink); font-size: 36px; font-weight: 900; border: 4px solid var(--ink); border-radius: 999px; padding: 6px 26px; box-shadow: 0 5px 0 rgba(21,32,51,.25); }
+  .stamp { position: absolute; left: 0; right: 0; text-align: center; opacity: 0; line-height: 1.04; }
+  .el { position: absolute; opacity: 0; }
+  /* cartello immobiliare */
+  #cartello { left: 130px; right: 130px; top: 230px; }
+  #cartello .asta { position: absolute; left: 50%; top: 100%; width: 26px; height: 500px; margin-left: -13px; background: linear-gradient(90deg, #6B4A2E, #9C6B45, #6B4A2E); border: 6px solid var(--ink); border-top: none; z-index: -1; }
+  #cartello .tav { background: #fff; border: 10px solid var(--ink); border-radius: 30px; overflow: hidden; box-shadow: 0 16px 0 rgba(21,32,51,.3); text-align: center; }
+  #cartello .h { background: var(--rosso); color: #fff; font-size: 104px; font-weight: 900; letter-spacing: 6px; padding: 8px 0 4px; border-bottom: 10px solid var(--ink); }
+  #cartello .h.aff { background: var(--blu); }
+  #cartello .d { font-size: 50px; font-weight: 900; color: var(--grigio); margin-top: 18px; }
+  #cartello .p { font-size: 132px; font-weight: 900; color: var(--ink); font-variant-numeric: tabular-nums; line-height: 1.1; padding-bottom: 18px; }
+  #cartello .p small { font-size: 60px; color: var(--grigio); }
+  #spese i { position: absolute; left: 0; top: 0; font-style: normal; font-size: 74px; font-weight: 900; color: #fff; background: var(--rosso); border: 7px solid var(--ink); border-radius: 999px; padding: 4px 26px; opacity: 0; white-space: nowrap; box-shadow: 0 8px 0 rgba(21,32,51,.3); }
+  /* etichetta prezzo */
+  #prezzo { left: 0; right: 0; top: 260px; text-align: center; }
+  #prezzo .vecchio { display: inline-block; position: relative; font-size: 120px; font-weight: 900; color: #fff; -webkit-text-stroke: 20px var(--ink); paint-order: stroke fill; }
+  #prezzo .vecchio:after { content: ''; position: absolute; left: -20px; right: -20px; top: 50%; height: 26px; margin-top: -13px; background: var(--rosso); border: 6px solid var(--ink); border-radius: 12px; transform: rotate(-8deg) scaleX(var(--k, 0)); transform-origin: 0 50%; }
+  #prezzo .nuovo { display: inline-block; margin-top: 20px; background: var(--giallo); border: 10px solid var(--ink); border-radius: 40px; padding: 10px 44px 14px; font-size: 108px; font-weight: 900; color: var(--ink); box-shadow: 0 16px 0 rgba(21,32,51,.3); opacity: 0; }
+  #prezzo .nuovo small { display: block; font-size: 46px; color: var(--ink); letter-spacing: 2px; }
+  /* chips (mobili, decorazioni) */
+  .chips { position: absolute; left: 60px; right: 60px; top: 240px; display: flex; flex-wrap: wrap; justify-content: center; gap: 22px; }
+  .chips span { background: #fff; border: 8px solid var(--ink); border-radius: 999px; padding: 10px 34px; font-size: 64px; font-weight: 900; color: var(--ink); box-shadow: 0 10px 0 rgba(21,32,51,.3); opacity: 0; }
+  .chips.notte span { background: #1F2A55; color: #fff; border-color: #fff; box-shadow: 0 0 30px rgba(255,201,60,.6); }
+  /* niente mutuo / condominio */
+  #niente { left: 70px; right: 70px; top: 260px; display: grid; grid-template-columns: 1fr 1fr; gap: 30px; }
+  #niente div { position: relative; background: #fff; border: 9px solid var(--ink); border-radius: 36px; padding: 26px 10px; text-align: center; box-shadow: 0 14px 0 rgba(21,32,51,.3); opacity: 0; }
+  #niente b { display: block; font-size: 120px; line-height: 1.1; }
+  #niente span { display: block; font-size: 50px; font-weight: 900; color: var(--ink); }
+  #niente em { position: absolute; left: 50%; top: 82px; font-style: normal; font-size: 170px; line-height: 1; margin: -85px 0 0 -85px; width: 170px; text-align: center; opacity: 0; filter: drop-shadow(0 8px 0 rgba(21,32,51,.35)); }
+  #coriandoli i { position: absolute; left: 0; top: 0; font-style: normal; font-size: 80px; opacity: 0; }
+  /* contatti */
+  #contatti { left: 80px; right: 80px; top: 300px; background: #fff; border: 8px solid var(--ink); border-radius: 36px; box-shadow: 0 14px 0 rgba(21,32,51,.3); padding: 20px 26px; }
+  #contatti .h { font-size: 44px; font-weight: 900; color: var(--grigio); margin-bottom: 10px; text-align: center; }
+  #contatti .r { display: flex; align-items: center; gap: 22px; padding: 12px 0; opacity: 0; }
+  #contatti .r b { width: 120px; height: 120px; border-radius: 50%; border: 6px solid var(--ink); display: flex; align-items: center; justify-content: center; font-size: 70px; flex: none; }
+  #contatti .r span { font-size: 46px; font-weight: 900; color: var(--ink); flex: 1; line-height: 1.15; }
+  #contatti .r span small { display: block; font-size: 32px; color: var(--grigio); }
+  #contatti .r em { font-style: normal; font-size: 40px; font-weight: 900; color: #fff; background: var(--blu); border: 5px solid var(--ink); border-radius: 999px; padding: 4px 22px; }
+  #aereo { left: 0; top: 0; font-size: 150px; }
+  #tocco { position: absolute; width: 130px; height: 130px; margin: -65px 0 0 -65px; border-radius: 50%; background: rgba(255,255,255,.55); border: 6px solid #fff; opacity: 0; pointer-events: none; z-index: 5; }
+  #tags .tg { position: absolute; transform: translate(-50%, -100%); background: var(--giallo); border: 6px solid var(--ink); border-radius: 999px; padding: 6px 24px; font-size: 44px; font-weight: 900; color: var(--ink); white-space: nowrap; box-shadow: 0 6px 0 rgba(21,32,51,.25); }
+</style>
+</head>
+<body>
+<canvas id="mappa"></canvas>
+<div id="vignetta"></div>
+<div id="velo"></div>
+<div id="tags"></div>
+<div id="cartello" class="el"><div class="asta"></div><div class="tav"><div class="h">VENDESI</div><div class="d">🏢 Bilocale · Milano</div><div class="p">0 €</div></div></div>
+<div id="spese"></div>
+<div id="prezzo" class="el"><div class="vecchio">300.000 €</div><br><div class="nuovo"><small>LA TUA CASA</small>MENO DI 10 €</div></div>
+<div id="mobili" class="chips"><span>✅ Divano</span><span>✅ Cucina</span><span>✅ Camino</span><span>✅ Pianoforte</span></div>
+<div id="deco" class="chips notte"><span>🌈 Luci</span><span>👑 Corona</span><span>🎆 Fuochi</span></div>
+<div id="niente" class="el"><div><b>🏦</b><span>MUTUO</span><em>❌</em></div><div><b>🏢</b><span>CONDOMINIO</span><em>❌</em></div></div>
+<div id="coriandoli"></div>
+<div id="contatti" class="el"><div class="h">📤 Invia a…</div>
+  <div class="r"><b style="background:#FFE3EF">🏚️</b><span>Luca<small>cerca casa da anni</small></span><em>INVIA</em></div>
+  <div class="r"><b style="background:#D5F7EF">🔑</b><span>Sara<small>paga l’affitto a Milano</small></span><em>INVIA</em></div></div>
+<div id="aereo" class="el">✈️</div>
+<div id="stampi"></div>
+<div id="tocco"></div>
+<div id="sott" class="forte"></div>
+<div id="fisso">🏠 La tua casa, per sempre · link in bio</div>
+<script type="module" src="video/affitto.js"></script>
+</body>
+</html>

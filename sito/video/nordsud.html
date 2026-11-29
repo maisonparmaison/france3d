@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<base href="../">
+<title>Registra reel nordsud · Italia Casa per Casa</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900&display=block" rel="stylesheet">
+<script type="importmap">{ "imports": { "three": "./vendor/three.module.min.js", "three/addons/": "./vendor/addons/" } }</script>
+<style>
+  :root { --ink: #152033; --giallo: #FFC93C; --rosso: #CE2B37; --verde: #009246; --blu: #3FA9F5; }
+  html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: #8EBFD2; font-family: 'Nunito', sans-serif; }
+  #mappa, #punti { position: absolute; inset: 0; width: 1080px; height: 1920px; display: block; }
+  #velo { position: absolute; inset: 0; background: #fff; opacity: 0; pointer-events: none; }
+  .forte { color: #fff; font-weight: 900; -webkit-text-stroke: 16px var(--ink); paint-order: stroke fill; text-transform: uppercase; letter-spacing: 1px; }
+  .forte .g, .g { color: var(--giallo); }
+  .forte .v { color: #3CCB7F; }
+  .forte .r { color: #FF5A5F; }
+  #sott { position: absolute; left: 40px; right: 40px; top: 1330px; text-align: center; font-size: 92px; line-height: 1.1; }
+  #fisso { position: absolute; left: 50%; top: 1588px; transform: translateX(-50%); white-space: nowrap; background: rgba(255, 255, 255, .94); color: var(--ink); font-size: 36px; font-weight: 900; border: 4px solid var(--ink); border-radius: 999px; padding: 6px 26px; box-shadow: 0 5px 0 rgba(21,32,51,.25); }
+  #onda { position: absolute; left: 50%; top: 60px; transform: translateX(-50%); white-space: nowrap; background: #fff; color: var(--ink); font-size: 42px; font-weight: 900; border: 5px solid var(--ink); border-radius: 999px; padding: 6px 30px; box-shadow: 0 6px 0 rgba(21,32,51,.3); }
+  #onda b { color: var(--verde); } #onda i { font-style: normal; color: var(--rosso); }
+  #titolo { position: absolute; left: 20px; right: 20px; top: 170px; text-align: center; opacity: 0; transform-origin: 50% 0; }
+  #titolo .t1 { font-size: 140px; -webkit-text-stroke-width: 24px; line-height: 1; }
+  #titolo .t2 { font-size: 96px; -webkit-text-stroke-width: 18px; margin-top: 8px; }
+  .stamp { position: absolute; left: 0; right: 0; text-align: center; opacity: 0; line-height: 1.04; }
+  .conta { position: absolute; left: 0; right: 0; text-align: center; opacity: 0; }
+  .conta span { display: inline-block; background: #fff; border: 8px solid var(--ink); border-radius: 36px; padding: 6px 40px 14px; font-size: 120px; font-weight: 900; color: var(--ink); box-shadow: 0 12px 0 rgba(21,32,51,.3); font-variant-numeric: tabular-nums; line-height: 1.05; }
+  .conta small { display: block; font-size: 44px; }
+  #placar { position: absolute; left: 60px; right: 60px; top: 230px; opacity: 0; background: #fff; border: 8px solid var(--ink); border-radius: 36px; box-shadow: 0 14px 0 rgba(21,32,51,.3); padding: 22px 26px 10px; }
+  #placar .h { text-align: center; font-size: 40px; font-weight: 900; color: #5B6475; letter-spacing: 2px; margin-bottom: 10px; }
+  #placar .riga { position: relative; height: 120px; margin-bottom: 16px; opacity: 0; }
+  #placar .bar { position: absolute; left: 0; top: 0; bottom: 0; border: 6px solid var(--ink); border-radius: 24px; box-sizing: border-box; width: 0; }
+  #placar .lab { position: absolute; left: 22px; top: 50%; transform: translateY(-50%); font-size: 50px; font-weight: 900; color: #fff; -webkit-text-stroke: 9px var(--ink); paint-order: stroke fill; white-space: nowrap; }
+  #placar .pts { position: absolute; right: 16px; top: 50%; transform: translateY(-50%); font-size: 58px; font-weight: 900; color: var(--ink); font-variant-numeric: tabular-nums; background: rgba(255,255,255,.92); border-radius: 18px; padding: 0 14px; }
+  #placar .crown { position: absolute; left: -34px; top: -46px; font-size: 80px; opacity: 0; }
+  #placar .n .bar { background: var(--verde); } #placar .c .bar { background: #F4F4F4; } #placar .s .bar { background: var(--rosso); }
+  #squadre { position: absolute; left: 0; right: 0; top: 300px; text-align: center; }
+  #squadre > div { display: block; width: 640px; margin: 0 auto 28px; opacity: 0; font-size: 104px; font-weight: 900; color: #fff; -webkit-text-stroke: 16px var(--ink); paint-order: stroke fill; border: 9px solid var(--ink); border-radius: 999px; padding: 6px 0 12px; box-shadow: 0 12px 0 rgba(21,32,51,.3); }
+  #squadre .n { background: var(--verde); } #squadre .c { background: #fff; color: #fff; } #squadre .s { background: var(--rosso); }
+  .comm { position: absolute; left: 60px; right: 60px; background: #fff; border: 6px solid var(--ink); border-radius: 36px; padding: 18px 26px; box-shadow: 0 10px 0 rgba(21,32,51,.25); opacity: 0; display: flex; align-items: center; gap: 20px; box-sizing: border-box; }
+  .comm .av { width: 90px; height: 90px; border-radius: 50%; border: 5px solid var(--ink); flex: none; display: flex; align-items: center; justify-content: center; font-size: 50px; }
+  .comm .tx { flex: 1; font-size: 52px; font-weight: 900; color: var(--ink); line-height: 1.2; }
+  .comm .tx small { display: block; font-size: 30px; color: #5B6475; }
+  .comm .cur { display: inline-block; width: 5px; height: 50px; background: var(--ink); vertical-align: -8px; margin-left: 4px; }
+  .comm .piu { position: absolute; right: -20px; top: -36px; font-size: 54px; font-weight: 900; color: var(--ink); background: var(--giallo); border: 6px solid var(--ink); border-radius: 999px; padding: 0 22px; opacity: 0; }
+  #share { position: absolute; left: 50px; right: 50px; top: 300px; opacity: 0; background: #fff; border: 8px solid var(--ink); border-radius: 40px; box-shadow: 0 14px 0 rgba(21,32,51,.3); padding: 26px 26px 34px; text-align: center; }
+  #share .h { font-size: 50px; font-weight: 900; color: var(--ink); margin-bottom: 20px; }
+  #share .vid { display: inline-block; width: 200px; height: 300px; border-radius: 26px; border: 6px solid var(--ink); background: linear-gradient(180deg, var(--verde) 0 33%, #fff 33% 66%, var(--rosso) 66%); vertical-align: middle; position: relative; }
+  #share .vid::after { content: '▶'; position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); font-size: 80px; color: var(--ink); }
+  #share .chi { display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle; margin-left: 40px; }
+  #share .chi b { width: 170px; height: 170px; border-radius: 50%; border: 7px solid var(--ink); background: #FFD9DB; display: flex; align-items: center; justify-content: center; font-size: 100px; }
+  #share .chi small { font-size: 38px; font-weight: 900; color: var(--rosso); margin-top: 8px; }
+  #share .bt { display: block; margin: 26px auto 0; width: 520px; font-size: 64px; font-weight: 900; color: #fff; background: var(--blu); border: 7px solid var(--ink); border-radius: 999px; padding: 8px 0; }
+  #aereo { position: absolute; left: 0; top: 0; font-size: 150px; opacity: 0; }
+  #zzz i, #cuori i { position: absolute; left: 0; top: 0; font-style: normal; font-size: 90px; opacity: 0; }
+  #tocco { position: absolute; width: 130px; height: 130px; margin: -65px 0 0 -65px; border-radius: 50%; background: rgba(255,255,255,.55); border: 6px solid #fff; opacity: 0; pointer-events: none; }
+</style>
+</head>
+<body>
+<canvas id="mappa"></canvas>
+<canvas id="punti" width="1080" height="1920"></canvas>
+<div id="velo"></div>
+<div id="onda">🇮🇹 <b>NORD</b> · CENTRO · <i>SUD</i></div>
+<div id="titolo" class="forte"><div class="t1"></div><div class="t2 g"></div></div>
+<div id="ccase" class="conta" style="top:330px"><span></span></div>
+<div id="placar"><div class="h">⚔️ PUNTI DELLA SETTIMANA</div>
+  <div class="riga n"><div class="bar"></div><div class="lab">🟢 NORD</div><div class="pts">0</div><div class="crown">👑</div></div>
+  <div class="riga s"><div class="bar"></div><div class="lab">🔴 SUD E ISOLE</div><div class="pts">0</div></div>
+  <div class="riga c"><div class="bar"></div><div class="lab">⚪ CENTRO</div><div class="pts">0</div></div></div>
+<div id="zzz"></div>
+<div id="squadre"><div class="n">NORD</div><div class="c">CENTRO</div><div class="s">SUD</div></div>
+<div id="comm1" class="comm" style="top:330px"><div class="av" style="background:#C9F2D9">😎</div><div class="tx"><small>@marco_bg</small><span class="txt"></span><span class="cur"></span></div><div class="piu">+5 ⭐</div></div>
+<div id="comm2" class="comm" style="top:540px"><div class="av" style="background:#FFD9DB">🔥</div><div class="tx"><small>@ciro.na</small><span class="txt"></span><span class="cur"></span></div><div class="piu">+5 ⭐</div></div>
+<div id="comm3" class="comm" style="top:750px"><div class="av" style="background:#EEF1F6">🙂</div><div class="tx"><small>@giulia.rm</small><span class="txt"></span><span class="cur"></span></div><div class="piu">+5 ⭐</div></div>
+<div id="share"><div class="h">📤 Invia a…</div><div class="vid"></div><div class="chi"><b>🧑</b><small>🔴 AMICO DEL SUD</small></div><div class="bt">INVIA ✈️</div></div>
+<div id="aereo">✈️</div>
+<div id="stampi"></div>
+<div id="cuori"></div>
+<div id="tocco"></div>
+<div id="sott" class="forte"></div>
+<div id="fisso">📤 Mandalo a un amico dell'altra squadra</div>
+<script type="module" src="video/nordsud.js"></script>
+</body>
+</html>

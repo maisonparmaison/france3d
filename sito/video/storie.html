@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<title>Storie novità · Italia Casa per Casa</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900&display=block" rel="stylesheet">
+<style>
+  :root { --ink: #152033; --giallo: #FFC93C; }
+  html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: #8EBFD2; font-family: 'Nunito', sans-serif; }
+  .bg { position: absolute; inset: 0; }
+  .bg img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .meta { position: absolute; left: 0; right: 0; height: 50%; overflow: hidden; }
+  .meta img { width: 100%; height: 100%; object-fit: cover; }
+  .meta.su { top: 0; } .meta.giu { top: 50%; border-top: 10px solid var(--ink); }
+  .etic { position: absolute; left: 40px; background: #fff; border: 7px solid var(--ink); border-radius: 999px; padding: 6px 30px; font-weight: 900; font-size: 46px; color: var(--ink); box-shadow: 0 8px 0 rgba(21,32,51,.3); }
+  .ombra-su { position: absolute; left: 0; right: 0; top: 0; height: 700px; background: linear-gradient(rgba(21,32,51,.55), rgba(21,32,51,0)); }
+  .ombra-giu { position: absolute; left: 0; right: 0; bottom: 0; height: 760px; background: linear-gradient(rgba(21,32,51,0), rgba(21,32,51,.6)); }
+  .forte { color: #fff; font-weight: 900; -webkit-text-stroke: 18px var(--ink); paint-order: stroke fill; text-transform: uppercase; letter-spacing: 1px; text-align: center; line-height: 1.04; }
+  .g { color: var(--giallo); }
+  .tit { position: absolute; left: 40px; right: 40px; top: 230px; }
+  .sub { position: absolute; left: 50px; right: 50px; bottom: 300px; }
+  .marchio { position: absolute; left: 50%; top: 110px; transform: translateX(-50%); white-space: nowrap; background: rgba(255,255,255,.95); border: 5px solid var(--ink); border-radius: 999px; padding: 8px 30px; font-weight: 900; font-size: 36px; color: var(--ink); }
+  .badge { display: inline-block; background: #E0473C; color: #fff; border-radius: 999px; padding: 2px 18px; font-size: 30px; margin-left: 10px; -webkit-text-stroke: 0; vertical-align: 6px; }
+  .pisa { position: absolute; left: 50%; top: 560px; transform: translateX(-50%); width: 560px; border: 10px solid var(--ink); border-radius: 40px; overflow: hidden; box-shadow: 0 20px 0 rgba(21,32,51,.3); }
+  .pisa img { display: block; width: 100%; image-rendering: auto; }
+  .blocco { position: absolute; left: 60px; right: 60px; display: flex; flex-direction: column; align-items: center; gap: 22px; }
+  .box { background: rgba(255,255,255,.96); border: 8px solid var(--ink); border-radius: 44px; padding: 30px 38px; font-weight: 900; font-size: 50px; color: var(--ink); text-align: center; line-height: 1.22; box-shadow: 0 14px 0 rgba(21,32,51,.3); }
+  .box .g2 { color: #C9302C; } .box small { display: block; font-size: 36px; color: #5B6475; margin-top: 10px; }
+  .riga { display: flex; align-items: center; gap: 20px; font-size: 62px; justify-content: flex-start; padding: 6px 0; }
+  .riga b { font-size: 72px; }
+  .chip { background: #fff; border: 7px solid var(--ink); border-radius: 999px; padding: 12px 36px; font-weight: 900; font-size: 50px; color: var(--ink); box-shadow: 0 10px 0 rgba(21,32,51,.3); text-align: center; }
+  .chip.oro { background: linear-gradient(135deg, #FFE38A, #FFC93C); font-size: 52px; border-radius: 40px; padding: 18px 36px; }
+  .mini { color: #fff; font-weight: 900; font-size: 40px; -webkit-text-stroke: 9px var(--ink); paint-order: stroke fill; text-align: center; }
+  .spazio { position: absolute; left: 140px; right: 140px; height: 230px; border: 6px dashed rgba(255,255,255,.75); border-radius: 40px; display: flex; align-items: center; justify-content: center; color: rgba(255,255,255,.9); font-weight: 900; font-size: 34px; text-align: center; }
+</style>
+</head>
+<body>
+<div id="c"></div>
+<script>
+const n = +new URLSearchParams(location.search).get('n') || 1;
+const segnaposto = new URLSearchParams(location.search).has('guida');   // ?guida: mostra onde vai o adesivo (só para conferir)
+const T = (righe, size) => righe.map(([t, g]) => `<div style="font-size:${size}px;-webkit-text-stroke-width:${Math.round(size * 0.19)}px"${g ? ' class="g"' : ''}>${t}</div>`).join('');
+const S = {
+  1: { bg: 'castello', tit: T([['🔥 Novità', 1], ['nel gioco', 0]], 150), sub: T([['Ecco cosa è', 0], ['arrivato 👉', 1]], 104) },
+  2: { bg: 'castelli', tit: T([['🏰 È arrivato', 0], ['il castello!', 1]], 128), sub: T([['Solo 1 per regione', 1], ['chi arriva prima', 0], ['è suo per sempre', 0]], 86), spazio: [650, '📊 Qui il sondaggio:<br>«La tua regione ce l’ha già?»'] },
+  3: { su: 'esterno-notte', giu: 'interno', eti: ['🎨 FUORI', '🛋️ DENTRO'], tit: T([['La tua casa', 1]], 132), sub: T([['Decorala dentro', 0], ['e fuori, per sempre', 1]], 92) },
+  4: { su: 'vespa', giu: 'strada', eti: ['🛵 IN CITTÀ', '🛣️ IN STRADA'], tit: T([['Bici, Vespa', 1], ['e auto', 0]], 132), sub: T([['E la strada per', 0], ['la città vicina 🏘️', 1]], 92) },
+  5: { bg: 'tesoro', tit: T([['🧭 Caccia', 0], ['al tesoro', 1]], 140), sub: T([['Passeggia con il tuo', 0], ['personaggio:', 0], ['crediti gratis', 1], ['ogni giorno', 0]], 88) },
+  6: { pisa: true, tit: T([['🏛️ Torre', 0], ['di Pisa', 1]], 140), sub: T([['La vera Torre ha 8 piani', 0], ['Tu quanti ne fai? 🤔', 1]], 80), spazio: [1650, '🔗 Qui l’adesivo LINK<br>italiacasapercasa.com'] },
+  // 23/11: novidades + sonho + apoio (recarga) + agradecimento
+  7: { bg: 'castelli', tit: T([['❤️ Grazie', 0], ['Italia!', 1]], 150), blocco: [760, `<div class="box" style="text-align:left"><div class="mini" style="text-align:center;-webkit-text-stroke:0;color:#5B6475;font-size:42px">IN UN MESE</div>
+      <div class="riga">🏠 <b>32.744</b> case</div><div class="riga">👤 <b>331</b> giocatori</div><div class="riga">👀 <b>1.000+</b> visite al giorno</div></div>`], sub: T([['Ecco cosa è', 0], ['cambiato 👉', 1]], 96) },
+  8: { bg: 'casa-grande', tit: T([['🏠 La tua casa', 0], ['ora è grande', 1]], 118), blocco: [1060, `<div class="chip">🚪 5 stanze da arredare</div><div class="chip">🔄 Giri a 360°</div><div class="chip">🚶 Entri e cammini dentro</div><div class="chip">🖼️ Quadri su ogni parete</div>`] },
+  9: { bg: 'casa-dentro', tit: T([['🚀 Il nostro', 0], ['sogno', 1]], 112), blocco: [640, `<div class="box">Diventare il<br><span class="g2">«Roblox italiano»</span><small>un mondo tutto da esplorare, sicuro anche per i più piccoli</small></div>
+      <div class="chip">🛡️ Controllo dei genitori su tutto<br><span style="font-size:36px;color:#5B6475">ci stiamo lavorando</span></div><div class="chip">🎄 Tante novità fino a Natale</div>`] },
+  10: { bg: 'esterno-notte', tit: T([['💛 Ci dai', 0], ['una mano?', 1]], 140), blocco: [560, `<div class="box">Costruire il gioco ha dei costi:<br>server e sviluppo.<small>Se ci credi, sostienilo con una ricarica di crediti: tutto torna nel gioco.</small></div>
+      <div class="chip oro">🎁 Prima ricarica: crediti DOPPI<br>4,99 € = 1.000 💰 = la tua casa</div><div class="mini">Minorenne? Chiedi prima a un genitore</div>`], spazio: [1560, '🔗 Qui l’adesivo LINK<br>italiacasapercasa.com'] },
+  11: { bg: 'castello', tit: T([['🙏 Stasera vi', 0], ['ringraziamo', 1], ['uno per uno', 0]], 112), blocco: [760, `<div class="box">Chi sostiene il gioco <span class="g2">OGGI</span>:<br>spunta<br>«🙏 Ringraziami nelle storie»<small>e il tuo @ finisce qui, nelle nostre storie</small></div>`], spazio: [1560, '🔗 Qui l’adesivo LINK<br>italiacasapercasa.com'] },
+}[n];
+let h = '';
+if (S.bg) h += `<div class="bg"><img src="storie-img/${S.bg}.jpg"></div>`;
+if (S.su) h += `<div class="meta su"><img src="storie-img/${S.su}.jpg"></div><div class="meta giu"><img src="storie-img/${S.giu}.jpg"></div>`;
+if (S.pisa) h += `<div class="bg" style="background:linear-gradient(#8EC5E8,#DDF0FA 60%,#7FB55C 60%)"></div><div class="pisa"><img src="storie-img/pisa.png"></div>`;
+h += '<div class="ombra-su"></div><div class="ombra-giu"></div>';
+if (S.eti) h += `<div class="etic" style="top:${960 - 110}px">${S.eti[0]}</div><div class="etic" style="top:${960 + 40}px">${S.eti[1]}</div>`;
+h += `<div class="marchio">🏠 Italia Casa per Casa <span class="badge">NOVITÀ</span></div>`;
+h += `<div class="tit forte">${S.tit}</div>${S.sub ? `<div class="sub forte">${S.sub}</div>` : ''}`;
+if (S.blocco) h += `<div class="blocco" style="top:${S.blocco[0]}px">${S.blocco[1]}</div>`;
+if (S.spazio && segnaposto) h += `<div class="spazio" style="top:${S.spazio[0]}px">${S.spazio[1]}</div>`;
+document.getElementById('c').innerHTML = h;
+document.fonts.load('900 100px Nunito').then(() => Promise.all([...document.images].map(i => i.complete ? 1 : new Promise(r => { i.onload = i.onerror = r; })))).then(() => { window.__fase = 'pronto'; });
+</script>
+</body>
+</html>

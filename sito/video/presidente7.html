@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<base href="../">
+<title>Registra reel presidente7 · Italia Casa per Casa</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900&display=block" rel="stylesheet">
+<script type="importmap">{ "imports": { "three": "./vendor/three.module.min.js", "three/addons/": "./vendor/addons/" } }</script>
+<style>
+  :root { --ink: #152033; --giallo: #FFC93C; --rosso: #CE2B37; --verde: #009246; --blu: #2F6FB3; --az: #3FA9F5; }
+  html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: #8EBFD2; font-family: 'Nunito', sans-serif; }
+  #mappa { position: absolute; inset: 0; width: 1080px; height: 1920px; display: block; }
+  #velo { position: absolute; inset: 0; background: #fff; opacity: 0; pointer-events: none; }
+  .forte { color: #fff; font-weight: 900; -webkit-text-stroke: 16px var(--ink); paint-order: stroke fill; text-transform: uppercase; letter-spacing: 1px; }
+  .forte .g, .g { color: var(--giallo); }
+  .forte .r { color: #FF6B6B; }
+  #sott { position: absolute; left: 40px; right: 40px; top: 1330px; text-align: center; font-size: 92px; line-height: 1.1; }
+  #fisso { position: absolute; left: 50%; top: 1588px; transform: translateX(-50%); white-space: nowrap; background: rgba(255, 255, 255, .94); color: var(--ink); font-size: 36px; font-weight: 900; border: 4px solid var(--ink); border-radius: 999px; padding: 6px 26px; box-shadow: 0 5px 0 rgba(21,32,51,.25); }
+  #onda { position: absolute; left: 50%; top: 60px; transform: translateX(-50%); white-space: nowrap; background: var(--giallo); color: var(--ink); font-size: 42px; font-weight: 900; border: 5px solid var(--ink); border-radius: 999px; padding: 6px 30px; box-shadow: 0 6px 0 rgba(21,32,51,.3); }
+  .stamp { position: absolute; left: 0; right: 0; text-align: center; opacity: 0; line-height: 1.04; }
+  #etichette > div { position: absolute; left: 0; top: 0; opacity: 0; transform-origin: 50% 100%; }
+  .cartello { display: flex; flex-direction: column; align-items: center; }
+  .cartello .box { background: var(--giallo); border: 5px solid var(--ink); border-radius: 22px; padding: 10px 26px 12px; text-align: center; box-shadow: 0 6px 0 rgba(21,32,51,.25); white-space: nowrap; }
+  .cartello .box b { display: block; font-size: 46px; font-weight: 900; color: var(--ink); line-height: 1.05; }
+  .cartello .box small { display: block; font-size: 28px; font-weight: 900; color: #3B2A08; }
+  .cartello.vuoto .box { background: #fff; }
+  .cartello.rosso .box { background: #FFD9DB; }
+  .cartello .freccia { width: 0; height: 0; border-left: 14px solid transparent; border-right: 14px solid transparent; border-top: 16px solid var(--ink); }
+  .card { position: absolute; left: 90px; right: 90px; top: 280px; opacity: 0; background: #fff; border: 9px solid var(--ink); border-radius: 44px; box-shadow: 0 16px 0 rgba(21,32,51,.3); text-align: center; overflow: hidden; }
+  .card .h { background: var(--giallo); color: var(--ink); font-size: 50px; font-weight: 900; padding: 12px 0; border-bottom: 8px solid var(--ink); }
+  .card .big { font-size: 200px; font-weight: 900; line-height: 1.05; color: var(--giallo); -webkit-text-stroke: 20px var(--ink); paint-order: stroke fill; font-variant-numeric: tabular-nums; }
+  .card .sub { font-size: 58px; font-weight: 900; color: var(--ink); padding-bottom: 20px; line-height: 1.15; }
+  #dom .h { background: var(--rosso); color: #fff; }
+  #oggi { position: absolute; left: 0; right: 0; top: 760px; text-align: center; opacity: 0; }
+  #oggi span { display: inline-block; background: var(--verde); color: #fff; font-size: 68px; font-weight: 900; border: 7px solid var(--ink); border-radius: 999px; padding: 6px 40px; box-shadow: 0 10px 0 rgba(21,32,51,.3); }
+  #podio { position: absolute; left: 60px; right: 60px; top: 230px; height: 760px; opacity: 0; background: #fff; border: 8px solid var(--ink); border-radius: 36px; box-shadow: 0 14px 0 rgba(21,32,51,.3); }
+  #podio .h { text-align: center; font-size: 42px; font-weight: 900; color: #5B6475; letter-spacing: 2px; padding-top: 16px; }
+  #podio .rg { position: absolute; left: 22px; right: 22px; height: 140px; border: 6px solid var(--ink); border-radius: 26px; background: #EEF1F6; display: flex; align-items: center; gap: 16px; padding: 0 20px; box-sizing: border-box; }
+  #podio .rg b { font-size: 70px; width: 96px; text-align: center; }
+  #podio .rg .n { font-size: 52px; font-weight: 900; color: var(--ink); line-height: 1.05; }
+  #podio .rg .n small { display: block; font-size: 30px; color: #5B6475; }
+  #podio .rg .v { margin-left: auto; font-size: 56px; font-weight: 900; color: var(--ink); font-variant-numeric: tabular-nums; }
+  #podio .rg.pres { background: #FFF3D6; }
+  #podio .rg.giu { background: #FFD9DB; }
+  #contatti { position: absolute; left: 70px; right: 70px; top: 300px; opacity: 0; background: #fff; border: 8px solid var(--ink); border-radius: 36px; box-shadow: 0 14px 0 rgba(21,32,51,.3); padding: 20px 26px; }
+  #contatti .h { font-size: 44px; font-weight: 900; color: #5B6475; margin-bottom: 10px; text-align: center; }
+  #contatti .r { display: flex; align-items: center; gap: 22px; padding: 12px 0; opacity: 0; }
+  #contatti .r b { width: 120px; height: 120px; border-radius: 50%; border: 6px solid var(--ink); display: flex; align-items: center; justify-content: center; font-size: 70px; flex: none; }
+  #contatti .r span { font-size: 48px; font-weight: 900; color: var(--ink); flex: 1; line-height: 1.1; }
+  #contatti .r span small { display: block; font-size: 32px; color: #8A6400; }
+  #contatti .r em { font-style: normal; font-size: 40px; font-weight: 900; color: #fff; background: var(--az); border: 5px solid var(--ink); border-radius: 999px; padding: 4px 22px; }
+  #aereo { position: absolute; left: 0; top: 0; font-size: 150px; opacity: 0; }
+  #coriandoli i { position: absolute; left: 0; top: 0; width: 22px; height: 34px; border-radius: 4px; opacity: 0; }
+  #tocco { position: absolute; width: 130px; height: 130px; margin: -65px 0 0 -65px; border-radius: 50%; background: rgba(255,255,255,.55); border: 6px solid #fff; opacity: 0; pointer-events: none; }
+</style>
+</head>
+<body>
+<canvas id="mappa"></canvas>
+<div id="velo"></div>
+<div id="etichette"></div>
+<div id="onda">👑 ELEZIONI · IL NUOVO PRESIDENTE</div>
+<div id="dom" class="card"><div class="h">🗳️ OGNI DOMENICA</div><div class="big">21:00</div><div class="sub">PIÙ PUNTI = 👑<br>GOVERNI TU</div></div>
+<div id="conta" class="card"><div class="h">👑 IL NUOVO PRESIDENTE</div><div class="big">0</div><div class="sub">PUNTI · 📍 AVELLINO</div></div>
+<div id="oggi"><span>⚡ +5.000 SOLO OGGI</span></div>
+<div id="podio"><div class="h">🏛️ CLASSIFICA FINALE</div></div>
+<div id="coriandoli"></div>
+<div id="contatti"><div class="h">📤 Invia a…</div>
+  <div class="r"><b style="background:#DCE9FA">🧑</b><span>Marco<small>👑 lo vorresti Presidente?</small></span><em>INVIA</em></div>
+  <div class="r"><b style="background:#FFD9DB">👩</b><span>Giulia<small>👑 la vorresti Presidente?</small></span><em>INVIA</em></div></div>
+<div id="aereo">✈️</div>
+<div id="stampi"></div>
+<div id="tocco"></div>
+<div id="sott" class="forte"></div>
+<div id="fisso">👑 Il prossimo Presidente? Domenica alle 21</div>
+<script type="module" src="video/presidente7.js"></script>
+</body>
+</html>

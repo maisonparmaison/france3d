@@ -1,0 +1,147 @@
+@@ DE
+      const k = e.key.toLowerCase();
+      if (k === 'escape') {
+@@ PARA
+      // posição física (e.code): no AZERTY francês o ZQSD cai em KeyW/KeyA/KeyS/KeyD, como o WASD do QWERTY
+      const k = tecla(e);
+      if (k === 'escape') {
+@@ FIM
+@@ DE
+    addEventListener('keyup', e => this.teclas.delete(e.key.toLowerCase()));
+@@ PARA
+    addEventListener('keyup', e => this.teclas.delete(tecla(e)));
+@@ FIM
+@@ DE
+const km = d => (d < 10 ? d.toFixed(1).replace('.', ',') : String(Math.round(d)));
+@@ PARA
+const km = d => (d < 10 ? d.toFixed(1).replace('.', ',') : String(Math.round(d)));
+const tecla = e => ({ KeyW: 'w', KeyA: 'a', KeyS: 's', KeyD: 'd', KeyQ: 'q', KeyE: 'e', KeyM: 'm' })[e.code] ?? e.key.toLowerCase();
+@@ FIM
+@@ DE
+this.dica('🖱️ Muovi il mouse per guardarti intorno · Esc per liberarlo', 3500);
+@@ PARA
+this.dica('🖱️ Bouge la souris pour regarder autour de toi · Échap pour la libérer', 3500);
+@@ FIM
+@@ DE
+<button type="button" class="ps-esci" aria-label="Esci dalla passeggiata">✕ Esci</button>
+@@ PARA
+<button type="button" class="ps-esci" aria-label="Quitter la balade">✕ Quitter</button>
+@@ FIM
+@@ DE
+aria-label="Annulla percorso">✕</button>
+@@ PARA
+aria-label="Annuler l’itinéraire">✕</button>
+@@ FIM
+@@ DE
+      <div class="ps-azioni"><button type="button" class="ps-strada">🛣️ Strada</button><button type="button" class="ps-mezzo">🚶 A piedi</button><button type="button" class="ps-pg">🧍 Personaggio</button><button type="button" class="ps-casa" hidden>🏠 La mia casa</button></div>`;
+@@ PARA
+      <div class="ps-azioni"><button type="button" class="ps-strada">🛣️ Route</button><button type="button" class="ps-mezzo">🚶 À pied</button><button type="button" class="ps-pg">🧍 Personnage</button><button type="button" class="ps-casa" hidden>🏠 Ma maison</button></div>`;
+@@ FIM
+@@ DE
+    bt.textContent = info ? `${info.icona} ${info.nome.split(' ')[0]}` : '🚶 A piedi';
+@@ PARA
+    bt.textContent = info ? `${info.icona} ${info.nome.split(' ')[0]}` : '🚶 À pied';
+@@ FIM
+@@ DE
+    if (id) this.dica(`${this.infoMezzo(id).icona} ${String(this.velocita()).replace('.', ',')}× più veloce · 🛣️ Strada ti porta da solo in qualsiasi città`, 4000);
+@@ PARA
+    if (id) this.dica(`${this.infoMezzo(id).icona} ${String(this.velocita()).replace('.', ',')}× plus rapide · 🛣️ Route t’emmène tout seul dans n’importe quelle ville`, 4000);
+@@ FIM
+@@ DE
+    const own = this.posseduti(), n = v => Number(v).toLocaleString('it-IT');
+@@ PARA
+    const own = this.posseduti(), n = v => Number(v).toLocaleString('fr-FR').replace(/ /g, ' ');
+@@ FIM
+@@ DE
+${ho ? (this.mezzoId === id ? '✅ in uso' : 'tuo') : `${n(x.prezzo)} 💰`}
+@@ PARA
+${ho ? (this.mezzoId === id ? '✅ utilisé' : 'à toi') : `${n(x.prezzo)} 💰`}
+@@ FIM
+@@ DE
+    this.menu(`<h4>Come ti muovi?</h4><button type="button" class="ps-opz${!this.mezzoId ? ' on' : ''}" data-m="usa" data-v=""><span>🚶</span><b>A piedi</b><small>gratis</small></button>${righe}
+      <p>Con un veicolo vai più veloce e con la 🛣️ strada ti porta da solo in qualsiasi città. Comprato una volta, è tuo per sempre.</p>`);
+@@ PARA
+    this.menu(`<h4>Comment tu te déplaces ?</h4><button type="button" class="ps-opz${!this.mezzoId ? ' on' : ''}" data-m="usa" data-v=""><span>🚶</span><b>À pied</b><small>gratuit</small></button>${righe}
+      <p>Avec un véhicule, tu vas plus vite et la 🛣️ route t’emmène toute seule dans n’importe quelle ville. Acheté une fois, il est à toi pour toujours.</p>`);
+@@ FIM
+@@ DE
+`${String(x.velocita).replace('.', ',')}× più veloce e il pilota automatico sulle strade.`
+@@ PARA
+`${String(x.velocita).replace('.', ',')}× plus rapide et le pilote automatique sur les routes.`
+@@ FIM
+@@ DE
+${o.case} ${o.case === 1 ? 'casa' : 'case'}</small></button>`;
+@@ PARA
+${o.case} ${o.case === 1 ? 'maison' : 'maisons'}</small></button>`;
+@@ FIM
+@@ DE
+      ? `<p>${this.infoMezzo(this.mezzoId)?.icona ?? '🚗'} Pilota automatico: ti porto io, anche dall'altra parte dell'Italia.</p>`
+      : `<p>🧭 A piedi ti indico la strada (seguila o taglia per i prati). Con un veicolo il viaggio è automatico.</p><button type="button" class="ps-cta" data-m="mezzi">🚲 Scegli un veicolo</button>`;
+    this.menu(`<h4>🛣️ Dove vuoi andare?</h4><input class="ps-cerca" type="search" placeholder="Cerca una città…" autocomplete="off"><div class="ps-trovate"></div>
+      ${v.length ? `<p style="margin-top:4px">Città vicine a ${esc(l.nome)}</p>${lista}` : `<p>Da ${esc(l.nome)} non partono strade (isola?).</p>`}${nota}`);
+@@ PARA
+      ? `<p>${this.infoMezzo(this.mezzoId)?.icona ?? '🚗'} Pilote automatique : je t’emmène, même à l’autre bout de la France.</p>`
+      : `<p>🧭 À pied, je t’indique la route (suis-la ou coupe à travers champs). Avec un véhicule, le trajet est automatique.</p><button type="button" class="ps-cta" data-m="mezzi">🚲 Choisis un véhicule</button>`;
+    this.menu(`<h4>🛣️ Où veux-tu aller ?</h4><input class="ps-cerca" type="search" placeholder="Cherche une ville…" autocomplete="off"><div class="ps-trovate"></div>
+      ${v.length ? `<p style="margin-top:4px">Villes proches de ${esc(l.nome)}</p>${lista}` : `<p>Aucune route ne part de ${esc(l.nome)} (une île ?).</p>`}${nota}`);
+@@ FIM
+@@ DE
+'<p>Nessuna città con case.</p>'
+@@ PARA
+'<p>Aucune ville avec des maisons.</p>'
+@@ FIM
+@@ DE
+<p>Non c'è una strada da ${esc(this.l.nome)} a ${esc(dest.nome)} (c'è il mare in mezzo).</p>
+@@ PARA
+<p>Il n’y a pas de route de ${esc(this.l.nome)} à ${esc(dest.nome)} (la mer est au milieu).</p>
+@@ FIM
+@@ DE
+    this.dica(`🧭 Segui la freccia in alto e la linea viola sulla mappa: ${distTxt(Math.hypot(dest.x - this.pos.x, dest.z - this.pos.z))} fino a ${dest.nome}`, 4500);
+@@ PARA
+    this.dica(`🧭 Suis la flèche en haut et la ligne violette sur la carte : ${distTxt(Math.hypot(dest.x - this.pos.x, dest.z - this.pos.z))} jusqu’à ${dest.nome}`, 4500);
+@@ FIM
+@@ DE
+nome ?? (vic ? (dentro ? vic.nome : `vicino a ${vic.nome}`) : 'Destinazione')
+@@ PARA
+nome ?? (vic ? (dentro ? vic.nome : `près de ${vic.nome}`) : 'Destination')
+@@ FIM
+@@ DE
+this.ui.aviso(m.citta ? `🏁 Sei arrivato a ${P.nome}!` : '🏁 Sei arrivato a destinazione!'); return; }
+@@ PARA
+this.ui.aviso(m.citta ? `🏁 Tu es arrivé à ${P.nome} !` : '🏁 Tu es arrivé à destination !'); return; }
+@@ FIM
+@@ DE
+` · via ${via.nome}` : ''}`;
+@@ PARA
+` · par ${via.nome}` : ''}`;
+@@ FIM
+@@ DE
+    this.menu(`<h4>🛣️ Verso ${esc(dest.nome)}</h4><p>${tratti.length > 1 ? `${tratti.length} strade · ` : ''}${this.infoMezzo(this.mezzoId)?.icona ?? '🚗'} pilota automatico</p><button type="button" class="ps-cta" data-m="salta">⏩ Arriva subito</button>`);
+@@ PARA
+    this.menu(`<h4>🛣️ Vers ${esc(dest.nome)}</h4><p>${tratti.length > 1 ? `${tratti.length} routes · ` : ''}${this.infoMezzo(this.mezzoId)?.icona ?? '🚗'} pilote automatique</p><button type="button" class="ps-cta" data-m="salta">⏩ Arriver tout de suite</button>`);
+@@ FIM
+@@ DE
+    this.ui.aviso(`🏘️ Benvenuto a ${dest.nome}!`);
+@@ PARA
+    this.ui.aviso(`🏘️ Bienvenue à ${dest.nome} !`);
+@@ FIM
+@@ DE
+this.ui.aviso('🚶 Entra nel tuo account (è gratis) per passeggiare nella città.');
+@@ PARA
+this.ui.aviso('🚶 Connecte-toi à ton compte (c’est gratuit) pour te promener dans la ville.');
+@@ FIM
+@@ DE
+    this.dica(toque ? '👈 Trascina a sinistra per camminare · 👉 a destra per girarti · 🗺️ tocca la mappa in basso per scegliere dove andare' : '⌨️ WASD per camminare (Shift corre) · 🖱️ clicca sulla scena e muovi il mouse per girarti (Q/E) · 🗺️ M apre la mappa', 7000);
+@@ PARA
+    this.dica(toque ? '👈 Glisse à gauche pour marcher · 👉 à droite pour tourner · 🗺️ touche la carte en bas pour choisir où aller' : '⌨️ ZQSD pour marcher (Maj pour courir) · 🖱️ clique sur la scène et bouge la souris pour tourner (A/E) · 🗺️ M ouvre la carte', 7000);
+@@ FIM
+@@ DE
+`${ch.strada ? '🛣️ Strada' : '🌾 Campagna'} · ${this.vicina().nome}`
+@@ PARA
+`${ch.strada ? '🛣️ Route' : '🌾 Campagne'} · ${this.vicina().nome}`
+@@ FIM
+@@ DE
+    b.innerHTML = '🌊 Qui c’è il mare.<br><small>Tocca 🛣️ Strada per scegliere dove andare</small>';
+@@ PARA
+    b.innerHTML = '🌊 Ici, c’est la mer.<br><small>Touche 🛣️ Route pour choisir où aller</small>';
+@@ FIM

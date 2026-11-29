@@ -1,0 +1,120 @@
+@@ DE
+🔒 Paiement sécurisé avec Hotmart · 💳 Carte, PayPal, Klarna, SEPA<br>
+@@ PARA
+🔒 Paiement sécurisé avec Stripe · 💳 Carte bancaire, Apple Pay, Google Pay<br>
+@@ FIM
+@@ DE
+`🔒 Payer ${euro} avec Hotmart`
+@@ PARA
+`🔒 Payer ${euro} avec Stripe`
+@@ FIM
+@@ DE
+os dias novos somam ao fim da atual (hotmart.php).
+@@ PARA
+os dias novos somam ao fim da atual (api/_pagamenti.php).
+@@ FIM
+@@ DE
+// Compras pagas ficam em data/decori.json (reescrito pelo webhook da Hotmart a cada pagamento).
+@@ PARA
+// Compras pagas ficam em data/decori.json (reescrito pelo webhook da Stripe a cada pagamento).
+@@ FIM
+@@ DE
+   // link da página do produto na Hotmart
+@@ PARA
+   // link direto para a decoração (#decora)
+@@ FIM
+@@ DE
+os dias novos somam ao fim da atual (hotmart.php)
+@@ PARA
+os dias novos somam ao fim da atual (api/_pagamenti.php)
+@@ FIM
+@@ DE
+<small>carte, PayPal, Google Pay · avec Hotmart</small>
+@@ PARA
+<small>carte bancaire, Apple Pay, Google Pay · avec Stripe</small>
+@@ FIM
+@@ DE
+'?'}sck=${j.id}`;
+@@ PARA
+'?'}client_reference_id=${j.id}`;
+@@ FIM
+@@ DE
+// de volta da Hotmart: confere
+@@ PARA
+// de volta da Stripe: confere
+@@ FIM
+@@ DE
+/* guia "ce que tu verras" antes de ir para a Hotmart */
+@@ PARA
+/* guia "ce que tu verras" antes de ir para a Stripe */
+@@ FIM
+@@ DE
+Le paiement est géré par Hotmart : tes données de paiement ne passent pas par nous et le reçu t’est envoyé par e-mail par Hotmart.
+@@ PARA
+Le paiement est géré par Stripe : tes données de paiement ne passent pas par nous et le reçu t’est envoyé par e-mail.
+@@ FIM
+@@ DE
+// a Hotmart soma a TVA no checkout (20% na França) e zera para quem informa número de TVA intracomunitário da UE
+const NOTA_IVA = '<div class="aiuto" style="margin-top:6px">Le total TTC (TVA 20 %) est ce que tu paies. <b>🧾 Avec un numéro de TVA intracommunautaire : pas de TVA</b> (saisis-le au paiement, vérification VIES).</div>';
+@@ PARA
+// preços em negozio.json são HT; o link da Stripe cobra o valor TTC (TVA 20 % incluída)
+const NOTA_IVA = '<div class="aiuto" style="margin-top:6px">Le total TTC (TVA 20 %) est ce que tu paies. <b>🧾 Facture au nom de ton entreprise</b> sur demande.</div>';
+@@ FIM
+@@ DE
+    const p = piano(), link = cfg.checkout?.[p.id]?.[d.prodotto], linkMisura = d.su_misura ? cfg.su_misura?.checkout : '';
+    const conCodice = l => {
+      const u = new URL(l); u.searchParams.set('sck', idPedido); u.searchParams.set('email', d.email); u.searchParams.set('name', d.nome);
+      // sur mesure: a página personalizada da Hotmart (checkoutMode=10) é a única que mostra o order bump «Boutique sur mesure»
+      if (d.su_misura) u.searchParams.set('checkoutMode', '10');
+      return u.href;
+    };
+    if (link && (!d.su_misura || linkMisura)) {
+@@ PARA
+    // sur mesure: link próprio da Stripe (loja + boutique sur mesure num pagamento só): checkout.<plano>.<produto>_misura
+    const p = piano(), link = cfg.checkout?.[p.id]?.[d.su_misura ? `${d.prodotto}_misura` : d.prodotto];
+    const conCodice = l => {
+      const u = new URL(l); u.searchParams.set('client_reference_id', idPedido); u.searchParams.set('prefilled_email', d.email);
+      return u.href;
+    };
+    if (link) {
+@@ FIM
+@@ DE
+Les paiements sont gérés par <b>Hotmart</b>, la plateforme sécurisée que nous utilisons : tes données de paiement ne passent pas par nous.</p>
+@@ PARA
+Les paiements sont gérés par <b>Stripe</b>, la plateforme sécurisée que nous utilisons : tes données de paiement ne passent pas par nous.</p>
+@@ FIM
+@@ DE
+            <li><b>E-mail (deux fois), nom et téléphone</b> : pour t’envoyer le reçu.</li>
+            <li>🧾 <b>Tu as un numéro de TVA intracommunautaire ?</b> Saisis-le au paiement : la TVA est retirée.</li>
+            <li>💳 Choisis comment payer : ${d.su_misura ? 'carte, <b>PayPal</b> ou prélèvement bancaire' : 'carte, <b>Klarna</b>, virement SEPA ou <b>PayPal</b>'}.</li>
+            ${d.su_misura ? `<li>🎨 Sous « Acheter ensemble », ajoute « Boutique sur mesure » (+${euro(cfg.su_misura.prezzo)} HT) : un seul paiement.</li>` : ''}
+@@ PARA
+            <li><b>Ton e-mail</b> est déjà rempli : le reçu arrive là.</li>
+            <li>💳 Paie par <b>carte bancaire</b>, <b>Apple Pay</b> ou <b>Google Pay</b>.</li>
+            ${d.su_misura ? `<li>🎨 La « Boutique sur mesure » (+${euro(cfg.su_misura.prezzo)} HT) est déjà incluse : un seul paiement.</li>` : ''}
+@@ FIM
+@@ DE
+          <p class="aiuto" style="margin:10px 0 0">Tu vois une autre devise (R$, $…) ? En haut, change le pays et choisis France.</p>
+@@ PARA
+          <p class="aiuto" style="margin:10px 0 0">🧾 Besoin d’une facture au nom de ton entreprise ? Écris à contact@maisonparmaison.com.</p>
+@@ FIM
+@@ DE
+(para saber quem desiste antes ou dentro da Hotmart)
+@@ PARA
+(para saber quem desiste antes ou dentro da Stripe)
+@@ FIM
+@@ DE
+Le paiement est géré par Hotmart, qui traite les données de paiement en tant que responsable de traitement indépendant : nous recevons seulement la confirmation du paiement.
+@@ PARA
+Le paiement est géré par Stripe (Stripe Payments Europe Ltd, Irlande), qui traite les données de paiement en tant que responsable de traitement indépendant : nous recevons seulement la confirmation du paiement.
+@@ FIM
+@@ DE
+Les recharges se paient sur Hotmart, qui traite les données de paiement en tant que responsable de traitement indépendant ;
+@@ PARA
+Les recharges se paient sur Stripe (Stripe Payments Europe Ltd, Irlande), qui traite les données de paiement en tant que responsable de traitement indépendant ;
+@@ FIM
+@@ DE
+<li>Les recharges se paient sur Hotmart en euros (TVA incluse) ;
+@@ PARA
+<li>Les recharges se paient par Stripe en euros (TVA incluse) ;
+@@ FIM

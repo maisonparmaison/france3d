@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<base href="../">
+<title>Registra reel sostegno · Italia Casa per Casa</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900&display=block" rel="stylesheet">
+<script type="importmap">{ "imports": { "three": "./vendor/three.module.min.js", "three/addons/": "./vendor/addons/" } }</script>
+<style>
+  :root { --ink: #152033; --giallo: #FFC93C; --rosso: #E0473C; --verde: #2E9B55; --blu: #3FA9F5; --grigio: #5B6475; }
+  html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: #8EBFD2; font-family: 'Nunito', sans-serif; }
+  #mappa { position: absolute; inset: 0; width: 1080px; height: 1920px; display: block; }
+  #velo { position: absolute; inset: 0; background: #fff; opacity: 0; pointer-events: none; z-index: 6; }
+  #vignetta { position: absolute; inset: 0; pointer-events: none; opacity: 0; background: radial-gradient(ellipse at 50% 45%, transparent 55%, rgba(10, 15, 50, .6) 100%); }
+  #buio { position: absolute; inset: 0; pointer-events: none; opacity: 0; background: rgba(15, 22, 40, .62); }
+  .forte { color: #fff; font-weight: 900; -webkit-text-stroke: 16px var(--ink); paint-order: stroke fill; text-transform: uppercase; letter-spacing: 1px; }
+  .forte .g, .g { color: var(--giallo); }
+  #sott { position: absolute; left: 40px; right: 40px; top: 1330px; text-align: center; font-size: 88px; line-height: 1.1; z-index: 5; }
+  #fisso { position: absolute; left: 50%; top: 1588px; transform: translateX(-50%); white-space: nowrap; background: rgba(255, 255, 255, .94); color: var(--ink); font-size: 36px; font-weight: 900; border: 4px solid var(--ink); border-radius: 999px; padding: 6px 26px; box-shadow: 0 5px 0 rgba(21,32,51,.25); z-index: 5; }
+  .stamp { position: absolute; left: 0; right: 0; text-align: center; opacity: 0; line-height: 1.04; z-index: 4; }
+  .el { position: absolute; opacity: 0; z-index: 3; }
+  .card { background: #fff; border: 8px solid var(--ink); border-radius: 40px; box-shadow: 0 14px 0 rgba(21,32,51,.3); }
+  .chips { position: absolute; left: 50px; right: 50px; top: 250px; display: flex; flex-wrap: wrap; justify-content: center; gap: 20px; z-index: 3; }
+  .chips span { background: #fff; border: 8px solid var(--ink); border-radius: 999px; padding: 10px 32px; font-size: 62px; font-weight: 900; color: var(--ink); box-shadow: 0 10px 0 rgba(21,32,51,.3); opacity: 0; }
+  .chips span.on { background: var(--giallo); }
+  .chips.notte span { background: #1F2A55; color: #fff; border-color: #fff; box-shadow: 0 0 30px rgba(255,201,60,.6); }
+  #contatore { left: 0; right: 0; top: 260px; text-align: center; }
+  #contatore .n { font-size: 210px; -webkit-text-stroke-width: 34px; line-height: 1; font-variant-numeric: tabular-nums; }
+  #contatore .s { font-size: 74px; -webkit-text-stroke-width: 14px; }
+  #stats { left: 80px; right: 80px; top: 300px; display: flex; flex-direction: column; gap: 26px; }
+  #stats div { display: flex; align-items: center; gap: 24px; padding: 22px 34px; opacity: 0; }
+  #stats b { font-size: 110px; line-height: 1; } #stats span { font-size: 54px; font-weight: 900; color: var(--ink); line-height: 1.1; } #stats span em { display: block; font-style: normal; font-size: 92px; color: var(--rosso); }
+  #commenti i { position: absolute; left: 0; top: 0; font-style: normal; font-size: 44px; font-weight: 900; background: #fff; color: var(--ink); border: 5px solid var(--ink); border-radius: 30px 30px 30px 8px; padding: 8px 22px; opacity: 0; white-space: nowrap; z-index: 3; }
+  #piu { position: absolute; left: 0; top: 0; transform: translate(-50%, -100%); font-size: 120px; z-index: 3; opacity: 0; white-space: nowrap; }
+  /* torre di pisa */
+  #torre { left: 50%; top: 190px; width: 420px; margin-left: -210px; height: 900px; transform-origin: 50% 100%; }
+  #torre i { position: absolute; left: 30px; right: 30px; height: 96px; background: repeating-linear-gradient(90deg, #F4EEDD 0 46px, #D9CFB4 46px 54px); border: 7px solid var(--ink); border-radius: 10px; opacity: 0; box-sizing: border-box; }
+  #torre .n { position: absolute; right: -150px; font-size: 80px; font-weight: 900; color: #fff; -webkit-text-stroke: 14px var(--ink); paint-order: stroke fill; }
+  /* genitori */
+  #genitori { left: 70px; right: 70px; top: 250px; padding: 28px 34px; }
+  #genitori h3 { margin: 0 0 6px; font-size: 62px; font-weight: 900; color: var(--ink); text-align: center; }
+  #genitori .lav { text-align: center; font-size: 36px; font-weight: 900; color: #fff; background: var(--blu); border: 5px solid var(--ink); border-radius: 999px; padding: 4px 20px; width: fit-content; margin: 0 auto 18px; }
+  #genitori .r { display: flex; align-items: center; gap: 20px; padding: 14px 0; border-top: 4px dashed #CBD3DE; font-size: 50px; font-weight: 900; color: var(--ink); opacity: 0; }
+  #genitori .r span { flex: 1; } #genitori .r em { width: 130px; height: 70px; border-radius: 999px; border: 6px solid var(--ink); background: #D5DBE3; position: relative; }
+  #genitori .r em:after { content: ''; position: absolute; top: 5px; left: 6px; width: 48px; height: 48px; border-radius: 50%; background: #fff; border: 4px solid var(--ink); transition: none; }
+  #genitori .r em.on { background: var(--verde); } #genitori .r em.on:after { left: 60px; }
+  #neve i { position: absolute; left: 0; top: 0; font-style: normal; font-size: 46px; color: #fff; opacity: 0; z-index: 2; }
+  /* costi */
+  #costi { left: 40px; right: 40px; top: 300px; display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 22px; }
+  #costi div { padding: 24px 6px; text-align: center; opacity: 0; } #costi b { display: block; font-size: 120px; line-height: 1.1; } #costi span { display: block; font-size: 46px; font-weight: 900; color: var(--ink); }
+  #azienda { left: 0; right: 0; top: 760px; text-align: center; }
+  #azienda span { display: inline-block; position: relative; padding: 18px 44px; font-size: 64px; font-weight: 900; color: var(--ink); }
+  #azienda em { position: absolute; right: -40px; top: -50px; font-style: normal; font-size: 150px; }
+  /* ricarica (come nel sito) */
+  #ricarica { left: 60px; right: 60px; top: 220px; padding: 26px; }
+  #ricarica h3 { margin: 0 0 14px; font-size: 56px; font-weight: 900; color: var(--ink); }
+  #ricarica .prima { background: linear-gradient(135deg, #FFE38A, #FFC93C); border: 5px solid var(--ink); border-radius: 26px; text-align: center; font-size: 44px; font-weight: 900; color: var(--ink); padding: 12px; margin-bottom: 18px; }
+  #ricarica .g6 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  #ricarica .p { position: relative; border: 6px solid var(--ink); border-radius: 26px; text-align: center; padding: 22px 4px 14px; background: #fff; }
+  #ricarica .p b { display: block; font-size: 46px; font-weight: 900; color: var(--ink); } #ricarica .p em { display: block; margin: 4px auto; width: fit-content; font-style: normal; font-size: 32px; font-weight: 900; color: #fff; background: var(--rosso); border-radius: 999px; padding: 0 14px; }
+  #ricarica .p span { display: block; font-size: 38px; font-weight: 800; color: var(--grigio); }
+  #ricarica .p.su { box-shadow: 0 0 0 8px var(--verde); background: #EAF7EE; }
+  /* bonus */
+  #bonus { left: 0; right: 0; top: 230px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 18px; }
+  #bonus div { opacity: 0; }
+  #bonus .a { font-size: 130px; -webkit-text-stroke-width: 24px; } #bonus .b { background: var(--rosso); color: #fff; border: 9px solid var(--ink); border-radius: 999px; padding: 6px 44px; font-size: 96px; font-weight: 900; box-shadow: 0 12px 0 rgba(21,32,51,.3); }
+  #bonus .c { font-size: 150px; -webkit-text-stroke-width: 28px; } #bonus .d { background: var(--giallo); border: 9px solid var(--ink); border-radius: 40px; padding: 10px 44px; font-size: 80px; font-weight: 900; color: var(--ink); box-shadow: 0 12px 0 rgba(21,32,51,.3); }
+  /* classifica */
+  #classifica { left: 60px; right: 60px; top: 240px; padding: 22px 24px 18px; }
+  #classifica h3 { margin: 0 0 14px; text-align: center; font-size: 50px; font-weight: 900; color: var(--ink); text-transform: uppercase; }
+  #classifica .riga { display: flex; align-items: center; gap: 16px; border: 5px solid var(--ink); border-radius: 24px; padding: 10px 20px; margin-bottom: 12px; background: #fff; }
+  #classifica .riga i { font-style: normal; font-size: 52px; width: 56px; text-align: center; } #classifica .riga div { flex: 1; min-width: 0; }
+  #classifica .riga b { display: block; font-size: 42px; font-weight: 900; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  #classifica .riga small { display: block; font-size: 30px; font-weight: 900; color: var(--grigio); text-transform: uppercase; } #classifica .riga span { font-size: 56px; font-weight: 900; color: var(--ink); }
+  #no { left: 60px; right: 60px; top: 880px; display: flex; justify-content: center; gap: 30px; }
+  #no span { background: #fff; border: 9px solid var(--ink); border-radius: 999px; padding: 10px 40px; font-size: 76px; font-weight: 900; color: var(--ink); box-shadow: 0 12px 0 rgba(21,32,51,.3); opacity: 0; }
+  #no span em { font-style: normal; color: var(--rosso); }
+  /* grazie */
+  #grazie i { position: absolute; left: 0; top: 0; font-style: normal; width: 640px; padding: 26px 30px; text-align: center; background: linear-gradient(135deg, #FFF1C9, #FFE38A); border: 9px solid var(--ink); border-radius: 40px; box-shadow: 0 14px 0 rgba(21,32,51,.3); opacity: 0; z-index: 3; }
+  #grazie i b { display: block; font-size: 60px; font-weight: 900; color: var(--ink); } #grazie i span { display: block; font-size: 44px; font-weight: 900; color: var(--rosso); }
+  #coriandoli i { position: absolute; left: 0; top: 0; font-style: normal; font-size: 70px; opacity: 0; z-index: 3; }
+  /* checkbox */
+  #check { left: 70px; right: 70px; top: 420px; padding: 30px 34px; display: flex; align-items: center; gap: 26px; }
+  #check em { flex: none; width: 110px; height: 110px; border-radius: 22px; border: 8px solid var(--ink); background: #fff; display: flex; align-items: center; justify-content: center; font-style: normal; font-size: 90px; color: #fff; }
+  #check em.on { background: var(--verde); }
+  #check span { font-size: 54px; font-weight: 900; color: var(--ink); line-height: 1.15; }
+  #bio { left: 90px; right: 90px; top: 300px; padding: 28px 34px; }
+  #bio .h { display: flex; align-items: center; gap: 26px; }
+  #bio .av { width: 150px; height: 150px; border-radius: 50%; background: linear-gradient(135deg, #FFC93C, #E0473C, #C13584); padding: 7px; box-sizing: border-box; flex: none; }
+  #bio .av span { display: flex; width: 100%; height: 100%; border-radius: 50%; background: #8EBFD2; border: 5px solid #fff; box-sizing: border-box; align-items: center; justify-content: center; font-size: 70px; }
+  #bio b { display: block; font-size: 50px; font-weight: 900; color: var(--ink); } #bio small { display: block; font-size: 34px; font-weight: 800; color: var(--grigio); }
+  #bio .lk { display: inline-block; margin-top: 24px; font-size: 46px; font-weight: 900; color: #0B5FD3; background: #E6F0FF; border: 5px solid #0B5FD3; border-radius: 999px; padding: 8px 30px; }
+  #contatti { left: 80px; right: 80px; top: 300px; padding: 20px 26px; }
+  #contatti .h { font-size: 44px; font-weight: 900; color: var(--grigio); margin-bottom: 10px; text-align: center; }
+  #contatti .r { display: flex; align-items: center; gap: 22px; padding: 12px 0; opacity: 0; }
+  #contatti .r b { width: 120px; height: 120px; border-radius: 50%; border: 6px solid var(--ink); display: flex; align-items: center; justify-content: center; font-size: 70px; flex: none; }
+  #contatti .r span { font-size: 46px; font-weight: 900; color: var(--ink); flex: 1; line-height: 1.15; } #contatti .r span small { display: block; font-size: 32px; color: var(--grigio); }
+  #contatti .r em { font-style: normal; font-size: 40px; font-weight: 900; color: #fff; background: var(--blu); border: 5px solid var(--ink); border-radius: 999px; padding: 4px 22px; }
+  #aereo { left: 0; top: 0; font-size: 150px; z-index: 4; }
+  #tocco { position: absolute; width: 130px; height: 130px; margin: -65px 0 0 -65px; border-radius: 50%; background: rgba(255,255,255,.55); border: 6px solid #fff; opacity: 0; pointer-events: none; z-index: 7; }
+  #tags .tg { position: absolute; transform: translate(-50%, -100%); background: var(--giallo); border: 6px solid var(--ink); border-radius: 999px; padding: 6px 24px; font-size: 44px; font-weight: 900; color: var(--ink); white-space: nowrap; box-shadow: 0 6px 0 rgba(21,32,51,.25); z-index: 3; }
+</style>
+</head>
+<body>
+<canvas id="mappa"></canvas>
+<div id="vignetta"></div>
+<div id="buio"></div>
+<div id="neve"></div>
+<div id="tags"></div>
+<div id="contatore" class="el forte"><div class="n">0</div><div class="s">CASE IN <span class="g">ITALIA</span></div></div>
+<div id="stats" class="el"><div class="card"><b>👤</b><span><em>300+</em>giocatori con l’account</span></div><div class="card"><b>👀</b><span><em>1.000+</em>persone ogni giorno</span></div></div>
+<div id="commenti"></div>
+<div id="stanze" class="chips"><span>📺 Soggiorno</span><span>🍳 Cucina</span><span>🛏️ Camera</span><span>🛁 Bagno</span><span>💻 Studio</span></div>
+<div id="muro" class="chips"><span>🖼️ Quadri</span><span>✨ Specchi</span><span>📚 Mensole</span></div>
+<div id="deco" class="chips notte"><span>🌈 Luci</span><span>👑 Corona</span><span>🎆 Fuochi</span></div>
+<div id="mezzi" class="chips"><span>🚶 A piedi</span><span>🚲 Bici</span><span>🛵 Vespa</span><span>🚗 Auto</span></div>
+<div id="piu">+3 💰</div>
+<div id="torre" class="el"></div>
+<div id="genitori" class="el card"><h3>🛡️ Area genitori</h3><div class="lav">🛠️ Ci stiamo lavorando</div>
+  <div class="r"><span>👀 Cosa fanno</span><em></em></div><div class="r"><span>⏱️ Tempo di gioco</span><em></em></div><div class="r"><span>💳 Spese</span><em></em></div></div>
+<div id="costi" class="el"><div class="card"><b>🖥️</b><span>Server</span></div><div class="card"><b>💻</b><span>Sviluppo</span></div><div class="card"><b>⏰</b><span>Ore di lavoro</span></div></div>
+<div id="azienda" class="el"><span class="card">🏢 Azienda<em>❌</em></span></div>
+<div id="ricarica" class="el card"><h3>💳 Ricarica crediti</h3><div class="prima">🎁 Prima ricarica: crediti DOPPI</div><div class="g6">
+  <div class="p"><b>500 💰</b><em>+500 🎁</em><span>4,99 €</span></div><div class="p"><b>1100 💰</b><em>+1100 🎁</em><span>9,99 €</span></div><div class="p"><b>2400 💰</b><em>+1100 🎁</em><span>19,99 €</span></div>
+  <div class="p"><b>3750 💰</b><em>+1100 🎁</em><span>29,99 €</span></div><div class="p"><b>7800 💰</b><em>+1100 🎁</em><span>59,99 €</span></div><div class="p"><b>15.000 💰</b><em>+1100 🎁</em><span>99,99 €</span></div></div></div>
+<div id="bonus" class="el"><div class="a forte">4,99 € = 500 💰</div><div class="b">+500 🎁</div><div class="c forte g">= 1.000 💰</div><div class="d">= 🏠 La tua casa</div></div>
+<div id="classifica" class="el card"><h3>🏆 Classifica della settimana</h3><div class="righe"></div></div>
+<div id="no" class="el"><span>❌ <em>PUNTI</em></span><span>❌ <em>VOTI</em></span></div>
+<div id="grazie"></div>
+<div id="coriandoli"></div>
+<div id="check" class="el card"><em>✓</em><span>🙏 Ringraziami nel nostro reel con il mio @</span></div>
+<div id="bio" class="el card"><div class="h"><div class="av"><span>🏠</span></div><div><b>Italia Casa per Casa</b><small>La mappa 3D d’Italia 🗺️</small></div></div><div class="lk">🔗 italiacasapercasa.com</div></div>
+<div id="contatti" class="el card"><div class="h">📤 Invia a…</div>
+  <div class="r"><b style="background:#FFE3EF">🎮</b><span>Marco<small>gioca ogni giorno</small></span><em>INVIA</em></div>
+  <div class="r"><b style="background:#D5F7EF">❤️</b><span>Giulia<small>ama l’Italia</small></span><em>INVIA</em></div></div>
+<div id="aereo" class="el">✈️</div>
+<div id="velo"></div>
+<div id="stampi"></div>
+<div id="tocco"></div>
+<div id="sott" class="forte"></div>
+<div id="fisso">💛 Sostieni il gioco · link in bio</div>
+<script type="module" src="video/sostegno.js"></script>
+</body>
+</html>

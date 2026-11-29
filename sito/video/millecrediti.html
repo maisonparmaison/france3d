@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<base href="../">
+<title>Registra reel millecrediti · Italia Casa per Casa</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900&display=block" rel="stylesheet">
+<script type="importmap">{ "imports": { "three": "./vendor/three.module.min.js", "three/addons/": "./vendor/addons/" } }</script>
+<style>
+  :root { --ink: #152033; --giallo: #FFC93C; --rosso: #E0473C; --verde: #2E9B55; --blu: #3FA9F5; --grigio: #5B6475; }
+  html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: #8EBFD2; font-family: 'Nunito', sans-serif; }
+  #mappa { position: absolute; inset: 0; width: 1080px; height: 1920px; display: block; }
+  #velo { position: absolute; inset: 0; background: #fff; opacity: 0; pointer-events: none; z-index: 6; }
+  #buio { position: absolute; inset: 0; pointer-events: none; opacity: 0; background: rgba(15, 22, 40, .55); }
+  .forte { color: #fff; font-weight: 900; -webkit-text-stroke: 16px var(--ink); paint-order: stroke fill; text-transform: uppercase; letter-spacing: 1px; }
+  .forte .g, .g { color: var(--giallo); }
+  #sott { position: absolute; left: 40px; right: 40px; top: 1330px; text-align: center; font-size: 92px; line-height: 1.1; z-index: 5; }
+  #fisso { position: absolute; left: 50%; top: 1588px; transform: translateX(-50%); white-space: nowrap; background: rgba(255, 255, 255, .94); color: var(--ink); font-size: 36px; font-weight: 900; border: 4px solid var(--ink); border-radius: 999px; padding: 6px 26px; box-shadow: 0 5px 0 rgba(21,32,51,.25); z-index: 5; }
+  .stamp { position: absolute; left: 0; right: 0; text-align: center; opacity: 0; line-height: 1.04; z-index: 4; }
+  .el { position: absolute; opacity: 0; z-index: 3; }
+  .card { background: #fff; border: 8px solid var(--ink); border-radius: 40px; box-shadow: 0 14px 0 rgba(21,32,51,.3); }
+  /* carteira */
+  #portafoglio { left: 0; right: 0; top: 300px; text-align: center; }
+  #portafoglio .m { display: inline-flex; flex-direction: column; align-items: center; justify-content: center; width: 600px; height: 600px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #FFF0A8, #FFC93C 55%, #D9A02A); border: 16px solid var(--ink); box-shadow: 0 22px 0 rgba(21,32,51,.3), inset 0 0 0 24px rgba(255,255,255,.35); }
+  #portafoglio b { font-size: 190px; font-weight: 900; color: var(--ink); line-height: 1; } #portafoglio span { font-size: 64px; font-weight: 900; color: var(--ink); letter-spacing: 3px; }
+  #carte { left: 60px; right: 60px; top: 960px; display: flex; justify-content: center; gap: 26px; }
+  #carte div { width: 280px; height: 300px; display: flex; align-items: center; justify-content: center; font-size: 150px; opacity: 0; background: linear-gradient(160deg, #3FA9F5, #1F6FB8); border: 9px solid var(--ink); border-radius: 36px; box-shadow: 0 14px 0 rgba(21,32,51,.3); }
+  /* conto (scontrino) */
+  #conto { left: 60px; right: 60px; top: 220px; padding: 22px 30px; }
+  #conto .h { display: flex; justify-content: space-between; align-items: baseline; font-size: 52px; font-weight: 900; color: var(--ink); border-bottom: 5px dashed #CBD3DE; padding-bottom: 10px; margin-bottom: 8px; }
+  #conto .h b { font-size: 76px; font-variant-numeric: tabular-nums; } #conto .h b.basso { color: var(--verde); }
+  #conto .r { display: flex; justify-content: space-between; font-size: 46px; font-weight: 900; color: var(--ink); padding: 6px 0; opacity: 0; }
+  #conto .r em { font-style: normal; color: var(--rosso); }
+  /* ricarica */
+  #ricarica { left: 70px; right: 70px; top: 300px; padding: 30px 34px; text-align: center; }
+  #ricarica .a { font-size: 54px; font-weight: 900; color: var(--grigio); } #ricarica .b { font-size: 120px; font-weight: 900; color: var(--ink); line-height: 1.1; margin: 8px 0; }
+  #ricarica .b small { display: block; font-size: 56px; color: var(--rosso); }
+  #ricarica .c { display: inline-block; background: linear-gradient(135deg, #FFE38A, #FFC93C); border: 7px solid var(--ink); border-radius: 30px; padding: 10px 34px; font-size: 56px; font-weight: 900; color: var(--ink); }
+  #piu { position: absolute; left: 0; top: 0; transform: translate(-50%, -100%); font-size: 120px; z-index: 3; opacity: 0; white-space: nowrap; }
+  /* scelte finali */
+  #scelte { left: 40px; right: 40px; top: 330px; display: flex; justify-content: center; gap: 24px; }
+  #scelte div { width: 300px; padding: 26px 0 18px; text-align: center; opacity: 0; }
+  #scelte b { display: block; font-size: 170px; line-height: 1.1; } #scelte span { display: block; font-size: 44px; font-weight: 900; color: var(--ink); }
+  #giu { left: 0; right: 0; top: 760px; text-align: center; font-size: 96px; }
+  #tocco { position: absolute; width: 130px; height: 130px; margin: -65px 0 0 -65px; border-radius: 50%; background: rgba(255,255,255,.55); border: 6px solid #fff; opacity: 0; pointer-events: none; z-index: 7; }
+</style>
+</head>
+<body>
+<canvas id="mappa"></canvas>
+<div id="buio"></div>
+<div id="portafoglio" class="el"><div class="m"><b>1.000</b><span>💰 CREDITI</span></div></div>
+<div id="carte" class="el"><div>🏠</div><div>🛵</div><div>🎄</div></div>
+<div id="conto" class="el card"><div class="h"><span>💰 Saldo</span><b>1.000</b></div><div class="righe"></div></div>
+<div id="ricarica" class="el card"><div class="a">🎁 Prima ricarica</div><div class="b">4,99 €<small>= 1.000 💰 (vale doppio)</small></div><div class="c">500 + 500 in regalo</div></div>
+<div id="piu">+3 💰</div>
+<div id="scelte" class="el"><div class="card"><b>🏠</b><span>Casetta</span></div><div class="card"><b>🛵</b><span>Vespa</span></div><div class="card"><b>🎄</b><span>Natale</span></div></div>
+<div id="giu" class="el forte">👇 <span class="g">SCRIVILO</span> QUI SOTTO</div>
+<div id="velo"></div>
+<div id="stampi"></div>
+<div id="tocco"></div>
+<div id="sott" class="forte"></div>
+<div id="fisso">💰 Prima ricarica = crediti doppi · link in bio</div>
+<script type="module" src="video/millecrediti.js"></script>
+</body>
+</html>

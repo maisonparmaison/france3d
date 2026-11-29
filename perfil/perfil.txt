@@ -1,0 +1,35 @@
+PERFIL INSTAGRAM 11 - FRANCE MAISON PAR MAISON
+
+=== NOME DO PERFIL (escolhido 27/11) ===
+FR: Maison par Maison | Carte 3D   (28 caracteres; limite do Instagram 30)
+PT: França Casa por Casa | Mapa 3D
+
+=== @ ===
+@francemaisonparmaison
+
+(opções que estavam na mesa:)
+
+=== 3 OPÇÕES DE NOME ===
+1) France Maison par Maison | Carte 3D      @francemaisonparmaison   (recomendado: mesmo padrão de Italia Casa per Casa / UK House by House)
+2) Ma Maison sur la Carte | France 3D       @mamaisonsurlacarte      (diz direto o que a pessoa ganha)
+3) La Carte des Français | 3D               @lacartedesfrancais      (tom de comunidade / orgulho)
+Domínios .com e .fr das 3 livres em 27/11/2026 (RDAP). Conferir o @ no Instagram antes de criar.
+
+=== BIO (FR, ≤150 caracteres) ===
+Chaque commentaire construit une maison sur la carte de France 🏠🇫🇷
+Commente ta ville et reçois la tienne avec ton @ 👇
+Deviens maire de ta ville 👑
+
+PT:
+Cada comentário constrói uma casa no mapa da França 🏠🇫🇷
+Comente sua cidade e ganhe a sua com seu @ 👇
+Vire prefeito da sua cidade 👑
+
+=== CATEGORIA ===
+FR: Jeu vidéo / Site web de divertissement
+PT: Videogame / Site de entretenimento
+
+=== LOGO ===
+logo-1080.png (1080x1080, usar no Instagram). logo-500.png. Fonte editável: logo.html
+Casa de pedra clara, telhado de ardósia, venezianas azuis, lavanda, caixa de correio amarela, bandeira tricolore,
+terreno azul/branco/vermelho. Render: Chrome headless --screenshot --window-size=500,500 --force-device-scale-factor=2.16

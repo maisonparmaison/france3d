@@ -1,0 +1,105 @@
+@@ DE
+export const PERFIL = 'italiacasapercasa';
+@@ PARA
+export const PERFIL = 'francemaisonparmaison';
+@@ FIM
+@@ DE
+  const cores = ['#2E9B55', '#FFFFFF', '#E0473C', '#FFC93C', '#4FB6FF'], w = 72;
+@@ PARA
+  const cores = ['#0055A4', '#FFFFFF', '#EF4135', '#FFC93C', '#4FB6FF'], w = 72;
+@@ FIM
+@@ DE
+  const tw = g.measureText('Italia Casa per Casa').width, x0 = (W - (s + 22 + tw)) / 2;
+@@ PARA
+  const tw = g.measureText('France Maison par Maison').width, x0 = (W - (s + 22 + tw)) / 2;
+@@ FIM
+@@ DE
+  contorno(g, 'Italia ', x0 + s + 22, y, size, '#fff', 'left');
+  g.font = `900 ${size}px Nunito`;
+  contorno(g, 'Casa per Casa', x0 + s + 22 + g.measureText('Italia ').width, y, size, GIALLO, 'left');
+@@ PARA
+  contorno(g, 'France ', x0 + s + 22, y, size, '#fff', 'left');
+  g.font = `900 ${size}px Nunito`;
+  contorno(g, 'Maison par Maison', x0 + s + 22 + g.measureText('France ').width, y, size, GIALLO, 'left');
+@@ FIM
+@@ DE
+  return `${NOMI_CARICHE[k.tipo]} di ${D.comunePorIstat.get(k.comune).nome}`;
+@@ PARA
+  return `${NOMI_CARICHE[k.tipo]} de ${D.comunePorIstat.get(k.comune).nome}`;
+@@ FIM
+@@ DE
+  linhaMista(g, [['LA MIA CASA', '#fff']], W / 2, 300, 100);
+  linhaMista(g, [['A ', '#fff'], [l.nome.toUpperCase(), GIALLO]], W / 2, 410, 100);
+@@ PARA
+  linhaMista(g, [['MA MAISON', '#fff']], W / 2, 300, 100);
+  linhaMista(g, [['À ', '#fff'], [l.nome.toUpperCase(), GIALLO]], W / 2, 410, 100);
+@@ FIM
+@@ DE
+'🔥 IN FIAMME'
+@@ PARA
+'🔥 EN FEU'
+@@ FIM
+@@ DE
+  texto(g, `${niv.nome} · livello ${casa.livello + 1} di ${REGOLE.livelli.length}`, W / 2, 1600, 40, GRIGIO, 800);
+@@ PARA
+  texto(g, `${niv.nome} · niveau ${casa.livello + 1} sur ${REGOLE.livelli.length}`, W / 2, 1600, 40, GRIGIO, 800);
+@@ FIM
+@@ DE
+  else texto(g, `${num(casa.tot)} punti · n. ${num(casa.pos)} della settimana`, W / 2, 1675, 38, INK, 800);
+
+  texto(g, 'Commenta la tua città e regione:', W / 2, 1795, 40, INK, 800);
+  texto(g, 'avrai una casa con il tuo @', W / 2, 1845, 40, INK, 800);
+@@ PARA
+  else texto(g, `${num(casa.tot)} points · n° ${num(casa.pos)} de la semaine`, W / 2, 1675, 38, INK, 800);
+
+  texto(g, 'Commente ta ville et ton département :', W / 2, 1795, 40, INK, 800);
+  texto(g, 'tu auras une maison avec ton @', W / 2, 1845, 40, INK, 800);
+@@ FIM
+@@ DE
+  texto(g, 'ATTO DI', W / 2, 300, 74, MARROM, 900);
+  contorno(g, 'FONDAZIONE', W / 2, 410, ajustar(g, 'FONDAZIONE', 940, 124), ROSSO);
+  texto(g, 'della città di', W / 2, 480, 42, MARROM, 800);
+@@ PARA
+  texto(g, 'ACTE DE', W / 2, 300, 74, MARROM, 900);
+  contorno(g, 'FONDATION', W / 2, 410, ajustar(g, 'FONDATION', 940, 124), ROSSO);
+  texto(g, 'de la ville de', W / 2, 480, 42, MARROM, 800);
+@@ FIM
+@@ DE
+  const quando = new Date(l.fondatore_ts).toLocaleDateString('it-IT', { ...FUSO, day: 'numeric', month: 'long', year: 'numeric' });
+  g.font = '800 40px Nunito';
+  const linhas = quebrar(g, `Il ${quando}, @${l.fondatore} ha costruito la prima casa di ${l.nome} e ha fondato la città. Oggi ${l.nome} ha ${num(l.case)} ${l.case === 1 ? 'casa' : 'case'}.`, 880);
+@@ PARA
+  const quando = new Date(l.fondatore_ts).toLocaleDateString('fr-FR', { ...FUSO, day: 'numeric', month: 'long', year: 'numeric' });
+  g.font = '800 40px Nunito';
+  const linhas = quebrar(g, `Le ${quando}, @${l.fondatore} a construit la première maison de ${l.nome} et a fondé la ville. Aujourd’hui, ${l.nome} compte ${num(l.case)} ${l.case === 1 ? 'maison' : 'maisons'}.`, 880);
+@@ FIM
+@@ DE
+  texto(g, 'Fondatore/Fondatrice · per sempre', 120, yF + 62, 30, MARROM, 800, 'left');
+@@ PARA
+  texto(g, 'Fondateur/Fondatrice · pour toujours', 120, yF + 62, 30, MARROM, 800, 'left');
+@@ FIM
+@@ DE
+  texto(g, 'SIGILLO', 870, yF + 84, 20, '#FFD9A8', 900);
+@@ PARA
+  texto(g, 'SCEAU', 870, yF + 84, 20, '#FFD9A8', 900);
+@@ FIM
+@@ DE
+[l.case === 1 ? 'CASA' : 'CASE', '#fff']
+@@ PARA
+[l.case === 1 ? 'MAISON' : 'MAISONS', '#fff']
+@@ FIM
+@@ DE
+  texto(g, `★ Fondatore/Fondatrice: @${l.fondatore}`, W / 2, 1530, ajustar(g, `★ Fondatore/Fondatrice: @${l.fondatore}`, 880, 40), INK, 800);
+  texto(g, sindaco ? `🏛 Sindaco/a: @${sindaco.conta}` : '🏛 Sindaco/a: si elegge domenica alle 21', W / 2, 1595, 38, INK, 800);
+  texto(g, `${l.regione.nome} · ${num(l.comune.pop)} abitanti`, W / 2, 1660, 34, GRIGIO, 800);
+
+  texto(g, `Sei di ${l.nome}? Commenta città e regione:`, W / 2, 1795, ajustar(g, `Sei di ${l.nome}? Commenta città e regione:`, 960, 40), INK, 800);
+  texto(g, 'avrai la tua casa sulla mappa', W / 2, 1845, 40, INK, 800);
+@@ PARA
+  texto(g, `★ Fondateur/Fondatrice : @${l.fondatore}`, W / 2, 1530, ajustar(g, `★ Fondateur/Fondatrice : @${l.fondatore}`, 880, 40), INK, 800);
+  texto(g, sindaco ? `🏛 Maire : @${sindaco.conta}` : '🏛 Maire : élu(e) dimanche à 21 h', W / 2, 1595, 38, INK, 800);
+  texto(g, `${l.regione.nome} · ${num(l.comune.pop)} habitants`, W / 2, 1660, 34, GRIGIO, 800);
+
+  texto(g, `Tu es de ${l.nome} ? Commente ta ville et ton département :`, W / 2, 1795, ajustar(g, `Tu es de ${l.nome} ? Commente ta ville et ton département :`, 960, 40), INK, 800);
+  texto(g, 'tu auras ta maison sur la carte', W / 2, 1845, 40, INK, 800);
+@@ FIM

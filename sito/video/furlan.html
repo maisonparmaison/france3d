@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<base href="../">
+<title>Registra reel furlan · Italia Casa per Casa</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900&display=block" rel="stylesheet">
+<script type="importmap">{ "imports": { "three": "./vendor/three.module.min.js", "three/addons/": "./vendor/addons/" } }</script>
+<style>
+  :root { --ink: #152033; --giallo: #FFC93C; --rosso: #E0473C; --verde: #2E9B55; --blu: #3FA9F5; --wa: #25D366; --birra: #E8A317; }
+  html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: #8EBFD2; font-family: 'Nunito', sans-serif; }
+  #mappa { position: absolute; inset: 0; width: 1080px; height: 1920px; display: block; }
+  #velo { position: absolute; inset: 0; background: #fff; opacity: 0; pointer-events: none; }
+  .forte { color: #fff; font-weight: 900; -webkit-text-stroke: 16px var(--ink); paint-order: stroke fill; text-transform: uppercase; letter-spacing: 1px; }
+  .forte .g, .g { color: var(--giallo); }
+  #sott { position: absolute; left: 40px; right: 40px; top: 1330px; text-align: center; font-size: 92px; line-height: 1.1; }
+  #fisso { position: absolute; left: 50%; top: 1588px; transform: translateX(-50%); white-space: nowrap; background: rgba(255, 255, 255, .94); color: var(--ink); font-size: 36px; font-weight: 900; border: 4px solid var(--ink); border-radius: 999px; padding: 6px 26px; box-shadow: 0 5px 0 rgba(21,32,51,.25); }
+  #onda { position: absolute; left: 50%; top: 60px; transform: translateX(-50%); white-space: nowrap; background: var(--birra); color: var(--ink); font-size: 42px; font-weight: 900; border: 5px solid var(--ink); border-radius: 999px; padding: 6px 30px; box-shadow: 0 6px 0 rgba(21,32,51,.3); }
+  /* cartello stradale di località (bianco, bordo nero) + abitanti */
+  #cartello { position: absolute; left: 0; right: 0; top: 250px; text-align: center; opacity: 0; }
+  #cartello .seg { display: inline-block; background: #fff; border: 14px solid var(--ink); outline: 10px solid #fff; border-radius: 24px; padding: 20px 50px 26px; box-shadow: 0 22px 0 rgba(21,32,51,.35); }
+  #cartello .seg b { display: block; font-size: 110px; font-weight: 900; color: var(--ink); line-height: 1; letter-spacing: 2px; }
+  #cartello .seg small { display: block; font-size: 46px; font-weight: 900; color: #5B6475; margin-top: 8px; }
+  #cartello .ab { display: inline-block; margin-top: 46px; background: var(--giallo); border: 8px solid var(--ink); border-radius: 999px; padding: 8px 46px; font-size: 92px; font-weight: 900; color: var(--ink); box-shadow: 0 12px 0 rgba(21,32,51,.3); font-variant-numeric: tabular-nums; }
+  #cartello .ab small { font-size: 50px; }
+  #pin { position: absolute; left: 0; top: 0; font-size: 110px; margin: -110px 0 0 -55px; opacity: 0; filter: drop-shadow(0 8px 0 rgba(21,32,51,.3)); }
+  #etichetta { position: absolute; left: 0; top: 0; opacity: 0; transform-origin: 50% 100%; }
+  #etichetta .box { transform: translate(-50%, -100%); background: #fff; border: 7px solid var(--ink); border-radius: 28px; padding: 10px 30px 12px; text-align: center; box-shadow: 0 10px 0 rgba(21,32,51,.3); white-space: nowrap; }
+  #etichetta .box b { display: block; font-size: 56px; font-weight: 900; color: var(--ink); }
+  #etichetta .box small { display: block; font-size: 34px; font-weight: 900; color: var(--blu); letter-spacing: 2px; }
+  #etichetta .box::after { content: ''; position: absolute; left: 50%; bottom: -30px; margin-left: -18px; border: 18px solid transparent; border-top-color: var(--ink); }
+  .stamp { position: absolute; left: 0; right: 0; text-align: center; opacity: 0; line-height: 1.04; }
+  #scheda { position: absolute; left: 90px; right: 90px; top: 220px; opacity: 0; background: #fff; border: 8px solid var(--ink); border-radius: 36px; box-shadow: 0 14px 0 rgba(21,32,51,.3); padding: 24px 30px 30px; text-align: center; }
+  #scheda img { width: 190px; height: 190px; border-radius: 50%; border: 6px solid var(--ink); object-fit: cover; background: #fff; }
+  #scheda .n { font-size: 66px; font-weight: 900; color: var(--ink); line-height: 1.1; }
+  #scheda .c { font-size: 40px; font-weight: 900; color: #5B6475; margin-bottom: 14px; }
+  #scheda .bt { display: inline-block; font-size: 46px; font-weight: 900; color: #fff; border: 6px solid var(--ink); border-radius: 999px; padding: 8px 30px; margin: 8px; opacity: 0; }
+  #scheda .ig { background: #C13584; }
+  #scheda .wa { background: var(--wa); }
+  #menu { position: absolute; left: 60px; right: 60px; top: 230px; display: grid; grid-template-columns: 1fr 1fr; gap: 26px; }
+  #menu > div { background: #fff; border: 8px solid var(--ink); border-radius: 34px; box-shadow: 0 12px 0 rgba(21,32,51,.3); text-align: center; padding: 14px 10px 18px; opacity: 0; }
+  #menu > div:last-child { grid-column: 1 / 3; }
+  #menu b { display: block; font-size: 130px; line-height: 1.1; }
+  #menu span { font-size: 50px; font-weight: 900; color: var(--ink); text-transform: uppercase; }
+  #msg { position: absolute; left: 120px; right: 120px; top: 800px; opacity: 0; background: #DCF8C6; border: 6px solid var(--ink); border-radius: 30px 30px 6px 30px; padding: 18px 26px; font-size: 46px; font-weight: 900; color: var(--ink); box-shadow: 0 10px 0 rgba(21,32,51,.25); }
+  #msg small { display: block; font-size: 28px; color: #5B6475; text-align: right; }
+  .conta { position: absolute; left: 0; right: 0; text-align: center; opacity: 0; }
+  .conta span { display: inline-block; background: #fff; border: 8px solid var(--ink); border-radius: 36px; padding: 6px 40px 14px; font-size: 116px; font-weight: 900; color: var(--ink); box-shadow: 0 12px 0 rgba(21,32,51,.3); font-variant-numeric: tabular-nums; line-height: 1.05; }
+  .conta small { display: block; font-size: 42px; }
+  #prezzo { position: absolute; left: 0; right: 0; top: 260px; text-align: center; opacity: 0; }
+  #prezzo .tag { display: inline-block; position: relative; background: var(--giallo); border: 9px solid var(--ink); border-radius: 30px; padding: 18px 70px 24px 110px; box-shadow: 0 16px 0 rgba(21,32,51,.3); transform: rotate(-4deg); }
+  #prezzo .tag::before { content: ''; position: absolute; left: 34px; top: 50%; width: 40px; height: 40px; margin-top: -20px; border-radius: 50%; background: #fff; border: 7px solid var(--ink); box-sizing: border-box; }
+  #prezzo b { display: block; font-size: 170px; font-weight: 900; color: var(--ink); line-height: 1; }
+  #prezzo small { display: block; font-size: 52px; font-weight: 900; color: var(--ink); }
+  #posti { position: absolute; left: 0; right: 0; top: 330px; text-align: center; opacity: 0; }
+  #posti .r { display: inline-flex; gap: 18px; background: #fff; border: 8px solid var(--ink); border-radius: 36px; padding: 22px 30px; box-shadow: 0 12px 0 rgba(21,32,51,.3); }
+  #posti .r i { font-style: normal; font-size: 96px; opacity: 0; }
+  #bersaglio { position: absolute; left: 0; right: 0; top: 300px; text-align: center; opacity: 0; }
+  #bersaglio b { display: inline-block; font-size: 420px; line-height: 1; filter: drop-shadow(0 18px 0 rgba(21,32,51,.3)); }
+  #freccette i { position: absolute; left: 0; top: 0; font-style: normal; font-size: 120px; opacity: 0; }
+  #contatti { position: absolute; left: 80px; right: 80px; top: 280px; opacity: 0; background: #fff; border: 8px solid var(--ink); border-radius: 36px; box-shadow: 0 14px 0 rgba(21,32,51,.3); padding: 20px 26px; }
+  #contatti .h { font-size: 44px; font-weight: 900; color: #5B6475; margin-bottom: 10px; text-align: center; }
+  #contatti .r { display: flex; align-items: center; gap: 22px; padding: 12px 0; opacity: 0; }
+  #contatti .r b { width: 120px; height: 120px; border-radius: 50%; border: 6px solid var(--ink); display: flex; align-items: center; justify-content: center; font-size: 70px; flex: none; }
+  #contatti .r span { font-size: 54px; font-weight: 900; color: var(--ink); flex: 1; }
+  #contatti .r em { font-style: normal; font-size: 40px; font-weight: 900; color: #fff; background: var(--blu); border: 5px solid var(--ink); border-radius: 999px; padding: 4px 22px; }
+  #aereo { position: absolute; left: 0; top: 0; font-size: 150px; opacity: 0; }
+  #tocco { position: absolute; width: 130px; height: 130px; margin: -65px 0 0 -65px; border-radius: 50%; background: rgba(255,255,255,.55); border: 6px solid #fff; opacity: 0; pointer-events: none; }
+  #monete i, #cuori i { position: absolute; left: 0; top: 0; font-style: normal; font-size: 80px; opacity: 0; }
+</style>
+</head>
+<body>
+<canvas id="mappa"></canvas>
+<div id="velo"></div>
+<div id="pin">📍</div>
+<div id="etichetta"><div class="box"><b></b><small></small></div></div>
+<div id="onda">🍺 UN PUB FRIULANO SULLA MAPPA</div>
+<div id="cartello"><div class="seg"><b>TRIVIGNANO<br>UDINESE</b><small>FRIULI · UD</small></div><br><div class="ab">0 <small>ABITANTI</small></div></div>
+<div id="scheda"><img alt=""><div class="n"></div><div class="c"></div><span class="bt ig">📸 Instagram</span><span class="bt wa">💬 WhatsApp</span></div>
+<div id="menu"><div><b>🍺</b><span>Birra</span></div><div><b>🎱</b><span>Biliardo</span></div><div><b>🎯</b><span>Freccette</span></div><div><b>⚪</b><span>Bocce</span></div><div><b>🍽️</b><span>Piatti friulani</span></div></div>
+<div id="msg">Mandi! Stasera si gioca a freccette? 🎯<small>20:47 ✓✓</small></div>
+<div id="cvis" class="conta" style="top:300px"><span></span></div>
+<div id="prezzo"><div class="tag"><b>9,90 €</b><small>+ IVA · 30 GIORNI</small></div></div>
+<div id="posti"><div class="r"><i>🏪</i><i>🏪</i><i>🏪</i><i>🏪</i><i>🏪</i><i>🏪</i></div></div>
+<div id="bersaglio"><b>🎯</b></div>
+<div id="freccette"></div>
+<div id="contatti"><div class="h">📤 Invia a…</div>
+  <div class="r"><b style="background:#FDE7B0">🍺</b><span>Marco · ha un bar</span><em>INVIA</em></div>
+  <div class="r"><b style="background:#FFE3EF">🛍️</b><span>Giulia · ha un negozio</span><em>INVIA</em></div></div>
+<div id="aereo">✈️</div>
+<div id="monete"></div>
+<div id="stampi"></div>
+<div id="cuori"></div>
+<div id="tocco"></div>
+<div id="sott" class="forte"></div>
+<div id="fisso">📤 Mandalo a chi ha un bar o un negozio</div>
+<script type="module" src="video/furlan.js"></script>
+</body>
+</html>

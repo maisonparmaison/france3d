@@ -1,0 +1,304 @@
+@@ DE
+const n = v => Number(v).toLocaleString('it-IT');
+@@ PARA
+const n = v => Number(v).toLocaleString('fr-FR').replace(/ /g, ' ');
+@@ FIM
+@@ DE
+const TIPI = { giornaliero: '🎁 Crediti del giorno', serie: '🔥 Bonus giorni di fila', ricarica: '💳 Ricarica', bonus_ricarica: '🎁 Bonus prima ricarica', rimborso: '↩️ Rimborso', regalo: '🎁 Regalo', acquisto: '🛍️ Acquisto', tesoro: '🧭 Tesoro trovato', regalo_deco: '🎁 Decorazione regalata' };
+@@ PARA
+const TIPI = { giornaliero: '🎁 Crédits du jour', serie: '🔥 Bonus jours d’affilée', ricarica: '💳 Recharge', bonus_ricarica: '🎁 Bonus première recharge', rimborso: '↩️ Remboursement', regalo: '🎁 Cadeau', acquisto: '🛍️ Achat', tesoro: '🧭 Trésor trouvé', regalo_deco: '🎁 Décoration offerte' };
+@@ FIM
+@@ DE
+    } catch { throw new Error('Connessione assente. Riprova tra un attimo.'); }
+    if (j?.uscito) { this.p = null; this.desenharBotao(); }
+    if (!j?.ok) throw new Error(j?.erro || 'Qualcosa è andato storto. Riprova.');
+@@ PARA
+    } catch { throw new Error('Pas de connexion. Réessaie dans un instant.'); }
+    if (j?.uscito) { this.p = null; this.desenharBotao(); }
+    if (!j?.ok) throw new Error(j?.erro || 'Quelque chose s’est mal passé. Réessaie.');
+@@ FIM
+@@ DE
+      if (j.premio) this.ui.aviso(`🎁 +${j.premio.crediti} 💰${j.premio.bonus ? ' (bonus!)' : ''} · 🔥 ${j.premio.serie} ${j.premio.serie === 1 ? 'giorno' : 'giorni di fila'}`);
+@@ PARA
+      if (j.premio) this.ui.aviso(`🎁 +${j.premio.crediti} 💰${j.premio.bonus ? ' (bonus !)' : ''} · 🔥 ${j.premio.serie} ${j.premio.serie === 1 ? 'jour' : 'jours d’affilée'}`);
+@@ FIM
+@@ DE
+    this.bt.innerHTML = p ? `💰 <b>${n(p.saldo)}</b>` : '👤 <b>Accedi</b>';
+    this.bt.setAttribute('aria-label', p ? `Il tuo account: ${p.saldo} crediti` : 'Accedi al tuo account');
+@@ PARA
+    this.bt.innerHTML = p ? `💰 <b>${n(p.saldo)}</b>` : '👤 <b>Connexion</b>';
+    this.bt.setAttribute('aria-label', p ? `Ton compte : ${p.saldo} crédits` : 'Connecte-toi à ton compte');
+@@ FIM
+@@ DE
+    const vantaggi = `<div class="ct-vantaggi"><div>💰 <b>Crediti gratis</b> ogni giorno che entri</div><div>🔥 <b>Bonus</b> se entri tutti i giorni (+20 al 7° giorno, +100 al 30°)</div><div>🚶 <b>Passeggia</b> per le strade della tua città</div><div>🔑 <b>Entra nella tua casa</b> e arredala</div><div>🏰 Ville, castelli, 🚲 bici, 🛵 Vespa e 🏎️ auto</div></div>`;
+    if (this.passo === 'codice') return `<h2>📩 Controlla l’email</h2>
+      <div class="sub">Abbiamo mandato un codice di 6 cifre a <b>${esc(this.email)}</b></div>
+      <div class="ms-campo ct-cod"><input id="ct-cod" inputmode="numeric" autocomplete="one-time-code" maxlength="7" placeholder="123456" aria-label="Codice"></div>
+      <div class="bottoni"><button data-ct="entra">✅ Entra</button><button class="sec" data-ct="indietro">✏️ Cambia email</button></div>
+      <div class="ct-sicuro">⏳ Può arrivare dopo <b>1–2 minuti</b>. Guarda anche in <b>Spam</b> e <b>Promozioni</b>. Il codice vale 30 minuti: se ne arrivano due, funzionano tutti e due.</div>
+      <p class="nota">Non arriva ancora? <button class="ct-link" data-ct="codice" id="ct-rimanda">Mandamelo di nuovo</button></p>`;
+    return `<h2>👤 Il tuo account</h2>
+      <div class="sub">Entra con la tua email: ti mandiamo un codice. Niente password da ricordare.</div>
+      ${vantaggi}
+      <div class="ms-campo"><input id="ct-email" type="email" autocomplete="email" inputmode="email" placeholder="la.tua@email.it" value="${esc(this.email)}" aria-label="Email"></div>
+      <div class="bottoni"><button data-ct="codice">📩 Mandami il codice</button></div>
+      <div class="ct-sicuro">🔒 <b>Accesso sicuro senza password:</b> nessuno può entrare senza il codice che arriva sulla tua email. Ti avvisiamo a ogni nuovo accesso.</div>
+      <p class="nota">Usiamo l’email solo per farti entrare e per le ricevute. <a href="privacy.html#account" class="link">Privacy</a> · <a href="termini.html" class="link">Regole dei crediti</a></p>`;
+@@ PARA
+    const vantaggi = `<div class="ct-vantaggi"><div>💰 <b>Crédits gratuits</b> chaque jour où tu te connectes</div><div>🔥 <b>Bonus</b> si tu viens tous les jours (+20 au 7ᵉ jour, +100 au 30ᵉ)</div><div>🚶 <b>Promène-toi</b> dans les rues de ta ville</div><div>🔑 <b>Entre dans ta maison</b> et meuble-la</div><div>🏰 Villas, châteaux, 🚲 vélo, 🛵 scooter et 🏎️ voiture</div></div>`;
+    if (this.passo === 'codice') return `<h2>📩 Regarde tes e-mails</h2>
+      <div class="sub">On a envoyé un code à 6 chiffres à <b>${esc(this.email)}</b></div>
+      <div class="ms-campo ct-cod"><input id="ct-cod" inputmode="numeric" autocomplete="one-time-code" maxlength="7" placeholder="123456" aria-label="Code"></div>
+      <div class="bottoni"><button data-ct="entra">✅ Valider</button><button class="sec" data-ct="indietro">✏️ Changer d’e-mail</button></div>
+      <div class="ct-sicuro">⏳ Il peut arriver au bout de <b>1–2 minutes</b>. Regarde aussi dans les <b>Spams</b> et les <b>Promotions</b>. Le code est valable 30 minutes : si tu en reçois deux, les deux fonctionnent.</div>
+      <p class="nota">Toujours rien ? <button class="ct-link" data-ct="codice" id="ct-rimanda">Renvoie-le-moi</button></p>`;
+    return `<h2>👤 Ton compte</h2>
+      <div class="sub">Connecte-toi avec ton e-mail : on t’envoie un code. Pas de mot de passe à retenir.</div>
+      ${vantaggi}
+      <div class="ms-campo"><input id="ct-email" type="email" autocomplete="email" inputmode="email" placeholder="ton.adresse@email.fr" value="${esc(this.email)}" aria-label="E-mail"></div>
+      <div class="bottoni"><button data-ct="codice">📩 Envoie-moi le code</button></div>
+      <div class="ct-sicuro">🔒 <b>Connexion sécurisée sans mot de passe :</b> personne ne peut entrer sans le code qui arrive sur ton e-mail. On te prévient à chaque nouvelle connexion.</div>
+      <p class="nota">On utilise ton e-mail uniquement pour te connecter et pour les reçus. <a href="privacy.html#account" class="link">Confidentialité</a> · <a href="termini.html" class="link">Règles des crédits</a></p>`;
+@@ FIM
+@@ DE
+    else if (p.premio_oggi) premio = `<div class="ms-serie">✅ Crediti di oggi presi · 🔥 <b>${p.serie} ${p.serie === 1 ? 'giorno' : 'giorni di fila'}</b>${prox ? `<br><small>Torna domani: al ${prox.giorno}° giorno di fila ricevi <b>+${prox.extra} 💰</b> in più.</small>` : ''}</div>`;
+    else premio = `<div class="ms-card"><span class="ms-ic">🎁</span><div class="ms-tx"><b>Crediti di oggi</b><small>+${g.base} 💰 ogni giorno che entri</small></div><button data-ct="premio">Prendi</button></div>`;
+@@ PARA
+    else if (p.premio_oggi) premio = `<div class="ms-serie">✅ Crédits du jour récupérés · 🔥 <b>${p.serie} ${p.serie === 1 ? 'jour' : 'jours d’affilée'}</b>${prox ? `<br><small>Reviens demain : au ${prox.giorno}ᵉ jour d’affilée, tu reçois <b>+${prox.extra} 💰</b> en plus.</small>` : ''}</div>`;
+    else premio = `<div class="ms-card"><span class="ms-ic">🎁</span><div class="ms-tx"><b>Crédits du jour</b><small>+${g.base} 💰 chaque jour où tu te connectes</small></div><button data-ct="premio">Récupérer</button></div>`;
+@@ FIM
+@@ DE
+    if (p.proprietario) ig = `<div class="ms-codice">🛠️ <b>Account del proprietario</b> (prova): crediti di prova, niente email, niente premio del giorno.
+        Villa, castello e casa con interni restano solo tuoi: non occupano il castello della regione e non toccano la casa del giocatore.
+        <br>Casa in prova: <b>${p.conta ? `@${esc(p.conta)}` : 'nessuna'}</b></div>
+        <div class="ms-chi"><label for="ct-conta">Prova con la casa di qualsiasi @ (il giocatore non perde niente)</label>
+        <div class="ms-campo"><span>@</span><input id="ct-conta" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="nome_instagram" value=""></div>
+        <div class="bottoni"><button data-ct="collega">Usa questa casa</button></div></div>`;
+    else if (p.conta) ig = `<div class="ms-ok">📸 Instagram collegato: <b>@${esc(p.conta)}</b></div>`;
+    else if (p.attesa) ig = `<div class="ms-codice">📸 Per collegare <b>@${esc(p.attesa.conta)}</b> commenta questo codice sotto un nostro post su Instagram:<br>
+        <span class="cod">${esc(p.attesa.codice)}</span><br><small>Entro circa 30 minuti il tuo account si collega da solo e ricevi i crediti del giorno.</small>
+        <button data-ct="copia">📋 Copia il codice e apri Instagram</button></div>
+        <div class="bottoni"><button class="sec" data-ct="io">🔄 Controlla</button><button class="sec" data-ct="scollega">✏️ Cambia @</button></div>`;
+    else ig = `<div class="ms-chi"><label for="ct-conta">📸 Collega il tuo Instagram per ricevere i crediti ogni giorno</label>
+        <div class="ms-campo"><span>@</span><input id="ct-conta" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="il_tuo_nome" value="${esc(this.ui.minha ?? '')}"></div>
+        <div class="bottoni"><button data-ct="collega">Collega</button></div><small class="ct-mini">Serve una casa sulla mappa con quel nome.</small></div>`;
+@@ PARA
+    if (p.proprietario) ig = `<div class="ms-codice">🛠️ <b>Compte du propriétaire</b> (test) : crédits de test, pas d’e-mail, pas de cadeau du jour.
+        Villa, château et maison avec intérieur restent à toi seul : ils n’occupent pas le château de la région et ne touchent pas la maison du joueur.
+        <br>Maison en test : <b>${p.conta ? `@${esc(p.conta)}` : 'aucune'}</b></div>
+        <div class="ms-chi"><label for="ct-conta">Teste avec la maison de n’importe quel @ (le joueur ne perd rien)</label>
+        <div class="ms-campo"><span>@</span><input id="ct-conta" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="nom_instagram" value=""></div>
+        <div class="bottoni"><button data-ct="collega">Utiliser cette maison</button></div></div>`;
+    else if (p.conta) ig = `<div class="ms-ok">📸 Instagram relié : <b>@${esc(p.conta)}</b></div>`;
+    else if (p.attesa) ig = `<div class="ms-codice">📸 Pour relier <b>@${esc(p.attesa.conta)}</b>, commente ce code sous un de nos posts Instagram :<br>
+        <span class="cod">${esc(p.attesa.codice)}</span><br><small>D’ici 30 minutes environ, ton compte se relie tout seul et tu reçois les crédits du jour.</small>
+        <button data-ct="copia">📋 Copier le code et ouvrir Instagram</button></div>
+        <div class="bottoni"><button class="sec" data-ct="io">🔄 Vérifier</button><button class="sec" data-ct="scollega">✏️ Changer de @</button></div>`;
+    else ig = `<div class="ms-chi"><label for="ct-conta">📸 Relie ton Instagram pour recevoir des crédits chaque jour</label>
+        <div class="ms-campo"><span>@</span><input id="ct-conta" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="ton_nom" value="${esc(this.ui.minha ?? '')}"></div>
+        <div class="bottoni"><button data-ct="collega">Relier</button></div><small class="ct-mini">Il faut une maison sur la carte avec ce nom.</small></div>`;
+@@ FIM
+@@ DE
+        if (!p.conta) nota = 'Collega il tuo Instagram: il castello va sulla tua casa';
+        else if (cast?.chi) nota = `🔒 Il castello della regione ${esc(cast.regione)} è già di @${esc(cast.chi)}`;
+        else if (cast) nota = `🔓 Il castello della regione ${esc(cast.regione)} è ancora libero!`;
+@@ PARA
+        if (!p.conta) nota = 'Relie ton Instagram : le château va sur ta maison';
+        else if (cast?.chi) nota = `🔒 Le château de la région ${esc(cast.regione)} appartient déjà à @${esc(cast.chi)}`;
+        else if (cast) nota = `🔓 Le château de la région ${esc(cast.regione)} est encore libre !`;
+@@ FIM
+@@ DE
+      if (ora && !tua && (!(x.id === 'castello' && cast?.chi) || p.proprietario)) bt = `<button data-ct="compra" data-item="${x.id}">Compra</button>`;
+      if (x.id === 'interni' && tua) bt = `<button class="sec" data-ct="miacasa">Entra</button>`;
+      return `<div class="ct-item${ora ? ' ora' : ''}${tua ? ' tua' : ''}"><span>${x.icona}</span><b>${esc(x.nome)}</b><em>${tua ? '✅ Tua' : `${n(x.prezzo)} 💰${ora ? '' : ' · presto'}`}</em>${nota ? `<small>${nota}</small>` : ''}${bt}</div>`;
+@@ PARA
+      if (ora && !tua && (!(x.id === 'castello' && cast?.chi) || p.proprietario)) bt = `<button data-ct="compra" data-item="${x.id}">Acheter</button>`;
+      if (x.id === 'interni' && tua) bt = `<button class="sec" data-ct="miacasa">Entrer</button>`;
+      return `<div class="ct-item${ora ? ' ora' : ''}${tua ? ' tua' : ''}"><span>${x.icona}</span><b>${esc(x.nome)}</b><em>${tua ? '✅ À toi' : `${n(x.prezzo)} 💰${ora ? '' : ' · bientôt'}`}</em>${nota ? `<small>${nota}</small>` : ''}${bt}</div>`;
+@@ FIM
+@@ DE
+<em>${tutti ? '✅ Tuo' : `<s>${n(pieno)}</s> ${n(x.prezzo)} 💰`}</em><small>${x.mobili.length} mobili · per la casa con interni</small>${tutti ? '' : `<button data-ct="compra" data-item="pac_${x.id}">Compra</button>`}</div>`;
+@@ PARA
+<em>${tutti ? '✅ À toi' : `<s>${n(pieno)}</s> ${n(x.prezzo)} 💰`}</em><small>${x.mobili.length} meubles · pour la maison avec intérieur</small>${tutti ? '' : `<button data-ct="compra" data-item="pac_${x.id}">Acheter</button>`}</div>`;
+@@ FIM
+@@ DE
+    const banner = pr ? `<div class="ct-prima">🎁 <b>Prima ricarica: crediti DOPPI</b><small>Solo la prima volta · fino a +${n(pr.max)} 💰 in regalo</small></div>` : '';
+@@ PARA
+    const banner = pr ? `<div class="ct-prima">🎁 <b>Première recharge : crédits DOUBLÉS</b><small>Seulement la première fois · jusqu’à +${n(pr.max)} 💰 offerts</small></div>` : '';
+@@ FIM
+@@ DE
+    const VALE = [['castello', '🏰', 'Castello'], ['villa', '🏡', 'Villa'], ['interni', '🏠', 'La tua casa'], ['sportiva', '🏎️', 'Sportiva'], ['auto', '🚗', 'Auto'], ['vespa', '🛵', 'Vespa'], ['bici', '🚲', 'Bici']];
+@@ PARA
+    const VALE = [['castello', '🏰', 'Château'], ['villa', '🏡', 'Villa'], ['interni', '🏠', 'Ta maison'], ['sportiva', '🏎️', 'Sportive'], ['auto', '🚗', 'Voiture'], ['vespa', '🛵', 'Scooter'], ['bici', '🚲', 'Vélo']];
+@@ FIM
+@@ DE
+`✅ Basta per: ${esc(serve.nome)}`
+@@ PARA
+`✅ Suffit pour : ${esc(serve.nome)}`
+@@ FIM
+@@ DE
+    const fiducia = `<div class="ct-fiducia">🔒 Pagamento sicuro con Hotmart · 💳 Carta, PayPal, Klarna, SEPA<br>⚡ I crediti arrivano subito · 🧾 Ricevuta via email</div>
+      ${p.conta ? `<label class="ct-grazie"><input type="checkbox" id="ct-grazie"${this._grazie ? ' checked' : ''}> 🙏 Ringraziami nel nostro reel con il mio @${esc(p.conta)}</label>` : ''}
+      <p class="ct-mini">Minorenne? Chiedi prima a un genitore. I crediti non comprano punti, voti o cariche.</p>`;
+    // 24/11: o consenso à execução imediata (art. 59 Codice del Consumo) virou um quadradinho aqui dentro, no lugar do confirm() do navegador
+    const paga = `<div class="ct-paga" id="ct-paga" hidden><div class="ct-paga-tit"></div>
+      <label class="ct-subito"><input type="checkbox" id="ct-subito"> ⚡ Voglio i crediti subito. So che, una volta ricevuti, perdo il diritto di recesso (in caso di rimborso i crediti vengono tolti).</label>
+@@ PARA
+    const fiducia = `<div class="ct-fiducia">🔒 Paiement sécurisé avec Hotmart · 💳 Carte, PayPal, Klarna, SEPA<br>⚡ Les crédits arrivent tout de suite · 🧾 Reçu par e-mail</div>
+      ${p.conta ? `<label class="ct-grazie"><input type="checkbox" id="ct-grazie"${this._grazie ? ' checked' : ''}> 🙏 Remercie-moi dans votre reel avec mon @${esc(p.conta)}</label>` : ''}
+      <p class="ct-mini">Tu es mineur ? Demande d’abord à un parent. Les crédits n’achètent ni points, ni votes, ni mandats.</p>`;
+    // consentimento à execução imediata (Code de la consommation, art. L221-28, 13°): quadradinho aqui dentro, no lugar do confirm() do navegador
+    const paga = `<div class="ct-paga" id="ct-paga" hidden><div class="ct-paga-tit"></div>
+      <label class="ct-subito"><input type="checkbox" id="ct-subito"> ⚡ Je veux recevoir mes crédits tout de suite. Je reconnais qu’une fois reçus, je renonce à mon droit de rétractation (en cas de remboursement, les crédits sont retirés).</label>
+@@ FIM
+@@ DE
+    const pacchi = p.ricarica ? `<h3 class="ct-h" id="ct-ricarica">💳 Ricarica crediti</h3>${banner}${giusto ? `<div class="ct-serve">Ti mancano <b>${n(serve.manca)} 💰</b> per ${esc(serve.nome)}</div>` : ''}
+@@ PARA
+    const pacchi = p.ricarica ? `<h3 class="ct-h" id="ct-ricarica">💳 Recharger des crédits</h3>${banner}${giusto ? `<div class="ct-serve">Il te manque <b>${n(serve.manca)} 💰</b> pour ${esc(serve.nome)}</div>` : ''}
+@@ FIM
+@@ DE
+new Date(m.em).toLocaleDateString('it-IT', { day: '2-digit', month: '2-digit' })
+@@ PARA
+new Date(m.em).toLocaleDateString('fr-FR', { day: '2-digit', month: '2-digit' })
+@@ FIM
+@@ DE
+    return `<h2>💰 Il tuo account</h2><div class="sub">${esc(p.email)}</div>
+      <div class="ct-saldo"><b>${n(p.saldo)}</b><span>💰 crediti</span></div>
+      ${premio}${ig}
+      <div class="ms-card"><span class="ms-ic">🧍</span><div class="ms-tx"><b>Il tuo personaggio</b><small>${p.pg ? 'Cambia look quando vuoi: è gratis' : 'Crealo: è lui che passeggia per le città'}</small></div><button data-ct="personaggio">${p.pg ? 'Modifica' : 'Crea'}</button></div>
+      ${pacchi}
+      <h3 class="ct-h">🛍️ Negozio</h3><p class="ct-mini">Quello che compri è tuo per sempre. 100 💰 = 1 €. Vestiti e accessori: nel tuo personaggio.</p>
+      <div class="ct-cat">${cat}</div>
+      ${pac ? `<h3 class="ct-h">📦 Pacchetti di mobili</h3><div class="ct-cat">${pac}</div>` : ''}
+      ${mov ? `<h3 class="ct-h">📒 Movimenti</h3><ul class="ct-mov">${mov}</ul>` : ''}
+      <div class="ct-sicuro">🔒 Ti mandiamo un’email a ogni nuovo accesso e una ricevuta per ogni ricarica o acquisto.</div>
+      <div class="bottoni"><button class="sec" data-ct="esci">Esci</button><button class="sec" data-ct="esci_tutti">🔒 Esci da tutti i dispositivi</button></div>
+      <p class="nota">I crediti non si possono comprare punti, voti o cariche. <a href="termini.html" class="link">Regole dei crediti</a></p>`;
+@@ PARA
+    return `<h2>💰 Ton compte</h2><div class="sub">${esc(p.email)}</div>
+      <div class="ct-saldo"><b>${n(p.saldo)}</b><span>💰 crédits</span></div>
+      ${premio}${ig}
+      <div class="ms-card"><span class="ms-ic">🧍</span><div class="ms-tx"><b>Ton personnage</b><small>${p.pg ? 'Change de look quand tu veux : c’est gratuit' : 'Crée-le : c’est lui qui se promène dans les villes'}</small></div><button data-ct="personaggio">${p.pg ? 'Modifier' : 'Créer'}</button></div>
+      ${pacchi}
+      <h3 class="ct-h">🛍️ Boutique</h3><p class="ct-mini">Ce que tu achètes est à toi pour toujours. 100 💰 = 1 €. Vêtements et accessoires : dans ton personnage.</p>
+      <div class="ct-cat">${cat}</div>
+      ${pac ? `<h3 class="ct-h">📦 Packs de meubles</h3><div class="ct-cat">${pac}</div>` : ''}
+      ${mov ? `<h3 class="ct-h">📒 Historique</h3><ul class="ct-mov">${mov}</ul>` : ''}
+      <div class="ct-sicuro">🔒 On t’envoie un e-mail à chaque nouvelle connexion et un reçu pour chaque recharge ou achat.</div>
+      <div class="bottoni"><button class="sec" data-ct="esci">Se déconnecter</button><button class="sec" data-ct="esci_tutti">🔒 Se déconnecter de tous les appareils</button></div>
+      <p class="nota">Les crédits ne permettent d’acheter ni points, ni votes, ni mandats. <a href="termini.html" class="link">Règles des crédits</a></p>`;
+@@ FIM
+@@ DE
+    if (!this.p) { this.ui.aviso(msg || '💰 Entra nel tuo account per ricaricare i crediti.'); this.apri(); return; }
+@@ PARA
+    if (!this.p) { this.ui.aviso(msg || '💰 Connecte-toi à ton compte pour recharger tes crédits.'); this.apri(); return; }
+@@ FIM
+@@ DE
+    if (!this.p) { this.ui.aviso('Entra nel tuo account per comprare.'); this.apri(); return false; }
+@@ PARA
+    if (!this.p) { this.ui.aviso('Connecte-toi à ton compte pour acheter.'); this.apri(); return false; }
+@@ FIM
+@@ DE
+      if (this.p.ricarica && confirm(`${nome} costa ${n(prezzo)} 💰: ti mancano ${n(manca)} 💰.\n\nVuoi ricaricare i crediti?`)) this.apriRicarica('', `manca_${String(item).slice(0, 8)}`, { nome, manca });
+      else if (!this.p.ricarica) this.ui.aviso(`Ti mancano ${n(manca)} 💰 per ${nome}.`);
+      return false;
+    }
+    if (!confirm(`Comprare ${nome} per ${n(prezzo)} 💰?${dopo ? `\n${dopo}` : ''}\n\nTi restano ${n(-manca)} 💰.`)) return false;
+@@ PARA
+      if (this.p.ricarica && confirm(`${nome} coûte ${n(prezzo)} 💰 : il te manque ${n(manca)} 💰.\n\nTu veux recharger tes crédits ?`)) this.apriRicarica('', `manca_${String(item).slice(0, 8)}`, { nome, manca });
+      else if (!this.p.ricarica) this.ui.aviso(`Il te manque ${n(manca)} 💰 pour ${nome}.`);
+      return false;
+    }
+    if (!confirm(`Acheter ${nome} pour ${n(prezzo)} 💰 ?${dopo ? `\n${dopo}` : ''}\n\nIl te restera ${n(-manca)} 💰.`)) return false;
+@@ FIM
+@@ DE
+      this.ui.aviso(`🎉 ${nome}: è tuo!`);
+@@ PARA
+      this.ui.aviso(`🎉 ${nome} : c’est à toi !`);
+@@ FIM
+@@ DE
+        if (!e) return this.ui.aviso('Scrivi la tua email.');
+        if (this.passo === 'codice' && this._attesa && Date.now() < this._attesa) return this.ui.aviso(`⏳ Aspetta ancora ${Math.ceil((this._attesa - Date.now()) / 1000)} secondi e guarda anche nello spam.`);
+@@ PARA
+        if (!e) return this.ui.aviso('Écris ton e-mail.');
+        if (this.passo === 'codice' && this._attesa && Date.now() < this._attesa) return this.ui.aviso(`⏳ Attends encore ${Math.ceil((this._attesa - Date.now()) / 1000)} secondes et regarde aussi dans les spams.`);
+@@ FIM
+@@ DE
+console.log('codice di prova', j.dev_codice); }
+        else this.ui.aviso(j.gia ? '📩 Ti abbiamo appena mandato il codice: aspetta un minuto e guarda anche nello spam.' : '📩 Codice inviato! Guarda anche nello spam.');
+        // conta 60 s no botão "Mandamelo di nuovo"
+@@ PARA
+console.log('code de test', j.dev_codice); }
+        else this.ui.aviso(j.gia ? '📩 On vient de t’envoyer le code : attends une minute et regarde aussi dans les spams.' : '📩 Code envoyé ! Regarde aussi dans les spams.');
+        // conta 60 s no botão "Renvoie-le-moi"
+@@ FIM
+@@ DE
+          if (s > 0) { b.disabled = true; b.textContent = `Mandamelo di nuovo (${s})`; } else { b.disabled = false; b.textContent = 'Mandamelo di nuovo'; clearInterval(this._timer); }
+@@ PARA
+          if (s > 0) { b.disabled = true; b.textContent = `Renvoie-le-moi (${s})`; } else { b.disabled = false; b.textContent = 'Renvoie-le-moi'; clearInterval(this._timer); }
+@@ FIM
+@@ DE
+        if (c.length !== 6) return this.ui.aviso('Il codice ha 6 cifre.');
+@@ PARA
+        if (c.length !== 6) return this.ui.aviso('Le code a 6 chiffres.');
+@@ FIM
+@@ DE
+        this.ui.aviso(this.p.saldo ? `Bentornato! 💰 ${n(this.p.saldo)}` : 'Benvenuto! 🎉');
+@@ PARA
+        this.ui.aviso(this.p.saldo ? `Content de te revoir ! 💰 ${n(this.p.saldo)}` : 'Bienvenue ! 🎉');
+@@ FIM
+@@ DE
+this.ui.aviso('Non ancora: il robot controlla i commenti ogni mezz’ora circa.'); }
+@@ PARA
+this.ui.aviso('Pas encore : le robot vérifie les commentaires environ toutes les demi-heures.'); }
+@@ FIM
+@@ DE
+        if (!c) return this.ui.aviso('Scrivi il tuo nome Instagram.');
+@@ PARA
+        if (!c) return this.ui.aviso('Écris ton nom Instagram.');
+@@ FIM
+@@ DE
+this.ui.aviso('Codice copiato!'); }
+@@ PARA
+this.ui.aviso('Code copié !'); }
+@@ FIM
+@@ DE
+        this.ui.aviso(`🛠️ Ora provi la casa di @${this.p.conta}`);
+@@ PARA
+        this.ui.aviso(`🛠️ Tu testes maintenant la maison de @${this.p.conta}`);
+@@ FIM
+@@ DE
+        const DOPO = { villa: 'La tua casa sulla mappa diventa una villa con piscina, per sempre.', castello: 'La tua casa diventa il castello della tua regione, per sempre. Solo 1 per regione!',
+          interni: 'Potrai arredarla e tutti potranno visitarla.' };
+        const veic = x.velocita ? `Lo trovi nella passeggiata: ${String(x.velocita).replace('.', ',')}× più veloce e la strada per le città vicine.` : '';
+        const nome = id === 'castello' && this.castelloMio() ? `il Castello della regione ${this.castelloMio().regione}` : x.nome;
+@@ PARA
+        const DOPO = { villa: 'Ta maison sur la carte devient une villa avec piscine, pour toujours.', castello: 'Ta maison devient le château de ta région, pour toujours. Un seul par région !',
+          interni: 'Tu pourras la meubler et tout le monde pourra la visiter.' };
+        const veic = x.velocita ? `Tu le trouves dans la balade : ${String(x.velocita).replace('.', ',')}× plus rapide et la route vers les villes voisines.` : '';
+        const nome = id === 'castello' && this.castelloMio() ? `le Château de la région ${this.castelloMio().regione}` : x.nome;
+@@ FIM
+@@ DE
+        box.querySelector('.ct-paga-btn').textContent = `🔒 Paga ${euro} con Hotmart`;
+@@ PARA
+        box.querySelector('.ct-paga-btn').textContent = `🔒 Payer ${euro} avec Hotmart`;
+@@ FIM
+@@ DE
+        // consenso all'esecuzione immediata (art. 59 Codice del Consumo): sem o quadradinho não abre o pagamento
+@@ PARA
+        // consentimento à execução imediata (Code de la consommation, L221-28): sem o quadradinho não abre o pagamento
+@@ FIM
+@@ DE
+          return this.ui.aviso('☝️ Spunta la casella per ricevere i crediti subito.');
+@@ PARA
+          return this.ui.aviso('☝️ Coche la case pour recevoir tes crédits tout de suite.');
+@@ FIM
+@@ DE
+        if (!confirm('Vuoi uscire dal tuo account su tutti i telefoni e computer? Per rientrare servirà un nuovo codice via email.')) return;
+        await this.api('esci_tutti'); this.p = null; this.desenharBotao(); this.ui.fechar(); this.ui.aviso('🔒 Uscito da tutti i dispositivi.');
+      } else if (a === 'esci') { await this.api('esci'); this.p = null; this.desenharBotao(); this.ui.fechar(); this.ui.aviso('Sei uscito dal tuo account.'); }
+@@ PARA
+        if (!confirm('Tu veux te déconnecter de ton compte sur tous les téléphones et ordinateurs ? Pour revenir, il faudra un nouveau code par e-mail.')) return;
+        await this.api('esci_tutti'); this.p = null; this.desenharBotao(); this.ui.fechar(); this.ui.aviso('🔒 Déconnecté de tous les appareils.');
+      } else if (a === 'esci') { await this.api('esci'); this.p = null; this.desenharBotao(); this.ui.fechar(); this.ui.aviso('Tu es déconnecté de ton compte.'); }
+@@ FIM

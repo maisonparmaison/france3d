@@ -1,0 +1,807 @@
+@@ DE
+: oggi è offerto da <b>${esc(avv.nome)}</b> · ${esc(avv.luogo.nome)} · tesoro ×${nat.bonus ?? 2}`
+@@ PARA
+ : aujourd’hui offert par <b>${esc(avv.nome)}</b> · ${esc(avv.luogo.nome)} · trésor ×${nat.bonus ?? 2}`
+@@ FIM
+@@ DE
+`🎁 <b>Avvento ${
+@@ PARA
+`🎁 <b>Avent ${
+@@ FIM
+@@ DE
+`🎄 Il Natale sulla mappa è offerto da <b>
+@@ PARA
+`🎄 Noël sur la carte est offert par <b>
+@@ FIM
+@@ DE
+`⚡ <b>Punti doppi</b> ${this.doppio.tipi.includes('storia') ? 'nelle storie ' : ''}fino alle ${
+@@ PARA
+`⚡ <b>Points doublés</b> ${this.doppio.tipi.includes('storia') ? 'dans les stories ' : ''}jusqu’à ${
+@@ FIM
+@@ DE
+`🎃 <b>Solo oggi</b>: ogni amico diverso senza casa che tagghi = <b>
+@@ PARA
+`🎃 <b>Aujourd’hui seulement</b> : chaque ami différent sans maison que tu identifies = <b>
+@@ FIM
+@@ DE
+${this.emFiamme.length === 1 ? 'casa in fiamme' : 'case in fiamme'} ora`
+@@ PARA
+${this.emFiamme.length === 1 ? 'maison en feu' : 'maisons en feu'} en ce moment`
+@@ FIM
+@@ DE
+    // traguardi: inaugurações das últimas 24 h (as maiores primeiro) e a corrida pelo primeiro grande prédio d'Italia
+@@ PARA
+    // traguardi: inaugurações das últimas 24 h (as maiores primeiro) e a corrida pelo primeiro grande prédio da França
+@@ FIM
+@@ DE
+</b> ha inaugurato ${esc(f.t.art)}!`
+@@ PARA
+</b> a inauguré ${esc(f.t.art)} !`
+@@ FIM
+@@ DE
+`${t[2]} Primo ${esc(t[3].toLowerCase())} d’Italia: <b>
+@@ PARA
+`${t[2]} Premier ${esc(t[3].toLowerCase())} de France : <b>
+@@ FIM
+@@ DE
+`🎮 <b>Nuovo gioco</b>: indovina il comune del giorno`
+@@ PARA
+`🎮 <b>Nouveau jeu</b> : devine la commune du jour`
+@@ FIM
+@@ DE
+ case`, () => this.meta());
+@@ PARA
+ maisons`, () => this.meta());
+@@ FIM
+@@ DE
+    const txt = !alvo ? 'Vai alla mia casa' : alvo === this.minha ? 'Torna alla mia casa' : `Torna alla casa di @${alvo}`;
+@@ PARA
+    const txt = !alvo ? 'Aller à ma maison' : alvo === this.minha ? 'Retour à ma maison' : `Retour à la maison de @${alvo}`;
+@@ FIM
+@@ DE
+    v.textContent = `Aggiornato alle ${ora(t)} del ${dataBreve(t)}`;
+@@ PARA
+    v.textContent = `Mis à jour à ${ora(t)} le ${dataBreve(t)}`;
+@@ FIM
+@@ DE
+'<div class="vuoto">Nessun risultato. Hai già commentato la tua città?</div>'
+@@ PARA
+'<div class="vuoto">Aucun résultat. Tu as déjà commenté ta ville ?</div>'
+@@ FIM
+@@ DE
+<small>${num(r.case)} case</small></button>`),
+@@ PARA
+<small>${num(r.case)} maisons</small></button>`),
+@@ FIM
+@@ DE
+      ...com.map(c => `<button data-r="m:${c.istat}"><b>📍 ${esc(c.nome)}</b><small>${esc(D.regPorCod.get(c.reg).nome)} · ${c.luogo ? `${num(c.luogo.case)} case` : 'ancora nessuna casa'}</small></button>`),
+@@ PARA
+      ...com.map(c => `<button data-r="m:${c.istat}"><b>📍 ${esc(c.nome)} <small>(${esc(c.sigla)})</small></b><small>${esc(D.regPorCod.get(c.reg).nome)} · ${c.luogo ? `${num(c.luogo.case)} ${c.luogo.case === 1 ? 'maison' : 'maisons'}` : 'encore aucune maison'}</small></button>`),
+@@ FIM
+@@ DE
+    return `${NOMI_CARICHE[k.tipo]} di ${this.D.comunePorIstat.get(k.comune).nome}`;
+@@ PARA
+    return `${NOMI_CARICHE[k.tipo]} de ${this.D.comunePorIstat.get(k.comune).nome}`;
+@@ FIM
+@@ DE
+    const TAG = { presidente: 'PRESIDENTE', senatore: 'SENATORE', presidente_regione: 'PRES. REGIONE', deputato: 'DEPUTATO', sindaco: 'SINDACO', consigliere: 'CONSIGLIERE' };
+@@ PARA
+    const TAG = { presidente: 'PRÉSIDENT(E)', senatore: 'SÉNATEUR', presidente_regione: 'PRÉS. RÉGION', deputato: 'DÉPUTÉ(E)', sindaco: 'MAIRE', consigliere: 'CONSEILLER' };
+@@ FIM
+@@ DE
+    return `${g} g ${h} h ${String(m).padStart(2, '0')} min ${String(s).padStart(2, '0')} s`;
+@@ PARA
+    return `${g} j ${h} h ${String(m).padStart(2, '0')} min ${String(s).padStart(2, '0')} s`;
+@@ FIM
+@@ DE
+      <div class="sub">casa n. ${num(c.lote + 1)} di ${esc(l.nome)} · dal ${dataBreve(c.ts)}</div>
+@@ PARA
+      <div class="sub">maison n° ${num(c.lote + 1)} de ${esc(l.nome)} · depuis le ${dataBreve(c.ts)}</div>
+@@ FIM
+@@ DE
+`<span class="badge fond">★ Fondatore/Fondatrice di ${esc(l.nome)}</span>`
+@@ PARA
+`<span class="badge fond">★ Fondateur/Fondatrice de ${esc(l.nome)}</span>`
+@@ FIM
+@@ DE
+'<span class="badge mec">🏅 Mecenate · ha un’attività sulla mappa</span>'
+@@ PARA
+'<span class="badge mec">🏅 Mécène · a un commerce sur la carte</span>'
+@@ FIM
+@@ DE
+`<span class="badge eroe">🏗️ Ha costruito ${esc(f.t.art)} di ${esc(f.l.nome)}</span>`
+@@ PARA
+`<span class="badge eroe">🏗️ A construit ${esc(f.t.art)} de ${esc(f.l.nome)}</span>`
+@@ FIM
+@@ DE
+`<span class="badge fuoco">🔥 in fiamme fino alle ${ora(c.fiamme * 1000)}</span>`
+@@ PARA
+`<span class="badge fuoco">🔥 en feu jusqu’à ${ora(c.fiamme * 1000)}</span>`
+@@ FIM
+@@ DE
+`Cammina per ${l.nome} partendo da questa casa`
+@@ PARA
+`Promène-toi dans ${l.nome} en partant de cette maison`
+@@ FIM
+@@ DE
+<b>La tua casa · livello ${c.livello + 1} di ${niv.length}</b>
+@@ PARA
+<b>Ta maison · niveau ${c.livello + 1} sur ${niv.length}</b>
+@@ FIM
+@@ DE
+`Mancano <b>${punti(prox.min - c.tot)}</b> per: ${esc(prox.nome)}` : 'Sei in cima alla mappa! 👑'
+@@ PARA
+`Encore <b>${punti(prox.min - c.tot)}</b> pour : ${esc(prox.nome)}` : 'Tu es au sommet de la carte ! 👑'
+@@ FIM
+@@ DE
+      <h3>Da dove vengono i tuoi punti <small>(${num(tot)} in totale)</small></h3>
+@@ PARA
+      <h3>D’où viennent tes points <small>(${num(tot)} au total)</small></h3>
+@@ FIM
+@@ DE
+<span>Punti del mandato ${D.snap.mandato.n}</span><span><b>${num(c.sett)}</b> · n. ${num(c.pos)} in Italia</span>
+@@ PARA
+<span>Points du mandat ${D.snap.mandato.n}</span><span><b>${num(c.sett)}</b> · n° ${num(c.pos)} en France</span>
+@@ FIM
+@@ DE
+<div class="linha"><span>Carica</span>
+@@ PARA
+<div class="linha"><span>Mandat</span>
+@@ FIM
+@@ DE
+      <div class="linha"><span>Serie</span><span>${c.serie ? `🔥 <b>${num(c.serie)}</b> ${c.serie === 1 ? 'giorno' : 'giorni di fila'}` : 'commenta oggi per iniziare'}</span></div>
+@@ PARA
+      <div class="linha"><span>Série</span><span>${c.serie ? `🔥 <b>${num(c.serie)}</b> ${c.serie === 1 ? 'jour' : 'jours d’affilée'}` : 'commente aujourd’hui pour commencer'}</span></div>
+@@ FIM
+@@ DE
+📸 Carica la tua casa nella storia<small>tagga @${PERFIL}: +${REGOLE.punti.storia * (this.doppio?.tipi.includes('storia') ? 2 : 1)} punti${this.doppio ? ' (doppi oggi!)' : ''} (1 volta al giorno) e la tua casa in fiamme 24 h</small>
+@@ PARA
+📸 Mets ta maison en story<small>identifie @${PERFIL} : +${REGOLE.punti.storia * (this.doppio?.tipi.includes('storia') ? 2 : 1)} points${this.doppio ? ' (doublés aujourd’hui !)' : ''} (1 fois par jour) et ta maison en feu 24 h</small>
+@@ FIM
+@@ DE
+      <h3>Come guadagnare più punti</h3>
+@@ PARA
+      <h3>Comment gagner plus de points</h3>
+@@ FIM
+@@ DE
+">vedi ${esc(l.nome)}</button>
+@@ PARA
+">voir ${esc(l.nome)}</button>
+@@ FIM
+@@ DE
+'<button class="sec" data-minha="">non è la mia casa</button>' : `<button data-minha="${esc(c.conta)}">è la mia casa 🏠</button>`
+@@ PARA
+'<button class="sec" data-minha="">ce n’est pas ma maison</button>' : `<button data-minha="${esc(c.conta)}">c’est ma maison 🏠</button>`
+@@ FIM
+@@ DE
+<b>Prova questa casa</b><small>Solo per il proprietario: dentro, fuori, villa e castello di prova. La casa di @${k} non cambia.</small></div><button data-ct="prova" data-v="${k}">Prova</button>
+@@ PARA
+<b>Essaie cette maison</b><small>Réservé au propriétaire : intérieur, extérieur, villa et château d’essai. La maison de @${k} ne change pas.</small></div><button data-ct="prova" data-v="${k}">Essayer</button>
+@@ FIM
+@@ DE
+`<small>Decorala dentro e fuori · ${prezzo} 💰 · per sempre</small><div class="casa-duo"><button data-ct="accedi">👤 Accedi</button></div>`
+@@ PARA
+`<small>Décore-la dedans et dehors · ${prezzo} 💰 · pour toujours</small><div class="casa-duo"><button data-ct="accedi">👤 Connexion</button></div>`
+@@ FIM
+@@ DE
+`<small>È tua per sempre: cambiala quando vuoi.</small><div class="casa-duo"><button data-dp="fuori" data-v="${k}">🎨 Fuori</button><button data-interni="entra:${k}">🛋️ Dentro</button></div>`
+@@ PARA
+`<small>Elle est à toi pour toujours : change-la quand tu veux.</small><div class="casa-duo"><button data-dp="fuori" data-v="${k}">🎨 Dehors</button><button data-interni="entra:${k}">🛋️ Dedans</button></div>`
+@@ FIM
+@@ DE
+`<small>5 stanze da arredare + la facciata, per sempre · 10 mobili in regalo</small><div class="casa-duo"><button data-dp="fuori" data-v="${k}">🎨 Prova fuori</button>
+@@ PARA
+`<small>5 pièces à meubler + la façade, pour toujours · 10 meubles offerts</small><div class="casa-duo"><button data-dp="fuori" data-v="${k}">🎨 Essayer dehors</button>
+@@ FIM
+@@ DE
+data-item="castello">🏰 Castello · libero!</button>
+@@ PARA
+data-item="castello">🏰 Château · libre !</button>
+@@ FIM
+@@ DE
+<span class="ms-ic">🏠</span><div class="ms-tx"><b>La tua casa</b>
+@@ PARA
+<span class="ms-ic">🏠</span><div class="ms-tx"><b>Ta maison</b>
+@@ FIM
+@@ DE
+<b>Guarda dentro</b><small>La casa di @${k} è arredata</small></div><button data-interni="vedi:${k}">Entra</button>
+@@ PARA
+<b>Regarde dedans</b><small>La maison de @${k} est meublée</small></div><button data-interni="vedi:${k}">Entrer</button>
+@@ FIM
+@@ DE
+">🎁 Regala una decorazione · ${
+@@ PARA
+">🎁 Offre une décoration · ${
+@@ FIM
+@@ DE
+<b>Passeggia <span class="ps-new">NOVITÀ</span></b><small>${esc(txt)}${dentro ? '' : ' · serve l’account (gratis)'}</small></div><button data-passeggia="${esc(alvo)}">${this.passeggio.ativo ? 'Vai qui' : 'Inizia'}</button>
+@@ PARA
+<b>Balade <span class="ps-new">NOUVEAU</span></b><small>${esc(txt)}${dentro ? '' : ' · il faut un compte (gratuit)'}</small></div><button data-passeggia="${esc(alvo)}">${this.passeggio.ativo ? 'Aller ici' : 'Commencer'}</button>
+@@ FIM
+@@ DE
+this.aviso('Fatto! Il bottone 🏠 ti riporta qui.');
+@@ PARA
+this.aviso('C’est fait ! Le bouton 🏠 te ramène ici.');
+@@ FIM
+@@ DE
+      <h3>🏗️ Traguardi di ${esc(l.nome)}</h3>
+      ${p ? `<div class="carta traguardo"><b>${p.emoji} ${esc(p.nome)}</b> a ${num(p.casas)} case · mancano <b>${num(p.casas - l.case)}</b><div class="progresso"><i style="width:${pct}%"></i></div><small>Chi porta la ${num(p.casas)}ª casa costruisce ${esc(p.art)} di ${esc(l.nome)}: il suo nome resta per sempre.</small></div>` : ''}
+@@ PARA
+      <h3>🏗️ Chantiers de ${esc(l.nome)}</h3>
+      ${p ? `<div class="carta traguardo"><b>${p.emoji} ${esc(p.nome)}</b> à ${num(p.casas)} maisons · encore <b>${num(p.casas - l.case)}</b><div class="progresso"><i style="width:${pct}%"></i></div><small>Celui ou celle qui apporte la ${num(p.casas)}ᵉ maison construit ${esc(p.art)} de ${esc(l.nome)} : son nom reste pour toujours.</small></div>` : ''}
+@@ FIM
+@@ DE
+<small>inaugurato il ${dataBreve(f.ts)}${f.eroe ? ` · 🏗️ @${esc(f.eroe)}, la ${num(f.t.casas)}ª casa` : ''}</small>
+@@ PARA
+<small>inauguré le ${dataBreve(f.ts)}${f.eroe ? ` · 🏗️ @${esc(f.eroe)}, la ${num(f.t.casas)}ᵉ maison` : ''}</small>
+@@ FIM
+@@ DE
+${num(l.case)} ${l.case === 1 ? 'casa' : 'case'} · ${num(l.comune.pop)} abitanti</div>
+      ${this.cartaPasseggia(`luogo:${l.id}`, `Cammina per le strade di ${l.nome}, tra case e negozi`)}
+      <div class="carta fond" data-casa="${esc(l.fondatore)}">★ <b>Fondatore/Fondatrice: @${esc(l.fondatore)}</b><small>la prima casa di ${esc(l.nome)}, il ${dataBreve(l.fondatore_ts)} · per sempre</small></div>
+      <h3>Governo di ${esc(l.nome)}</h3>
+      <div class="linha"><span>Sindaco/a</span><span>${sindaco ? `<a data-casa="${esc(sindaco.conta)}">@${esc(sindaco.conta)}</a> · eletto/a domenica · ${num(sindaco.pts)} pt` : 'si elegge domenica alle 21'}</span></div>
+      <div class="linha"><span>🏁 Prossima elezione</span><span>${casas[0]?.sett ? `in testa <a data-casa="${esc(casas[0].conta)}">@${esc(casas[0].conta)}</a> · ${punti(casas[0].sett)}` : 'nessuno ha ancora punti questa settimana'}</span></div>
+      <div class="linha col"><span>Consiglieri comunali (${cons.length}/${REGOLE.posti.consiglieri})</span>
+@@ PARA
+${num(l.case)} ${l.case === 1 ? 'maison' : 'maisons'} · ${num(l.comune.pop)} habitants</div>
+      ${this.cartaPasseggia(`luogo:${l.id}`, `Promène-toi dans les rues de ${l.nome}, entre maisons et commerces`)}
+      <div class="carta fond" data-casa="${esc(l.fondatore)}">★ <b>Fondateur/Fondatrice : @${esc(l.fondatore)}</b><small>la première maison de ${esc(l.nome)}, le ${dataBreve(l.fondatore_ts)} · pour toujours</small></div>
+      <h3>Mairie de ${esc(l.nome)}</h3>
+      <div class="linha"><span>Maire</span><span>${sindaco ? `<a data-casa="${esc(sindaco.conta)}">@${esc(sindaco.conta)}</a> · élu(e) dimanche · ${num(sindaco.pts)} pts` : 'élu(e) dimanche à 21 h'}</span></div>
+      <div class="linha"><span>🏁 Prochaine élection</span><span>${casas[0]?.sett ? `en tête <a data-casa="${esc(casas[0].conta)}">@${esc(casas[0].conta)}</a> · ${punti(casas[0].sett)}` : 'personne n’a encore de points cette semaine'}</span></div>
+      <div class="linha col"><span>Conseillers municipaux (${cons.length}/${REGOLE.posti.consiglieri})</span>
+@@ FIM
+@@ DE
+      <h3>Classifica di ${esc(l.nome)} <small>(punti del mandato)</small></h3>
+@@ PARA
+      <h3>Classement de ${esc(l.nome)} <small>(points du mandat)</small></h3>
+@@ FIM
+@@ DE
+">📸 Condividi ${esc(l.nome)}</button><button class="sec" data-atto="${l.id}">📜 Atto di fondazione</button>
+@@ PARA
+">📸 Partage ${esc(l.nome)}</button><button class="sec" data-atto="${l.id}">📜 Acte de fondation</button>
+@@ FIM
+@@ DE
+      <h3>🏪 Attività a ${esc(l.nome)}</h3>
+@@ PARA
+      <h3>🏪 Commerces à ${esc(l.nome)}</h3>
+@@ FIM
+@@ DE
+${cm.prodotto === 'cartellone' ? ' · cartellone' : ''}</small></span></li>`; }).join('')}</ol>` : ''}
+      <div class="carta meta"><b>${lista.length ? 'Vuoi esserci anche tu?' : `Ancora nessuna attività a ${esc(l.nome)}: la prima si vede di più!`}</b><small>Un negozio in 3D con il tuo nome, il tuo logo e il tuo WhatsApp, qui in città. Lo vede chi cerca la sua casa a ${esc(l.nome)}.</small>
+      <div class="bottoni"><a class="botao" href="negozio.html?citta=${l.comune.istat}">🏪 Il tuo negozio a ${esc(l.nome)}</a><a class="botao sec" href="negozio.html?prodotto=cartellone&citta=${l.comune.istat}">📣 Cartellone</a></div></div>`;
+@@ PARA
+${cm.prodotto === 'cartellone' ? ' · panneau' : ''}</small></span></li>`; }).join('')}</ol>` : ''}
+      <div class="carta meta"><b>${lista.length ? 'Toi aussi, tu veux y être ?' : `Encore aucun commerce à ${esc(l.nome)} : le premier se voit plus !`}</b><small>Une boutique en 3D avec ton nom, ton logo et ton WhatsApp, ici en ville. Elle est vue par tous ceux qui cherchent leur maison à ${esc(l.nome)}.</small>
+      <div class="bottoni"><a class="botao" href="negozio.html?citta=${l.comune.istat}">🏪 Ta boutique à ${esc(l.nome)}</a><a class="botao sec" href="negozio.html?prodotto=cartellone&citta=${l.comune.istat}">📣 Panneau</a></div></div>`;
+@@ FIM
+@@ DE
+      <h2>🪧 Lotto libero a ${esc(c.nome)}</h2>
+      <div class="sub">${esc(r.nome)} · ${num(c.pop)} abitanti · ancora nessuna casa</div>
+      <div class="carta meta"><b>Diventa il fondatore o la fondatrice di ${esc(c.nome)}!</b><small>Commenta <b>${esc(c.nome)}, ${esc(r.nome)}</b> nell’ultimo post di @${PERFIL}: la prima casa della città sarà tua, per sempre.</small></div>
+      <p class="nota">Conosci qualcuno di ${esc(c.nome)}? Taggalo nei commenti: se entra, guadagni +${REGOLE.punti.recluta} punti.</p>`);
+@@ PARA
+      <h2>🪧 Terrain libre à ${esc(c.nome)}</h2>
+      <div class="sub">${esc(r.nome)} · ${num(c.pop)} habitants · encore aucune maison</div>
+      <div class="carta meta"><b>Deviens le fondateur ou la fondatrice de ${esc(c.nome)} !</b><small>Commente <b>${esc(c.nome)} ${esc(c.sigla)}</b> sous le dernier post de @${PERFIL} : la première maison de la ville sera à toi, pour toujours.</small></div>
+      <p class="nota">Tu connais quelqu’un de ${esc(c.nome)} ? Identifie-le dans les commentaires : s’il arrive, tu gagnes +${REGOLE.punti.recluta} points.</p>`);
+@@ FIM
+@@ DE
+    return `Vieni a vivere a ${l.nome}! 🏠 Commenta «${l.nome}, ${l.regione.nome}» nell’ultimo post di @${PERFIL} e ricevi la tua casa con il tuo @ sulla mappa 3D dell’Italia: ${url}`;
+@@ PARA
+    return `Viens habiter à ${l.nome} ! 🏠 Commente « ${l.nome} ${l.comune.sigla} » sous le dernier post de @${PERFIL} et reçois ta maison avec ton @ sur la carte 3D de la France : ${url}`;
+@@ FIM
+@@ DE
+      <h2>🏡 Lotto libero a ${esc(l.nome)}</h2>
+      <div class="sub">${esc(l.regione.nome)} · ${num(l.case)} ${l.case === 1 ? 'casa' : 'case'} · ${a.stato === 'lavori' ? 'lavori in corso' : 'in vendita'}</div>
+      <div class="carta meta"><b>${a.ordem === 0 ? `Qui vivrà il prossimo vicino di ${esc(l.nome)}.` : 'Questo lotto aspetta il tuo amico.'}</b><small>Tagga un amico nei commenti dell’ultimo post di @${PERFIL}. Se commenta «${esc(l.nome)}, ${esc(l.regione.nome)}», la sua casa nasce qui e tu guadagni <b>+${REGOLE.punti.recluta} punti</b>.</small></div>
+      <h3>Invito pronto da mandare</h3>
+      <textarea class="convite" readonly rows="4">${esc(this.convite(l))}</textarea>
+      <div class="bottoni"><button data-copia>📋 Copia l’invito</button>
+@@ PARA
+      <h2>🏡 Terrain libre à ${esc(l.nome)}</h2>
+      <div class="sub">${esc(l.regione.nome)} · ${num(l.case)} ${l.case === 1 ? 'maison' : 'maisons'} · ${a.stato === 'lavori' ? 'travaux en cours' : 'à vendre'}</div>
+      <div class="carta meta"><b>${a.ordem === 0 ? `Ici habitera le prochain voisin de ${esc(l.nome)}.` : 'Ce terrain attend ton ami.'}</b><small>Identifie un ami dans les commentaires du dernier post de @${PERFIL}. S’il commente « ${esc(l.nome)} ${esc(l.comune.sigla)} », sa maison naît ici et tu gagnes <b>+${REGOLE.punti.recluta} points</b>.</small></div>
+      <h3>Invitation prête à envoyer</h3>
+      <textarea class="convite" readonly rows="4">${esc(this.convite(l))}</textarea>
+      <div class="bottoni"><button data-copia>📋 Copier l’invitation</button>
+@@ FIM
+@@ DE
+      <p class="nota">I lotti liberi sono solo un disegno: non contano come case e non hanno un proprietario finché qualcuno non commenta.</p>`);
+@@ PARA
+      <p class="nota">Les terrains libres ne sont qu’un dessin : ils ne comptent pas comme maisons et n’ont pas de propriétaire tant que personne ne commente.</p>`);
+@@ FIM
+@@ DE
+botao.textContent = '✅ Copiato! Incollalo in un commento o su WhatsApp';
+@@ PARA
+botao.textContent = '✅ Copié ! Colle-le dans un commentaire ou sur WhatsApp';
+@@ FIM
+@@ DE
+      <h2>📣 Spazio pubblicitario a ${esc(l.nome)}</h2>
+      <div class="sub">${esc(l.regione.nome)} · ${num(l.case)} case · cartellone libero</div>
+      <div class="carta meta"><b>Il tuo marchio qui, in 3D.</b><small>Questo cartellone lo vede chi cerca la sua casa a ${esc(l.nome)} e dintorni. Metti il tuo nome, un messaggio e il tuo logo: con un tocco i clienti ti scrivono su WhatsApp.</small></div>
+      <div class="bottoni"><a class="botao" href="negozio.html?prodotto=cartellone&citta=${l.comune.istat}">Prenota il cartellone</a><a class="botao sec" href="negozio.html?citta=${l.comune.istat}">🏪 Un negozio in città</a></div>
+      <p class="nota">Ogni attività viene controllata prima di andare sulla mappa.</p>`);
+@@ PARA
+      <h2>📣 Espace publicitaire à ${esc(l.nome)}</h2>
+      <div class="sub">${esc(l.regione.nome)} · ${num(l.case)} maisons · panneau libre</div>
+      <div class="carta meta"><b>Ta marque ici, en 3D.</b><small>Ce panneau est vu par tous ceux qui cherchent leur maison à ${esc(l.nome)} et aux alentours. Mets ton nom, un message et ton logo : en un clic, tes clients t’écrivent sur WhatsApp.</small></div>
+      <div class="bottoni"><a class="botao" href="negozio.html?prodotto=cartellone&citta=${l.comune.istat}">Réserver le panneau</a><a class="botao sec" href="negozio.html?citta=${l.comune.istat}">🏪 Une boutique en ville</a></div>
+      <p class="nota">Chaque commerce est vérifié avant d’apparaître sur la carte.</p>`);
+@@ FIM
+@@ DE
+`Ciao! Vi ho trovato su Italia Casa per Casa 🏠`
+@@ PARA
+`Bonjour ! Je vous ai trouvés sur France Maison par Maison 🏠`
+@@ FIM
+@@ DE
+      <div class="sub">${esc(tipo)}${cm.prodotto === 'cartellone' ? ' · cartellone' : ''}</div>
+@@ PARA
+      <div class="sub">${esc(tipo)}${cm.prodotto === 'cartellone' ? ' · panneau' : ''}</div>
+@@ FIM
+@@ DE
+">💬 Scrivi su WhatsApp</a>
+@@ PARA
+">💬 Écrire sur WhatsApp</a>
+@@ FIM
+@@ DE
+🏅 <b>Mecenate: @${esc(cm.giocatore)}</b><small>la casa di chi ha messo questa attività sulla mappa</small>
+@@ PARA
+🏅 <b>Mécène : @${esc(cm.giocatore)}</b><small>la maison de celui ou celle qui a mis ce commerce sur la carte</small>
+@@ FIM
+@@ DE
+      <p class="nota">Attività sulla mappa di ${esc(l.nome)}. <a href="negozio.html?citta=${l.comune.istat}">Vuoi anche tu la tua?</a></p>`);
+@@ PARA
+      <p class="nota">Commerce sur la carte de ${esc(l.nome)}. <a href="negozio.html?citta=${l.comune.istat}">Toi aussi, tu veux le tien ?</a></p>`);
+@@ FIM
+@@ DE
+<span class="visita">vedi</span></div>`;
+@@ PARA
+<span class="visita">voir</span></div>`;
+@@ FIM
+@@ DE
+${cartellone(cm) ? '📣 cartellone · ' : ''}${esc(t)} · ${esc(cm.luogo.nome)}${km}</small></span><span class="visita">visita</span></li>`;
+@@ PARA
+${cartellone(cm) ? '📣 panneau · ' : ''}${esc(t)} · ${esc(cm.luogo.nome)}${km}</small></span><span class="visita">visiter</span></li>`;
+@@ FIM
+@@ DE
+    const filtri = [['tutti', 'tutti'], ['cartelloni', '📣 cartelloni'], ['negozi', '🏪 negozi'], ['vicino', 'vicino a me']];
+    this.abrir(`
+      <h2>🛍️ La vetrina della mappa</h2>
+      <div class="sub">${num(D.commerci.length)} ${D.commerci.length === 1 ? 'attività vera' : 'attività vere'} sulla mappa</div>
+@@ PARA
+    const filtri = [['tutti', 'tous'], ['cartelloni', '📣 panneaux'], ['negozi', '🏪 boutiques'], ['vicino', 'près de chez moi']];
+    this.abrir(`
+      <h2>🛍️ La vitrine de la carte</h2>
+      <div class="sub">${num(D.commerci.length)} ${D.commerci.length === 1 ? 'vrai commerce' : 'vrais commerces'} sur la carte</div>
+@@ FIM
+@@ DE
+'<p class="nota">Per vedere i negozi vicini, cerca la tua casa e tocca «è la mia casa».</p>'
+@@ PARA
+'<p class="nota">Pour voir les boutiques proches, cherche ta maison et touche « c’est ma maison ».</p>'
+@@ FIM
+@@ DE
+placeholder="cerca negozio, città o tipo"
+@@ PARA
+placeholder="cherche une boutique, une ville ou un type"
+@@ FIM
+@@ DE
+<h3 class="tit-evidenza">🎄 Mercatino di Natale</h3>
+@@ PARA
+<h3 class="tit-evidenza">🎄 Marché de Noël</h3>
+@@ FIM
+@@ DE
+'<span class="avv">🎁 oggi</span><span class="visita">'
+@@ PARA
+'<span class="avv">🎁 aujourd’hui</span><span class="visita">'
+@@ FIM
+@@ DE
+<h3 class="tit-evidenza">📣 In evidenza</h3>
+@@ PARA
+<h3 class="tit-evidenza">📣 À la une</h3>
+@@ FIM
+@@ DE
+＋ il tuo cartellone qui</a>
+@@ PARA
+＋ ton panneau ici</a>
+@@ FIM
+@@ DE
+'<h3 class="tit-evidenza">🏪 Negozi</h3>'
+@@ PARA
+'<h3 class="tit-evidenza">🏪 Boutiques</h3>'
+@@ FIM
+@@ DE
+(filtro === 'cartelloni' && !n ? 'Ancora nessun cartellone: il primo si vede di più!' : 'Nessuna attività con questo nome.') : 'Ancora nessun negozio: il primo si vede di più!'
+@@ PARA
+(filtro === 'cartelloni' && !n ? 'Encore aucun panneau : le premier se voit plus !' : 'Aucun commerce avec ce nom.') : 'Encore aucune boutique : la première se voit plus !'
+@@ FIM
+@@ DE
+＋ metti la tua attività sulla mappa</a>
+      <p class="nota">Pubblicità. I negozi sulla mappa sono simbolici: non indicano l’indirizzo reale di ogni attività.</p>`, 'negozi');
+@@ PARA
+＋ mets ton commerce sur la carte</a>
+      <p class="nota">Publicité. Les boutiques sur la carte sont symboliques : elles n’indiquent pas l’adresse réelle de chaque commerce.</p>`, 'negozi');
+@@ FIM
+@@ DE
+      <div class="sub">${num(r.case)} case in ${num(r.luoghi)} di ${num(r.comuni)} comuni · n. ${pos} nella guerra delle regioni</div>
+      <h3>Governo della regione</h3>
+@@ PARA
+      <div class="sub">${num(r.case)} maisons dans ${num(r.luoghi)} communes sur ${num(r.comuni)} · n° ${pos} dans la guerre des régions</div>
+      <h3>Conseil régional</h3>
+@@ FIM
+@@ DE
+`<a data-casa="${esc(k.presidente.conta)}">@${esc(k.presidente.conta)}</a> · ${num(k.presidente.pts)} pt` : '—'}
+@@ PARA
+`<a data-casa="${esc(k.presidente.conta)}">@${esc(k.presidente.conta)}</a> · ${num(k.presidente.pts)} pts` : '—'}
+@@ FIM
+@@ DE
+      <div class="linha col"><span>Senatori/Senatrici (
+@@ PARA
+      <div class="linha col"><span>Sénateurs/Sénatrices (
+@@ FIM
+@@ DE
+      <div class="linha col"><span>Deputati/e (
+@@ PARA
+      <div class="linha col"><span>Député(e)s (
+@@ FIM
+@@ DE
+      <h3>Le città con più case</h3>
+      <ol class="ranking citta">${luoghi.slice(0, 10).map((l, i) => `<li data-luogo="${l.id}"><span class="pos">${i + 1}</span><span class="quem"><b>${esc(l.nome)}</b><small>fondata da @${esc(l.fondatore)}</small>
+@@ PARA
+      <h3>Les villes avec le plus de maisons</h3>
+      <ol class="ranking citta">${luoghi.slice(0, 10).map((l, i) => `<li data-luogo="${l.id}"><span class="pos">${i + 1}</span><span class="quem"><b>${esc(l.nome)}</b><small>fondée par @${esc(l.fondatore)}</small>
+@@ FIM
+@@ DE
+      <h2>🏛 Palazzo Chigi</h2>
+      <div class="sub">Mandato ${D.snap.mandato.n} · chiude ${this.fimMandato()} (ora di Roma)</div>
+      <div class="conto"><span id="conto">${this.contagem()}</span><small>alla fine del mandato</small></div>
+@@ PARA
+      <h2>🏛 Palais de l’Élysée</h2>
+      <div class="sub">Mandat ${D.snap.mandato.n} · se termine ${this.fimMandato()} (heure de Paris)</div>
+      <div class="conto"><span id="conto">${this.contagem()}</span><small>avant la fin du mandat</small></div>
+@@ FIM
+@@ DE
+<small>${esc(D.luoghi[pc.luogo].nome)}, ${esc(D.luoghi[pc.luogo].regione.nome)} · eletto/a domenica (mandato ${p.eletto_nel_mandato}) con ${num(p.pts_elezione)} punti · ${num(pc.sett)} punti questa settimana</small><button data-casa="${esc(pc.conta)}">vedi casa</button></div>` : '<div class="carta meta"><b>Ancora nessun Presidente</b><small>Il primo Presidente del Consiglio sarà eletto domenica alle 21 con i punti di questa settimana.</small></div>'}
+@@ PARA
+<small>${esc(D.luoghi[pc.luogo].nome)}, ${esc(D.luoghi[pc.luogo].regione.nome)} · élu(e) dimanche (mandat ${p.eletto_nel_mandato}) avec ${num(p.pts_elezione)} points · ${num(pc.sett)} points cette semaine</small><button data-casa="${esc(pc.conta)}">voir la maison</button></div>` : '<div class="carta meta"><b>Encore aucun Président</b><small>Le premier Président de la République sera élu dimanche à 21 h avec les points de cette semaine.</small></div>'}
+@@ FIM
+@@ DE
+      <div class="elezione">🏁 Prossima elezione: ${k.leader ? `in testa <a data-casa="${esc(k.leader.conta)}">@${esc(k.leader.conta)}</a> con ${punti(k.leader.pts)}` : 'nessuno ha ancora punti'} · chiude ${this.fimMandato()}</div>
+      <h3>Guerra delle regioni <small>(punti del mandato)</small></h3>
+@@ PARA
+      <div class="elezione">🏁 Prochaine élection : ${k.leader ? `en tête <a data-casa="${esc(k.leader.conta)}">@${esc(k.leader.conta)}</a> avec ${punti(k.leader.pts)}` : 'personne n’a encore de points'} · fin ${this.fimMandato()}</div>
+      <h3>Guerre des régions <small>(points du mandat)</small></h3>
+@@ FIM
+@@ DE
+      <h3>Presidenti di Regione</h3>
+@@ PARA
+      <h3>Présidents de Région</h3>
+@@ FIM
+@@ DE
+      <a class="botao segui" href="https://www.instagram.com/italiacasapercasa/" target="_blank" rel="noopener">📲 Segui @${PERFIL} per sapere chi vince domenica</a>
+      <p class="nota">Gioco apartitico: le cariche sono di gioco.</p>`, 'palazzo');
+@@ PARA
+      <a class="botao segui" href="https://www.instagram.com/francemaisonparmaison/" target="_blank" rel="noopener">📲 Suis @${PERFIL} pour savoir qui gagne dimanche</a>
+      <p class="nota">Jeu apolitique : les mandats sont fictifs, juste pour jouer.</p>`, 'palazzo');
+@@ FIM
+@@ DE
+  // classificação com abas: cidade, região ou Itália inteira
+@@ PARA
+  // classificação com abas: cidade, região ou França inteira
+@@ FIM
+@@ DE
+    let lista = D.ranking, titolo = 'Italia', n = D.casas.length;
+@@ PARA
+    let lista = D.ranking, titolo = 'France', n = D.casas.length;
+@@ FIM
+@@ DE
+      <h2>🏆 Classifica</h2>
+      <div class="sub">Mandato ${D.snap.mandato.n} · chiude ${this.fimMandato()} (ora di Roma)</div>
+      <div class="ambiti">${[['citta', 'Città', 'scegli'], ['regione', 'Regione', 'scegli'], ['italia', 'Italia', 'tutto il paese']].map(
+@@ PARA
+      <h2>🏆 Classement</h2>
+      <div class="sub">Mandat ${D.snap.mandato.n} · fin ${this.fimMandato()} (heure de Paris)</div>
+      <div class="ambiti">${[['citta', 'Ville', 'choisir'], ['regione', 'Région', 'choisir'], ['italia', 'France', 'tout le pays']].map(
+@@ FIM
+@@ DE
+      <div class="rk-testa"><b>${esc(titolo)}</b> <small>${num(n)} case</small>${fuoco ? `<span class="rk-fuoco" data-ir="fiamme">🔥 ${num(fuoco)} in fiamme ora</span>` : ''}</div>
+      <div class="rk-col"><span>posizione · @ · carica</span><span>punti del mandato</span></div>
+      <ol class="ranking">${lista.slice(0, 100).map((c, i) => this.linhaRank(c, i)).join('') || '<p class="nota">Ancora nessuno ha punti qui.</p>'}</ol>
+      <p class="nota">Punti del mandato ${D.snap.mandato.n} (da domenica alle 21 a domenica alle 21, ora di Roma). Parità: vince la casa più antica.</p>
+      <div class="rk-piede">${mia ? (posMia >= 0 ? `<span data-casa="${esc(mia.conta)}">Tu: <b>n. ${num(posMia + 1)}</b> qui · ${punti(mia.sett)}</span>` : `<span data-casa="${esc(mia.conta)}">La tua casa non è in questa classifica</span>`) : 'E tu? <a data-ir="cerca">Cerca la tua casa</a> e tocca «è la mia casa» per vederti qui'}</div>`, 'classifica');
+@@ PARA
+      <div class="rk-testa"><b>${esc(titolo)}</b> <small>${num(n)} maisons</small>${fuoco ? `<span class="rk-fuoco" data-ir="fiamme">🔥 ${num(fuoco)} en feu</span>` : ''}</div>
+      <div class="rk-col"><span>position · @ · mandat</span><span>points du mandat</span></div>
+      <ol class="ranking">${lista.slice(0, 100).map((c, i) => this.linhaRank(c, i)).join('') || '<p class="nota">Personne n’a encore de points ici.</p>'}</ol>
+      <p class="nota">Points du mandat ${D.snap.mandato.n} (du dimanche 21 h au dimanche 21 h, heure de Paris). Égalité : la maison la plus ancienne gagne.</p>
+      <div class="rk-piede">${mia ? (posMia >= 0 ? `<span data-casa="${esc(mia.conta)}">Toi : <b>n° ${num(posMia + 1)}</b> ici · ${punti(mia.sett)}</span>` : `<span data-casa="${esc(mia.conta)}">Ta maison n’est pas dans ce classement</span>`) : 'Et toi ? <a data-ir="cerca">Cherche ta maison</a> et touche « c’est ma maison » pour te voir ici'}</div>`, 'classifica');
+@@ FIM
+@@ DE
+    const pct = v => `${(100 * v).toLocaleString('it-IT', { maximumFractionDigits: 1 })}%`;
+@@ PARA
+    const pct = v => `${(100 * v).toLocaleString('fr-FR', { maximumFractionDigits: 1 })} %`;
+@@ FIM
+@@ DE
+      <h2>📊 Tabellone</h2>
+      <div class="sub">La mappa adesso · ${esc(D.snap.versao)}</div>
+      <div class="segna"><b>${num(k.case)}</b><small>case sulla mappa</small></div>
+      <div class="tessere">
+        <div><b>${num(D.luoghi.length)}</b><small>città</small></div>
+        <div><b>${regioniCasa}/${D.regioni.length}</b><small>regioni</small></div>
+        <div><b>${pct(D.luoghi.length / D.comuni.length)}</b><small>dei comuni</small></div>
+        <div><b>${pct(popCasa / popTot)}</b><small>della gente*</small></div>
+      </div>
+      <div class="bottoni"><button data-condividi="tabellone">📤 Condividi il tabellone</button></div>
+      <div class="linha"><span>Commenti letti</span><span>${num(k.commenti)}</span></div>
+      <div class="linha"><span>Account che hanno commentato</span><span>${num(k.contas)}</span></div>
+      <div class="linha"><span>Fondatori e fondatrici</span><span>${num(D.luoghi.length)}</span></div>
+      <div class="linha"><span>Follower</span><span>${num(k.follower)}</span></div>
+      <div class="linha"><span>Case in fiamme ora 🔥</span><span>${num(D.casas.filter(c => c.fiamme > agora).length)}</span></div>
+      <div class="linha"><span>Comuni con sindaco/a</span><span>${num(conSindaco)} di ${num(D.comuni.length)}</span></div>
+      <h3>🏙 Le città con più case</h3>
+@@ PARA
+      <h2>📊 Tableau de bord</h2>
+      <div class="sub">La carte en ce moment · ${esc(D.snap.versao)}</div>
+      <div class="segna"><b>${num(k.case)}</b><small>maisons sur la carte</small></div>
+      <div class="tessere">
+        <div><b>${num(D.luoghi.length)}</b><small>villes</small></div>
+        <div><b>${regioniCasa}/${D.regioni.length}</b><small>régions</small></div>
+        <div><b>${pct(D.luoghi.length / D.comuni.length)}</b><small>des communes</small></div>
+        <div><b>${pct(popCasa / popTot)}</b><small>des habitants*</small></div>
+      </div>
+      <div class="bottoni"><button data-condividi="tabellone">📤 Partager le tableau</button></div>
+      <div class="linha"><span>Commentaires lus</span><span>${num(k.commenti)}</span></div>
+      <div class="linha"><span>Comptes qui ont commenté</span><span>${num(k.contas)}</span></div>
+      <div class="linha"><span>Fondateurs et fondatrices</span><span>${num(D.luoghi.length)}</span></div>
+      <div class="linha"><span>Abonnés</span><span>${num(k.follower)}</span></div>
+      <div class="linha"><span>Maisons en feu 🔥</span><span>${num(D.casas.filter(c => c.fiamme > agora).length)}</span></div>
+      <div class="linha"><span>Communes avec un(e) maire</span><span>${num(conSindaco)} sur ${num(D.comuni.length)}</span></div>
+      <h3>🏙 Les villes avec le plus de maisons</h3>
+@@ FIM
+@@ DE
+      <h3>📰 Ultime dalla mappa</h3>
+@@ PARA
+      <h3>📰 Les dernières nouvelles de la carte</h3>
+@@ FIM
+@@ DE
+      <p class="nota">* vive in un comune che ha già almeno una casa (popolazione ISTAT). Una casa per account: ripetere il commento non conta.</p>`, 'tabellone');
+@@ PARA
+      <p class="nota">* vit dans une commune qui a déjà au moins une maison (population INSEE). Une maison par compte : répéter le commentaire ne compte pas.</p>`, 'tabellone');
+@@ FIM
+@@ DE
+return m < 60 ? `${Math.max(1, m)} min fa` : m < 1440 ? `${Math.round(m / 60)} h fa` : `${Math.round(m / 1440)} g fa`; };
+@@ PARA
+return m < 60 ? `il y a ${Math.max(1, m)} min` : m < 1440 ? `il y a ${Math.round(m / 60)} h` : `il y a ${Math.round(m / 1440)} j`; };
+@@ FIM
+@@ DE
+      citta_fondata: () => `🏁 ${quem(e.fondatore)} ha fondato <b>${nomeCom(e.luogo)}</b>`,
+      disputa: () => `⚔️ Fondazione contesa a <b>${nomeCom(e.luogo)}</b>: ${quem(e.fondatore)} ha battuto ${quem(e.secondo)} per ${e.differenza_s} secondi`,
+      livello: () => `🏗️ La casa di ${quem(e.conta)} è diventata: <b>${esc(REGOLE.livelli[e.livello].nome)}</b>`,
+      presidente_eletto: () => `🏛 ${quem(e.conta)} è stato/a eletto/a ${NOMI_CARICHE.presidente} con ${punti(e.pts)}`,
+@@ PARA
+      citta_fondata: () => `🏁 ${quem(e.fondatore)} a fondé <b>${nomeCom(e.luogo)}</b>`,
+      disputa: () => `⚔️ Fondation disputée à <b>${nomeCom(e.luogo)}</b> : ${quem(e.fondatore)} a battu ${quem(e.secondo)} de ${e.differenza_s} secondes`,
+      livello: () => `🏗️ La maison de ${quem(e.conta)} est devenue : <b>${esc(REGOLE.livelli[e.livello].nome)}</b>`,
+      presidente_eletto: () => `🏛 ${quem(e.conta)} a été élu(e) ${NOMI_CARICHE.presidente} avec ${punti(e.pts)}`,
+@@ FIM
+@@ DE
+'<p class="nota">Ancora nessuna notizia.</p>'
+@@ PARA
+'<p class="nota">Encore aucune nouvelle.</p>'
+@@ FIM
+@@ DE
+`<h3>Chi spinge ${esc(c.nome)}</h3>
+@@ PARA
+`<h3>Qui pousse ${esc(c.nome)}</h3>
+@@ FIM
+@@ DE
+      <h2>⚔️ Derby della settimana</h2>
+      <div class="sub">Mandato ${D.snap.mandato.n} · chiude ${this.fimMandato()} (ora di Roma)</div>
+@@ PARA
+      <h2>⚔️ Le derby de la semaine</h2>
+      <div class="sub">Mandat ${D.snap.mandato.n} · fin ${this.fimMandato()} (heure de Paris)</div>
+@@ FIM
+@@ DE
+      <div class="carta meta"><b>Sei di ${esc(a.nome)} o di ${esc(b.nome)}?</b><small>Commenta nell’ultimo post di @${PERFIL}: ogni punto che fai questa settimana va alla tua città.</small></div>
+@@ PARA
+      <div class="carta meta"><b>Tu es de ${esc(a.nome)} ou de ${esc(b.nome)} ?</b><small>Commente sous le dernier post de @${PERFIL} : chaque point que tu fais cette semaine va à ta ville.</small></div>
+@@ FIM
+@@ DE
+    const com = D.luoghi.length, ital = 58_900_000;
+    this.abrir(`
+      <h2>🎯 Prossimo traguardo</h2>
+      <div class="sub">Tutti insieme: ogni commento con città e regione è una casa in più</div>
+      <div class="conto"><span>${num(n)} / ${num(alvo)}</span><small>case sulla mappa</small></div>
+      <div class="progresso grande"><i style="width:${pct}%"></i></div>
+      <p class="intro">Mancano <b>${num(alvo - n)}</b> case. Tagga un amico che non ha ancora casa: quando entra guadagni <b>+${REGOLE.punti.recluta} punti</b>.</p>
+      <div class="linha"><span>Città con almeno una casa</span><span><b>${num(com)}</b> di ${num(D.comuni.length)}</span></div>
+      <div class="linha"><span>Una casa per ogni italiano</span><span>siamo allo <b>${(100 * n / ital).toLocaleString('it-IT', { maximumFractionDigits: 2 })} %</b> 😅</span></div>
+      <div class="bottoni"><button data-ir="senzapadrone">🏚 Vedi le città senza padrone</button></div>`);
+@@ PARA
+    const com = D.luoghi.length, ital = 66_000_000;   // França metropolitana (INSEE)
+    this.abrir(`
+      <h2>🎯 Prochain objectif</h2>
+      <div class="sub">Tous ensemble : chaque commentaire avec ta ville est une maison de plus</div>
+      <div class="conto"><span>${num(n)} / ${num(alvo)}</span><small>maisons sur la carte</small></div>
+      <div class="progresso grande"><i style="width:${pct}%"></i></div>
+      <p class="intro">Encore <b>${num(alvo - n)}</b> maisons. Identifie un ami qui n’a pas encore de maison : quand il arrive, tu gagnes <b>+${REGOLE.punti.recluta} points</b>.</p>
+      <div class="linha"><span>Villes avec au moins une maison</span><span><b>${num(com)}</b> sur ${num(D.comuni.length)}</span></div>
+      <div class="linha"><span>Une maison pour chaque Français</span><span>on en est à <b>${(100 * n / ital).toLocaleString('fr-FR', { maximumFractionDigits: 2 })} %</b> 😅</span></div>
+      <div class="bottoni"><button data-ir="senzapadrone">🏚 Voir les villes à prendre</button></div>`);
+@@ FIM
+@@ DE
+<div class="sub">Preparo l’immagine…</div>
+@@ PARA
+<div class="sub">Je prépare l’image…</div>
+@@ FIM
+@@ DE
+<div class="sub">Ops, non sono riuscito a creare l’immagine. Riprova.</div>
+@@ PARA
+<div class="sub">Oups, je n’ai pas réussi à créer l’image. Réessaie.</div>
+@@ FIM
+@@ DE
+      <div class="sub">Condividila nella tua storia e tagga <b>@${PERFIL}</b></div>
+@@ PARA
+      <div class="sub">Partage-la en story et identifie <b>@${PERFIL}</b></div>
+@@ FIM
+@@ DE
+'<button id="img-condividi">📤 Condividi</button>'
+@@ PARA
+'<button id="img-condividi">📤 Partager</button>'
+@@ FIM
+@@ DE
+">⬇️ Scarica</a>
+      </div>
+      <p class="nota">Nella storia, aggiungi il link alla mappa e tagga @${PERFIL}: ti diamo i punti al prossimo aggiornamento.</p>`);
+@@ PARA
+">⬇️ Télécharger</a>
+      </div>
+      <p class="nota">Dans la story, ajoute le lien vers la carte et identifie @${PERFIL} : tu reçois les points à la prochaine mise à jour.</p>`);
+@@ FIM
+@@ DE
+    this.mostrarImagem('La tua casa nella storia', `casa-${c.conta}.png`, () => immagineCasa(this.fot, this.citta, this.D, c), `La mia casa su Italia Casa per Casa! @${PERFIL}`);
+@@ PARA
+    this.mostrarImagem('Ta maison en story', `maison-${c.conta}.png`, () => immagineCasa(this.fot, this.citta, this.D, c), `Ma maison sur France Maison par Maison ! @${PERFIL}`);
+@@ FIM
+@@ DE
+    this.mostrarImagem(`Atto di fondazione di ${l.nome}`, `fondazione-${l.nome}.png`, () => immagineFondazione(this.fot, this.citta, this.D, l), `${l.nome} è stata fondata da @${l.fondatore} su Italia Casa per Casa! @${PERFIL}`);
+@@ PARA
+    this.mostrarImagem(`Acte de fondation de ${l.nome}`, `fondation-${l.nome}.png`, () => immagineFondazione(this.fot, this.citta, this.D, l), `${l.nome} a été fondée par @${l.fondatore} sur France Maison par Maison ! @${PERFIL}`);
+@@ FIM
+@@ DE
+      <h2>🏚 Città senza padrone</h2>
+      <div class="sub"><b>${num(vuoti.length)}</b> comuni su ${num(D.comuni.length)} non hanno ancora nemmeno una casa</div>
+      <div class="carta meta"><b>La prima casa di una città è del fondatore, per sempre.</b><small>Commenta la città e la regione nell’ultimo post di @${PERFIL}. Conosci qualcuno di lì? Taggalo: +${REGOLE.punti.recluta} punti se entra.</small></div>
+      <h3>Le città più grandi ancora vuote</h3>
+@@ PARA
+      <h2>🏚 Villes à prendre</h2>
+      <div class="sub"><b>${num(vuoti.length)}</b> communes sur ${num(D.comuni.length)} n’ont encore aucune maison</div>
+      <div class="carta meta"><b>La première maison d’une ville appartient à son fondateur, pour toujours.</b><small>Commente la ville et son département (ex. : Lyon 69) sous le dernier post de @${PERFIL}. Tu connais quelqu’un de là-bas ? Identifie-le : +${REGOLE.punti.recluta} points s’il arrive.</small></div>
+      <h3>Les plus grandes villes encore vides</h3>
+@@ FIM
+@@ DE
+<b>${esc(c.nome)}</b><small>${esc(D.regPorCod.get(c.reg).nome)}</small></span><span class="pts">${num(c.pop)} ab.</span>
+@@ PARA
+<b>${esc(c.nome)} <small>(${esc(c.sigla)})</small></b><small>${esc(D.regPorCod.get(c.reg).nome)}</small></span><span class="pts">${num(c.pop)} hab.</span>
+@@ FIM
+@@ DE
+      <h2>🔥 In fiamme ora</h2>
+      <div class="sub">Case con una storia che tagga @${PERFIL} nelle ultime ${REGOLE.fiamme_h} ore</div>
+      <ol class="ranking">${this.emFiamme.slice(0, 100).map((c, i) => this.linhaRank(c, i, ` · fino alle ${ora(c.fiamme * 1000)}`)).join('')}</ol>
+      <p class="nota">Carica la tua casa nella storia e tagga @${PERFIL}: +${REGOLE.punti.storia} punti e la tua casa in fiamme per ${REGOLE.fiamme_h} ore.</p>`);
+@@ PARA
+      <h2>🔥 En feu en ce moment</h2>
+      <div class="sub">Maisons avec une story qui identifie @${PERFIL} dans les dernières ${REGOLE.fiamme_h} heures</div>
+      <ol class="ranking">${this.emFiamme.slice(0, 100).map((c, i) => this.linhaRank(c, i, ` · jusqu’à ${ora(c.fiamme * 1000)}`)).join('')}</ol>
+      <p class="nota">Mets ta maison en story et identifie @${PERFIL} : +${REGOLE.punti.storia} points et ta maison en feu pendant ${REGOLE.fiamme_h} heures.</p>`);
+@@ FIM
+@@ DE
+<small>+${s.tag_nuovo} per ogni amico senza casa che tagghi · +${s.recluta} a te e +${s.benvenuto} a lui quando prende casa</small>
+@@ PARA
+<small>+${s.tag_nuovo} pour chaque ami sans maison que tu identifies · +${s.recluta} pour toi et +${s.benvenuto} pour lui quand il reçoit sa maison</small>
+@@ FIM
+@@ DE
+`si parte tra ⏳ ${hms(da - t)}` : `finisce tra ⏳ ${hms(a - t)}`
+@@ PARA
+`ça commence dans ⏳ ${hms(da - t)}` : `ça se termine dans ⏳ ${hms(a - t)}`
+@@ FIM
+@@ DE
+      <div class="sub">${iniziato ? 'fino a mezzanotte (ora di Roma)' : `dalle ${ora(Date.parse(s.da))} a mezzanotte (ora di Roma)`}</div>
+      <div class="carta meta"><b>Tagga nei commenti un amico che non ha ancora la casa: +${s.tag_nuovo} punti.</b><small>Se commenta la sua città e prende la casa: <b>+${s.recluta}</b> a te e <b>+${s.benvenuto}</b> a lui. Vale solo il primo che lo tagga, fino a ${s.tag_giorno_max} amici a testa; chi ha già la casa non conta. I punti contano anche per le elezioni di domenica.</small></div>
+@@ PARA
+      <div class="sub">${iniziato ? 'jusqu’à minuit (heure de Paris)' : `de ${ora(Date.parse(s.da))} à minuit (heure de Paris)`}</div>
+      <div class="carta meta"><b>Identifie dans les commentaires un ami qui n’a pas encore de maison : +${s.tag_nuovo} points.</b><small>S’il commente sa ville et reçoit sa maison : <b>+${s.recluta}</b> pour toi et <b>+${s.benvenuto}</b> pour lui. Seul le premier qui l’identifie compte, jusqu’à ${s.tag_giorno_max} amis chacun ; ceux qui ont déjà une maison ne comptent pas. Les points comptent aussi pour les élections de dimanche.</small></div>
+@@ FIM
+@@ DE
+      <h3>🤝 Chi ha portato più amici oggi${s.entrati ? ` · ${num(s.entrati)} entrati` : ''}</h3>
+      ${cl.length ? `<ol class="ranking">${cl.map((x, i) => `<li data-casa="${esc(x.conta)}"><span class="pos">${i + 1}</span><span class="quem"><b>@${esc(x.conta)}</b><small>${num(x.n)} ${x.n === 1 ? 'amico entrato' : 'amici entrati'}</small></span></li>`).join('')}</ol>` : `<p class="nota">${iniziato ? 'Ancora nessuno: il primo amico che entra ti mette in cima!' : 'La classifica parte alle ' + ora(Date.parse(s.da)) + '.'}</p>`}
+      <p class="nota">La classifica si aggiorna con la mappa, ogni pochi minuti.</p>`);
+@@ PARA
+      <h3>🤝 Qui a amené le plus d’amis aujourd’hui${s.entrati ? ` · ${num(s.entrati)} arrivés` : ''}</h3>
+      ${cl.length ? `<ol class="ranking">${cl.map((x, i) => `<li data-casa="${esc(x.conta)}"><span class="pos">${i + 1}</span><span class="quem"><b>@${esc(x.conta)}</b><small>${num(x.n)} ${x.n === 1 ? 'ami arrivé' : 'amis arrivés'}</small></span></li>`).join('')}</ol>` : `<p class="nota">${iniziato ? 'Personne pour l’instant : le premier ami qui arrive te met en tête !' : 'Le classement démarre à ' + ora(Date.parse(s.da)) + '.'}</p>`}
+      <p class="nota">Le classement se met à jour avec la carte, toutes les quelques minutes.</p>`);
+@@ FIM
+@@ DE
+      <h2>Come funziona?</h2>
+      <div class="sub">commenta la tua città e la regione in un post di @${PERFIL}: appare la tua casa con il tuo @</div>
+      <h3>1. La tua casa cresce</h3>
+      <p class="intro">Con i tuoi punti la tua casa cresce sulla mappa: da casetta a grattacielo. Ogni punto conta per sempre: la tua casa non si rimpicciolisce mai.</p>
+@@ PARA
+      <h2>Comment ça marche ?</h2>
+      <div class="sub">commente ta ville et ton département (ex. : Lyon 69) sous un post de @${PERFIL} : ta maison apparaît avec ton @</div>
+      <h3>1. Ta maison grandit</h3>
+      <p class="intro">Avec tes points, ta maison grandit sur la carte : de la maisonnette au château. Chaque point compte pour toujours : ta maison ne rapetisse jamais.</p>
+@@ FIM
+@@ DE
+      <h3>2. Le cariche</h3>
+      <p class="intro">Le cariche si vincono ogni settimana con i punti del mandato (da domenica alle 21 a domenica alle 21, ora di Roma). Chi fa più punti governa, dall’alto verso il basso, una carica a persona. Il Presidente del Consiglio e i sindaci si eleggono la domenica alle 21 e governano tutta la settimana; le altre cariche si vincono in diretta.</p>
+@@ PARA
+      <h3>2. Les mandats</h3>
+      <p class="intro">Les mandats se gagnent chaque semaine avec les points du mandat (du dimanche 21 h au dimanche 21 h, heure de Paris). Ceux qui font le plus de points gouvernent, de haut en bas, un mandat par personne. Le Président de la République et les maires sont élus le dimanche à 21 h et gouvernent toute la semaine ; les autres mandats se gagnent en direct.</p>
+@@ FIM
+@@ DE
+      <h3>3. Come guadagnare punti</h3>
+      ${this.speciale?.recluta ? `<p class="intro">🤝 <b>${esc(this.speciale.nome)}</b>, fino alle ${ora(Date.parse(this.speciale.a))}: ogni amico senza casa che tagghi per primo vale <b>+${this.speciale.tag_nuovo}</b> (fino a ${this.speciale.tag_giorno_max}); se prende casa, <b>+${this.speciale.recluta}</b> a te e <b>+${this.speciale.benvenuto}</b> a lui.</p>` : ''}
+      ${this.speciale && !this.speciale.recluta ? `<p class="intro">🎃 <b>${esc(this.speciale.nome ?? 'Regola di oggi')}</b>, fino alle ${ora(Date.parse(this.speciale.a))}: commenta quanto vuoi, ma ogni amico taggato conta una volta sola (un nome ripetuto non vale). Ogni amico diverso che non ha ancora casa vale <b>+${this.speciale.tag_nuovo}</b>.${this.doppio ? ' E oggi i punti sono doppi!' : ''} Condividi il post nella tua storia.</p>` : ''}
+@@ PARA
+      <h3>3. Comment gagner des points</h3>
+      ${this.speciale?.recluta ? `<p class="intro">🤝 <b>${esc(this.speciale.nome)}</b>, jusqu’à ${ora(Date.parse(this.speciale.a))} : chaque ami sans maison que tu identifies en premier vaut <b>+${this.speciale.tag_nuovo}</b> (jusqu’à ${this.speciale.tag_giorno_max}) ; s’il reçoit sa maison, <b>+${this.speciale.recluta}</b> pour toi et <b>+${this.speciale.benvenuto}</b> pour lui.</p>` : ''}
+      ${this.speciale && !this.speciale.recluta ? `<p class="intro">🎃 <b>${esc(this.speciale.nome ?? 'Règle du jour')}</b>, jusqu’à ${ora(Date.parse(this.speciale.a))} : commente autant que tu veux, mais chaque ami identifié ne compte qu’une fois (un nom répété ne vaut rien). Chaque ami différent qui n’a pas encore de maison vaut <b>+${this.speciale.tag_nuovo}</b>.${this.doppio ? ' Et aujourd’hui, les points sont doublés !' : ''} Partage le post en story.</p>` : ''}
+@@ FIM
+@@ DE
+      <h3>4. La storia</h3>
+      <p class="intro">Carica la tua casa nella storia e tagga @${PERFIL}: +${P.storia} punti (1 volta al giorno) e la tua casa in fiamme per 24 ore. Sulla mappa cerca il tuo @ e tocca «Carica la tua casa nella storia»: ti diamo l’immagine pronta.</p>
+      <div class="bottoni">${this.minha ? `<button data-casa="${esc(this.minha)}">vai alla mia casa</button>` : '<button data-ir="cerca">cerca la mia casa</button>'}</div>
+      <a class="botao segui" href="https://www.instagram.com/italiacasapercasa/" target="_blank" rel="noopener">📲 Segui @${PERFIL} per non perderti elezioni e novità</a>
+      <p class="nota">Il fondatore o la fondatrice di una città lo è per sempre; la carica si vince ogni settimana. Nessuno può comprare cariche: i punti di chi mette un’attività sulla mappa fanno crescere la casa, ma non contano per le elezioni. Gioco apartitico: le cariche sono di gioco. <a href="privacy.html" target="_blank" rel="noopener">Regole e privacy</a>.</p>`);
+@@ PARA
+      <h3>4. La story</h3>
+      <p class="intro">Mets ta maison en story et identifie @${PERFIL} : +${P.storia} points (1 fois par jour) et ta maison en feu pendant 24 heures. Sur la carte, cherche ton @ et touche « Mets ta maison en story » : on te donne l’image toute prête.</p>
+      <div class="bottoni">${this.minha ? `<button data-casa="${esc(this.minha)}">aller à ma maison</button>` : '<button data-ir="cerca">chercher ma maison</button>'}</div>
+      <a class="botao segui" href="https://www.instagram.com/francemaisonparmaison/" target="_blank" rel="noopener">📲 Suis @${PERFIL} pour ne rater ni les élections ni les nouveautés</a>
+      <p class="nota">Le fondateur ou la fondatrice d’une ville l’est pour toujours ; les mandats se gagnent chaque semaine. Personne ne peut acheter un mandat : les points de ceux qui mettent un commerce sur la carte font grandir la maison, mais ne comptent pas pour les élections. Jeu apolitique : les mandats sont fictifs, juste pour jouer. <a href="privacy.html" target="_blank" rel="noopener">Règles et confidentialité</a>.</p>`);
+@@ FIM
+@@ DE
+      <h2>Vuoi fare video così? 🎬</h2>
+      <div class="sub">Mappe 3D, case che crescono, città che si riempiono: stiamo preparando uno strumento per creare video come i nostri.</div>
+      <form id="lista-attesa" class="modulo">
+        <label>La tua email<input type="email" name="email" required placeholder="nome@esempio.it"></label>
+        <label>Il tuo Instagram (facoltativo)<input name="conta" placeholder="@il_tuo_account"></label>
+        <button type="submit">Avvisami per primo</button>
+      </form>
+      <p class="nota">Usiamo la tua email solo per avvisarti. <a href="privacy.html#lista" target="_blank" rel="noopener">Privacy</a></p>`);
+@@ PARA
+      <h2>Tu veux faire des vidéos comme ça ? 🎬</h2>
+      <div class="sub">Cartes 3D, maisons qui grandissent, villes qui se remplissent : on prépare un outil pour créer des vidéos comme les nôtres.</div>
+      <form id="lista-attesa" class="modulo">
+        <label>Ton e-mail<input type="email" name="email" required placeholder="nom@exemple.fr"></label>
+        <label>Ton Instagram (facultatif)<input name="conta" placeholder="@ton_compte"></label>
+        <button type="submit">Préviens-moi en premier</button>
+      </form>
+      <p class="nota">On utilise ton e-mail uniquement pour te prévenir. <a href="privacy.html#lista" target="_blank" rel="noopener">Confidentialité</a></p>`);
+@@ FIM
+@@ DE
+throw new Error(j.erro || 'Non siamo riusciti a salvare. Riprova.');
+@@ PARA
+throw new Error(j.erro || 'Impossible d’enregistrer. Réessaie.');
+@@ FIM
+@@ DE
+this.abrir('<h2>Fatto! Ti avvisiamo per primo. 🎉</h2><div class="sub">Intanto, cerca la tua casa sulla mappa.</div>');
+@@ PARA
+this.abrir('<h2>C’est noté ! On te prévient en premier. 🎉</h2><div class="sub">En attendant, cherche ta maison sur la carte.</div>');
+@@ FIM
+@@ DE
+      return this.mostrarImagem(`Condividi ${l.nome}`, `citta-${l.nome}.png`, () => immagineCitta(this.fot, this.citta, this.D, l), `Guarda ${l.nome} su Italia Casa per Casa! @${PERFIL} ${location.origin}${location.pathname}?da=citta`);
+@@ PARA
+      return this.mostrarImagem(`Partage ${l.nome}`, `ville-${l.nome}.png`, () => immagineCitta(this.fot, this.citta, this.D, l), `Regarde ${l.nome} sur France Maison par Maison ! @${PERFIL} ${location.origin}${location.pathname}?da=citta`);
+@@ FIM
+@@ DE
+    const txt = o === 'tabellone' ? `Le città con più case di Italia Casa per Casa. E la tua? ${url}?da=tabellone#tabellone` : `Guarda ${this.D.luoghi[+o.split(':')[1]].nome} su Italia Casa per Casa: ${url}?da=citta`;
+    if (navigator.share) navigator.share({ text: txt }).catch(() => {});
+    else navigator.clipboard?.writeText(txt).then(() => this.aviso('Link copiato!'), () => this.aviso(txt));
+@@ PARA
+    const txt = o === 'tabellone' ? `Les villes avec le plus de maisons sur France Maison par Maison. Et la tienne ? ${url}?da=tabellone#tabellone` : `Regarde ${this.D.luoghi[+o.split(':')[1]].nome} sur France Maison par Maison : ${url}?da=citta`;
+    if (navigator.share) navigator.share({ text: txt }).catch(() => {});
+    else navigator.clipboard?.writeText(txt).then(() => this.aviso('Lien copié !'), () => this.aviso(txt));
+@@ FIM

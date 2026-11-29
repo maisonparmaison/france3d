@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<base href="../">
+<title>Registra reel nonmaps · Italia Casa per Casa</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900&display=block" rel="stylesheet">
+<script type="importmap">{ "imports": { "three": "./vendor/three.module.min.js", "three/addons/": "./vendor/addons/" } }</script>
+<style>
+  :root { --ink: #152033; --giallo: #FFC93C; --rosso: #E0473C; --verde: #2E9B55; --blu: #3FA9F5; --teal: #14B8A6; --grigio: #5B6475; --crema: #FFF6E6; }
+  html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: #8EBFD2; font-family: 'Nunito', sans-serif; }
+  #mappa { position: absolute; inset: 0; width: 1080px; height: 1920px; display: block; }
+  #velo { position: absolute; inset: 0; background: #fff; opacity: 0; pointer-events: none; }
+  .forte { color: #fff; font-weight: 900; -webkit-text-stroke: 16px var(--ink); paint-order: stroke fill; text-transform: uppercase; letter-spacing: 1px; }
+  .forte .g, .g { color: var(--giallo); }
+  #sott { position: absolute; left: 40px; right: 40px; top: 1330px; text-align: center; font-size: 92px; line-height: 1.1; }
+  #fisso { position: absolute; left: 50%; top: 1588px; transform: translateX(-50%); white-space: nowrap; background: rgba(255, 255, 255, .94); color: var(--ink); font-size: 36px; font-weight: 900; border: 4px solid var(--ink); border-radius: 999px; padding: 6px 26px; box-shadow: 0 5px 0 rgba(21,32,51,.25); }
+  .stamp { position: absolute; left: 0; right: 0; text-align: center; opacity: 0; line-height: 1.04; }
+  .el { position: absolute; opacity: 0; }
+  #tags .tg { position: absolute; transform: translate(-50%, -100%); background: #fff; border: 6px solid var(--ink); border-radius: 999px; padding: 6px 24px; font-size: 40px; font-weight: 900; color: var(--ink); white-space: nowrap; box-shadow: 0 6px 0 rgba(21,32,51,.25); }
+  #tags .tg.neg { background: #FFE3D6; font-size: 46px; }
+  #tags .tg.sin { background: var(--giallo); font-size: 44px; }
+  #tags .tg.pres { background: linear-gradient(180deg, #FFE38A, #FFC93C); font-size: 50px; border-width: 7px; }
+  #tags .tg.tua { background: #D5F7EF; font-size: 52px; }
+  #tags .tg small { display: block; font-size: 26px; color: #9B2C2C; text-align: center; letter-spacing: 1px; }
+  /* barra di ricerca */
+  #cerca { left: 70px; right: 70px; top: 560px; display: flex; align-items: center; gap: 18px; background: #fff; border: 7px solid var(--ink); border-radius: 999px; padding: 18px 34px; box-shadow: 0 12px 0 rgba(21,32,51,.3); font-size: 56px; font-weight: 800; color: var(--ink); }
+  #cerca b { font-size: 56px; }
+  #cerca span { flex: 1; }
+  #cerca.no { background: #FFE1DE; text-decoration: line-through; text-decoration-color: var(--rosso); text-decoration-thickness: 8px; }
+  /* commento */
+  #commento { left: 60px; right: 60px; top: 300px; background: #fff; border: 8px solid var(--ink); border-radius: 36px; box-shadow: 0 14px 0 rgba(21,32,51,.3); padding: 22px 26px; }
+  #commento .h { font-size: 40px; font-weight: 900; color: var(--grigio); margin-bottom: 14px; text-align: center; }
+  #commento .post { display: flex; align-items: center; gap: 18px; padding: 10px 0 18px; opacity: 0; }
+  #commento .post b, #commento .riga b { width: 92px; height: 92px; border-radius: 50%; border: 5px solid var(--ink); background: #FFE3EF; display: flex; align-items: center; justify-content: center; font-size: 52px; flex: none; }
+  #commento .post span { flex: 1; font-size: 50px; font-weight: 900; color: var(--ink); line-height: 1.1; }
+  #commento .post span small { display: block; font-size: 30px; color: var(--grigio); font-weight: 800; }
+  #commento .post i { font-style: normal; font-size: 50px; }
+  #commento .riga { display: flex; align-items: center; gap: 16px; border-top: 4px solid #E5E8EE; padding-top: 18px; }
+  #commento .campo { flex: 1; font-size: 50px; font-weight: 900; color: var(--ink); background: #F2F4F7; border-radius: 999px; padding: 12px 26px; white-space: nowrap; overflow: hidden; }
+  #commento .campo i { font-weight: 700; color: #9AA1AD; font-size: 40px; }
+  #commento .campo b { color: var(--blu); }
+  #commento em { font-style: normal; font-size: 38px; font-weight: 900; color: #fff; background: var(--blu); border: 5px solid var(--ink); border-radius: 999px; padding: 8px 22px; }
+  #contatti { left: 80px; right: 80px; top: 300px; background: #fff; border: 8px solid var(--ink); border-radius: 36px; box-shadow: 0 14px 0 rgba(21,32,51,.3); padding: 20px 26px; }
+  #contatti .h { font-size: 44px; font-weight: 900; color: var(--grigio); margin-bottom: 10px; text-align: center; }
+  #contatti .r { display: flex; align-items: center; gap: 22px; padding: 12px 0; opacity: 0; }
+  #contatti .r b { width: 120px; height: 120px; border-radius: 50%; border: 6px solid var(--ink); display: flex; align-items: center; justify-content: center; font-size: 70px; flex: none; }
+  #contatti .r span { font-size: 46px; font-weight: 900; color: var(--ink); flex: 1; line-height: 1.15; }
+  #contatti .r span small { display: block; font-size: 32px; color: var(--grigio); }
+  #contatti .r em { font-style: normal; font-size: 40px; font-weight: 900; color: #fff; background: var(--blu); border: 5px solid var(--ink); border-radius: 999px; padding: 4px 22px; }
+  #aereo { left: 0; top: 0; font-size: 150px; }
+  #tocco { position: absolute; width: 130px; height: 130px; margin: -65px 0 0 -65px; border-radius: 50%; background: rgba(255,255,255,.55); border: 6px solid #fff; opacity: 0; pointer-events: none; z-index: 5; }
+  #coriandoli i { position: absolute; left: 0; top: 0; font-style: normal; font-size: 80px; opacity: 0; }
+</style>
+</head>
+<body>
+<canvas id="mappa"></canvas>
+<div id="velo"></div>
+<div id="tags"></div>
+<div id="cerca" class="el"><b>🔍</b><span>Cerca…</span><b>📍</b></div>
+<div id="commento" class="el"><div class="h">💬 Commenti</div>
+  <div class="post"><b>🙂</b><span>Bari 🏠<small>adesso</small></span><i>❤️</i></div>
+  <div class="riga"><b>🙂</b><div class="campo"><i>Aggiungi un commento…</i></div><em>Pubblica</em></div></div>
+<div id="contatti" class="el"><div class="h">📤 Invia a…</div>
+  <div class="r"><b style="background:#FFE3EF">🏠</b><span>Giulia<small>abita nella tua città</small></span><em>INVIA</em></div>
+  <div class="r"><b style="background:#D5F7EF">🏡</b><span>Marco<small>il tuo vicino di casa</small></span><em>INVIA</em></div></div>
+<div id="aereo" class="el">✈️</div>
+<div id="coriandoli"></div>
+<div id="stampi"></div>
+<div id="tocco"></div>
+<div id="sott" class="forte"></div>
+<div id="fisso">🏠 Commenta la tua città · link in bio</div>
+<script type="module" src="video/nonmaps.js"></script>
+</body>
+</html>

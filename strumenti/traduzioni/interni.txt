@@ -1,0 +1,188 @@
+@@ DE
+const n = v => Number(v).toLocaleString('it-IT');
+@@ PARA
+const n = v => Number(v).toLocaleString('fr-FR').replace(/ /g, ' ');
+@@ FIM
+@@ DE
+const CATS = [['tutti', '✨', 'Tutto'], ['nuovi', '🆕', 'Novità'], ['soggiorno', '🛋️', 'Soggiorno'], ['cucina', '🍳', 'Cucina'], ['camera', '🛏️', 'Camera'], ['bagno', '🛁', 'Bagno'],
+  ['studio', '💻', 'Studio'], ['gaming', '🎮', 'Gaming'], ['hobby', '🎱', 'Hobby e sport'], ['luci', '💡', 'Luci'], ['piante', '🪴', 'Piante'], ['parete', '🖼️', 'Pareti'], ['natale', '🎄', 'Natale'], ['lusso', '💎', 'Lusso']];
+@@ PARA
+const CATS = [['tutti', '✨', 'Tout'], ['nuovi', '🆕', 'Nouveautés'], ['soggiorno', '🛋️', 'Salon'], ['cucina', '🍳', 'Cuisine'], ['camera', '🛏️', 'Chambre'], ['bagno', '🛁', 'Salle de bain'],
+  ['studio', '💻', 'Bureau'], ['gaming', '🎮', 'Gaming'], ['hobby', '🎱', 'Loisirs et sport'], ['luci', '💡', 'Lumières'], ['piante', '🪴', 'Plantes'], ['parete', '🖼️', 'Murs'], ['natale', '🎄', 'Noël'], ['lusso', '💎', 'Luxe']];
+@@ FIM
+@@ DE
+  { id: 'camera', nome: 'Camera', ic: '🛏️',
+@@ PARA
+  { id: 'camera', nome: 'Chambre', ic: '🛏️',
+@@ FIM
+@@ DE
+  { id: 'bagno', nome: 'Bagno', ic: '🛁',
+@@ PARA
+  { id: 'bagno', nome: 'Salle de bain', ic: '🛁',
+@@ FIM
+@@ DE
+  { id: 'studio', nome: 'Studio', ic: '💻',
+@@ PARA
+  { id: 'studio', nome: 'Bureau', ic: '💻',
+@@ FIM
+@@ DE
+  { id: 'soggiorno', nome: 'Soggiorno', ic: '🛋️',
+@@ PARA
+  { id: 'soggiorno', nome: 'Salon', ic: '🛋️',
+@@ FIM
+@@ DE
+  { id: 'cucina', nome: 'Cucina', ic: '🍳',
+@@ PARA
+  { id: 'cucina', nome: 'Cuisine', ic: '🍳',
+@@ FIM
+@@ DE
+    if (await conto.compra('interni', 'la tua casa (dentro e fuori)', prezzo, 'Cinque stanze da arredare dentro e la facciata da decorare fuori, per sempre. Tutti potranno visitarla.')) this.apri(conta);
+@@ PARA
+    if (await conto.compra('interni', 'ta maison (dedans et dehors)', prezzo, 'Cinq pièces à meubler à l’intérieur et la façade à décorer dehors, pour toujours. Tout le monde pourra la visiter.')) this.apri(conta);
+@@ FIM
+@@ DE
+    if (!dati && !this.edita) { this.ui.aviso('Questa casa non è ancora arredata.'); return; }
+@@ PARA
+    if (!dati && !this.edita) { this.ui.aviso('Cette maison n’est pas encore meublée.'); return; }
+@@ FIM
+@@ DE
+<button type="button" class="in-salva" hidden>💾 Salva</button>
+@@ PARA
+<button type="button" class="in-salva" hidden>💾 Enregistrer</button>
+@@ FIM
+@@ DE
+        <div class="in-ctrl"><button type="button" data-ctl="vista" title="Vista"></button><button type="button" data-ctl="pareti" title="Pareti"></button><button type="button" data-ctl="centra" title="Centra">🎯</button><button type="button" data-ctl="annulla" title="Annulla">↶</button><button type="button" data-ctl="ripeti" title="Ripeti">↷</button></div>
+        <div class="in-sel" hidden><b class="in-sel-nome"></b><button type="button" data-in="ruota">↻ Ruota</button><button type="button" data-in="colore">🎨 Colore</button><button type="button" data-in="duplica">⧉ Duplica</button>
+@@ PARA
+        <div class="in-ctrl"><button type="button" data-ctl="vista" title="Vue"></button><button type="button" data-ctl="pareti" title="Murs"></button><button type="button" data-ctl="centra" title="Centrer">🎯</button><button type="button" data-ctl="annulla" title="Annuler">↶</button><button type="button" data-ctl="ripeti" title="Rétablir">↷</button></div>
+        <div class="in-sel" hidden><b class="in-sel-nome"></b><button type="button" data-in="ruota">↻ Tourner</button><button type="button" data-in="colore">🎨 Couleur</button><button type="button" data-in="duplica">⧉ Dupliquer</button>
+@@ FIM
+@@ DE
+    this.el.querySelector('.in-titolo').textContent = `🏠 Casa di @${this.conta}`;
+@@ PARA
+    this.el.querySelector('.in-titolo').textContent = `🏠 Maison de @${this.conta}`;
+@@ FIM
+@@ DE
+    c.querySelector('[data-ctl="vista"]').title = this.vista === 'alto' ? 'Entra e cammina' : 'Vista dall’alto';
+@@ PARA
+    c.querySelector('[data-ctl="vista"]').title = this.vista === 'alto' ? 'Entrer et marcher' : 'Vue d’en haut';
+@@ FIM
+@@ DE
+    pb.title = { auto: 'Pareti: automatiche', basse: 'Pareti: basse', alte: 'Pareti: alte' }[this.pareti];
+    this.el.querySelector('.in-dica').textContent = this.vista === 'dentro'
+      ? 'Trascina per guardarti intorno · tocca il pavimento per camminare' + (matchMedia('(pointer: fine)').matches ? ' · WASD o frecce' : '')
+      : (this.edita ? 'Tocca un mobile per spostarlo · trascina per girare a 360°' : 'Trascina per girare a 360° · due dita per lo zoom');
+@@ PARA
+    pb.title = { auto: 'Murs : automatiques', basse: 'Murs : bas', alte: 'Murs : hauts' }[this.pareti];
+    this.el.querySelector('.in-dica').textContent = this.vista === 'dentro'
+      ? 'Glisse pour regarder autour de toi · touche le sol pour marcher' + (matchMedia('(pointer: fine)').matches ? ' · ZQSD ou flèches' : '')
+      : (this.edita ? 'Touche un meuble pour le déplacer · glisse pour tourner à 360°' : 'Glisse pour tourner à 360° · deux doigts pour zoomer');
+@@ FIM
+@@ DE
+data-st="" class="${this.stanza ? '' : 'on'}">🏠 Tutta</button>
+@@ PARA
+data-st="" class="${this.stanza ? '' : 'on'}">🏠 Toute</button>
+@@ FIM
+@@ DE
+      if (!p) return this.ui.aviso('Non c’è più posto per un altro uguale.');
+@@ PARA
+      if (!p) return this.ui.aviso('Plus de place pour un autre identique.');
+@@ FIM
+@@ DE
+        return this.ui.aviso('Trascinalo su un’altra parete: qui c’è una sola parete libera.');
+@@ PARA
+        return this.ui.aviso('Fais-le glisser sur un autre mur : ici, il n’y a qu’un seul mur libre.');
+@@ FIM
+@@ DE
+      this.ui.aviso('Non c’è spazio per girarlo qui.');
+@@ PARA
+      this.ui.aviso('Pas assez de place pour le tourner ici.');
+@@ FIM
+@@ DE
+      b.innerHTML = `<div class="in-visita">👀 Stai visitando la casa di <b>@${esc(this.conta)}</b>${tem ? '' : `<button type="button" data-in="miacasa">🔑 Arreda la tua · ${n(cfg.interni?.prezzo ?? 990)} 💰</button>`}</div>`;
+@@ PARA
+      b.innerHTML = `<div class="in-visita">👀 Tu visites la maison de <b>@${esc(this.conta)}</b>${tem ? '' : `<button type="button" data-in="miacasa">🔑 Meuble la tienne · ${n(cfg.interni?.prezzo ?? 990)} 💰</button>`}</div>`;
+@@ FIM
+@@ DE
+placeholder="🔎 Cerca tra ${(cfg.mobili ?? []).length} oggetti…"
+@@ PARA
+placeholder="🔎 Cherche parmi ${(cfg.mobili ?? []).length} objets…"
+@@ FIM
+@@ DE
+<b>${esc(x.nome.replace('Pacchetto ', ''))}</b><i>${ic}</i><em>${tutti ? '✅ Tuo' :
+@@ PARA
+<b>${esc(x.nome.replace(/^(Pacchetto|Pack) /, ''))}</b><i>${ic}</i><em>${tutti ? '✅ À toi' :
+@@ FIM
+@@ DE
+    const doveTx = `<small class="in-dove">${dove ? `${dove.ic} Va in: <b>${dove.nome}</b>` : '🏠 Scegli una stanza in alto, o va nel primo posto libero'}</small>`;
+    const colTx = this.stanza ? `${STANZA[sid].ic} ${STANZA[sid].nome}` : '🏠 Tutte le stanze';
+@@ PARA
+    const doveTx = `<small class="in-dove">${dove ? `${dove.ic} Va dans : <b>${dove.nome}</b>` : '🏠 Choisis une pièce en haut, sinon il va à la première place libre'}</small>`;
+    const colTx = this.stanza ? `${STANZA[sid].ic} ${STANZA[sid].nome}` : '🏠 Toutes les pièces';
+@@ FIM
+@@ DE
+class="${tab === 'mobili' ? 'on' : ''}">🛋️ Arredi</button><button type="button" data-tab="pacchetti" class="${tab === 'pacchetti' ? 'on' : ''}">📦 Pacchetti</button><button type="button" data-tab="colori" class="${tab === 'colori' ? 'on' : ''}">🎨 Pavimenti e pareti</button>
+@@ PARA
+class="${tab === 'mobili' ? 'on' : ''}">🛋️ Meubles</button><button type="button" data-tab="pacchetti" class="${tab === 'pacchetti' ? 'on' : ''}">📦 Packs</button><button type="button" data-tab="colori" class="${tab === 'colori' ? 'on' : ''}">🎨 Sols et murs</button>
+@@ FIM
+@@ DE
+title="${this.ridotta ? 'Apri il catalogo' : 'Riduci'}"
+@@ PARA
+title="${this.ridotta ? 'Ouvrir le catalogue' : 'Réduire'}"
+@@ FIM
+@@ DE
+`<div class="in-col"><small>Pavimento · ${colTx}</small><div>${pav}</div><small>Pareti · ${colTx}</small><div>${par}</div></div>`
+@@ PARA
+`<div class="in-col"><small>Sol · ${colTx}</small><div>${pav}</div><small>Murs · ${colTx}</small><div>${par}</div></div>`
+@@ FIM
+@@ DE
+      const prezzo = ok ? (m.prezzo === 0 ? 'Gratis' : '✅ Tuo') : `🔒 ${n(m.prezzo)} 💰`;
+@@ PARA
+      const prezzo = ok ? (m.prezzo === 0 ? 'Gratuit' : '✅ À toi') : `🔒 ${n(m.prezzo)} 💰`;
+@@ FIM
+@@ DE
+${m.nuovo ? '<i class="in-nuovo">NUOVO</i>' : ''}
+@@ PARA
+${m.nuovo ? '<i class="in-nuovo">NOUVEAU</i>' : ''}
+@@ FIM
+@@ DE
+'<p class="in-vuoto">Nessun oggetto trovato.</p>'
+@@ PARA
+'<p class="in-vuoto">Aucun objet trouvé.</p>'
+@@ FIM
+@@ DE
+      if (!PEG[m.id]) return this.ui.aviso('Aggiorna la pagina per usare questo mobile.');
+@@ PARA
+      if (!PEG[m.id]) return this.ui.aviso('Recharge la page pour utiliser ce meuble.');
+@@ FIM
+@@ DE
+      if (!p) return this.ui.aviso(this.stanza ? `${STANZA[this.stanza].nome}: non c’è più posto. Togli qualcosa o scegli un’altra stanza.` : 'La casa è piena: togli qualcosa prima.');
+@@ PARA
+      if (!p) return this.ui.aviso(this.stanza ? `${STANZA[this.stanza].nome} : plus de place. Enlève quelque chose ou choisis une autre pièce.` : 'La maison est pleine : enlève d’abord quelque chose.');
+@@ FIM
+@@ DE
+`${x.mobili.length} mobili per la tua casa.`
+@@ PARA
+`${x.mobili.length} meubles pour ta maison.`
+@@ FIM
+@@ DE
+    bt.textContent = '⏳ Salvo…';
+@@ PARA
+    bt.textContent = '⏳ Enregistrement…';
+@@ FIM
+@@ DE
+      if (!j.ok) throw new Error(j.erro || 'Errore nel salvataggio.');
+@@ PARA
+      if (!j.ok) throw new Error(j.erro || 'Erreur lors de l’enregistrement.');
+@@ FIM
+@@ DE
+      bt.textContent = '✅ Salvata';
+      clearTimeout(this._bt); this._bt = setTimeout(() => { bt.textContent = '💾 Salva'; }, 1800);
+      if (!auto || prima) this.ui.aviso('💾 Casa salvata! Ora tutti possono visitarla.');
+    } catch (e) { bt.textContent = '💾 Salva'; this.ui.aviso(e.message || 'Connessione assente.'); }
+@@ PARA
+      bt.textContent = '✅ Enregistrée';
+      clearTimeout(this._bt); this._bt = setTimeout(() => { bt.textContent = '💾 Enregistrer'; }, 1800);
+      if (!auto || prima) this.ui.aviso('💾 Maison enregistrée ! Maintenant, tout le monde peut la visiter.');
+    } catch (e) { bt.textContent = '💾 Enregistrer'; this.ui.aviso(e.message || 'Pas de connexion.'); }
+@@ FIM

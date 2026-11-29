@@ -1,0 +1,120 @@
+@@ DE
+const nIt = v => Number(v).toLocaleString('it-IT');
+@@ PARA
+const nIt = v => Number(v).toLocaleString('fr-FR').replace(/ /g, ' ');
+@@ FIM
+@@ DE
+  facce: [['sorriso', 'Sorriso'], ['felice', 'Felice'], ['occhiolino', 'Occhiolino'], ['cool', 'Cool'], ['carino', 'Carino'], ['stupito', 'Stupito']],
+  capelli: [['corti', 'Corti'], ['ciuffo', 'Ciuffo'], ['spettinati', 'Spettinati'], ['ricci', 'Ricci'], ['afro', 'Afro'], ['rasati', 'Rasati'], ['calvo', 'Calvo'],
+    ['lunghi', 'Lunghi'], ['coda', 'Coda'], ['codini', 'Codini'], ['trecce', 'Trecce'], ['caschetto', 'Caschetto'], ['chignon', 'Chignon']],
+@@ PARA
+  facce: [['sorriso', 'Sourire'], ['felice', 'Joyeux'], ['occhiolino', 'Clin d’œil'], ['cool', 'Cool'], ['carino', 'Mignon'], ['stupito', 'Étonné']],
+  capelli: [['corti', 'Courts'], ['ciuffo', 'Houppe'], ['spettinati', 'Ébouriffés'], ['ricci', 'Bouclés'], ['afro', 'Afro'], ['rasati', 'Rasés'], ['calvo', 'Chauve'],
+    ['lunghi', 'Longs'], ['coda', 'Queue de cheval'], ['codini', 'Couettes'], ['trecce', 'Tresses'], ['caschetto', 'Carré'], ['chignon', 'Chignon']],
+@@ FIM
+@@ DE
+export const SQUADRE_PG = [['Bianconero', '#F4F4F2', '#1C1C1C'], ['Nerazzurro', '#1F5BB8', '#151515'], ['Rossonero', '#D3252B', '#151515'], ['Azzurro', '#5BB8EC', '#F6F6F6'],
+  ['Giallorosso', '#F2B33D', '#8E1F2F'], ['Biancoceleste', '#F6F6F6', '#86C8EE'], ['Viola', '#6B3FA0', '#F2F2F2'], ['Granata', '#8B1E2B', '#F2F2F2'], ['Rossoblù', '#C8102E', '#0B2C6B']];
+@@ PARA
+// mesmas combinações do decori.js (só cores dos clubes franceses, sem nome nem escudo)
+export const SQUADRE_PG = [['Marine et rouge', '#0B2A5B', '#D3252B'], ['Blanc et ciel', '#F6F6F6', '#2FA9E0'], ['Rouge et noir', '#D3252B', '#151515'], ['Sang et or', '#F2C230', '#C8102E'],
+  ['Rouge et blanc', '#F6F6F6', '#D3252B'], ['Vert', '#1E9B4B', '#F2F2F2'], ['Violet', '#6B3FA0', '#F2F2F2'], ['Jaune et vert', '#F7D417', '#1E8A3C'], ['Marine et blanc', '#123A7A', '#F2F2F2']];
+@@ FIM
+@@ DE
+[[-0.03, '#009246'], [0, '#FFFFFF'], [0.03, '#CE2B37']]
+@@ PARA
+[[-0.03, '#0055A4'], [0, '#FFFFFF'], [0.03, '#EF4135']]
+@@ FIM
+@@ DE
+const CATS_PG = [['outfit', '✨', 'Outfit'], ['testa', '👑', 'Testa'], ['viso', '🕶️', 'Viso'], ['capelli', '💇', 'Capelli'], ['espressione', '😍', 'Espressioni'], ['sopra', '👕', 'Sopra'], ['sotto', '👖', 'Sotto'],
+  ['scarpe', '👟', 'Scarpe'], ['collo', '📿', 'Collo'], ['schiena', '🪽', 'Schiena'], ['completo', '🦸', 'Completi'], ['pet', '🐶', 'Animali'], ['effetto', '💫', 'Effetti']];
+@@ PARA
+const CATS_PG = [['outfit', '✨', 'Tenues'], ['testa', '👑', 'Tête'], ['viso', '🕶️', 'Visage'], ['capelli', '💇', 'Cheveux'], ['espressione', '😍', 'Expressions'], ['sopra', '👕', 'Hauts'], ['sotto', '👖', 'Bas'],
+  ['scarpe', '👟', 'Chaussures'], ['collo', '📿', 'Cou'], ['schiena', '🪽', 'Dos'], ['completo', '🦸', 'Costumes'], ['pet', '🐶', 'Animaux'], ['effetto', '💫', 'Effets']];
+@@ FIM
+@@ DE
+    const tabs = [['corpo', '🧍 Corpo'], ['capelli', '💇 Capelli'], ['vestiti', '👕 Vestiti'], ['negozio', '🛍️ Negozio']]
+@@ PARA
+    const tabs = [['corpo', '🧍 Corps'], ['capelli', '💇 Cheveux'], ['vestiti', '👕 Vêtements'], ['negozio', '🛍️ Boutique']]
+@@ FIM
+@@ DE
+'<i class="ps-new">NEW</i>' : ''}</button>`).join('');
+@@ PARA
+'<i class="ps-new">NOUVEAU</i>' : ''}</button>`).join('');
+@@ FIM
+@@ DE
+class="${pg.c === 'uomo' ? 'on' : ''}">👨 Uomo</button><button type="button" data-pg="c" data-v="donna" class="${pg.c === 'donna' ? 'on' : ''}">👩 Donna</button></div>
+      <h3 class="ct-h">Pelle</h3>${sw('pelle', OPZ.pelle)}
+      <h3 class="ct-h">Faccia</h3>
+@@ PARA
+class="${pg.c === 'uomo' ? 'on' : ''}">👨 Homme</button><button type="button" data-pg="c" data-v="donna" class="${pg.c === 'donna' ? 'on' : ''}">👩 Femme</button></div>
+      <h3 class="ct-h">Peau</h3>${sw('pelle', OPZ.pelle)}
+      <h3 class="ct-h">Visage</h3>
+@@ FIM
+@@ DE
+    else if (tab === 'capelli') corpo = `<h3 class="ct-h">Capelli</h3>
+@@ PARA
+    else if (tab === 'capelli') corpo = `<h3 class="ct-h">Cheveux</h3>
+@@ FIM
+@@ DE
+      ${pg.capelli !== 'calvo' ? `<h3 class="ct-h">Colore</h3>${sw('colCap', OPZ.colCap)}` : ''}<p class="ct-mini">💇 Altri capelli speciali nel 🛍️ Negozio.</p>`;
+    else if (tab === 'vestiti') corpo = `<h3 class="ct-h">Maglia</h3>${sw('maglia', OPZ.maglia)}
+      <h3 class="ct-h">${pg.gonna ? 'Gonna' : 'Pantaloni'}</h3>${sw('pant', OPZ.pant)}
+      ${pg.c === 'donna' ? `<div class="pg-opz"><button type="button" data-pg="gonna" data-v="0" class="${!pg.gonna ? 'on' : ''}">👖 Pantaloni</button><button type="button" data-pg="gonna" data-v="1" class="${pg.gonna ? 'on' : ''}">👗 Gonna</button></div>` : ''}
+      <h3 class="ct-h">Scarpe</h3>${sw('scarpe', OPZ.scarpe)}
+      ${pg.acc.includes('tifoso') ? `<h3 class="ct-h">⚽ Colori della maglia</h3>
+@@ PARA
+      ${pg.capelli !== 'calvo' ? `<h3 class="ct-h">Couleur</h3>${sw('colCap', OPZ.colCap)}` : ''}<p class="ct-mini">💇 D’autres coiffures spéciales dans la 🛍️ Boutique.</p>`;
+    else if (tab === 'vestiti') corpo = `<h3 class="ct-h">Haut</h3>${sw('maglia', OPZ.maglia)}
+      <h3 class="ct-h">${pg.gonna ? 'Jupe' : 'Pantalon'}</h3>${sw('pant', OPZ.pant)}
+      ${pg.c === 'donna' ? `<div class="pg-opz"><button type="button" data-pg="gonna" data-v="0" class="${!pg.gonna ? 'on' : ''}">👖 Pantalon</button><button type="button" data-pg="gonna" data-v="1" class="${pg.gonna ? 'on' : ''}">👗 Jupe</button></div>` : ''}
+      <h3 class="ct-h">Chaussures</h3>${sw('scarpe', OPZ.scarpe)}
+      ${pg.acc.includes('tifoso') ? `<h3 class="ct-h">⚽ Couleurs du maillot</h3>
+@@ FIM
+@@ DE
+      <p class="ct-mini">I capi del 🛍️ Negozio prendono i colori che scegli qui.</p>`;
+@@ PARA
+      <p class="ct-mini">Les vêtements de la 🛍️ Boutique prennent les couleurs que tu choisis ici.</p>`;
+@@ FIM
+@@ DE
+<span>👀 Stai provando <b>${esc(this.prova.nome)}</b></span>
+@@ PARA
+<span>👀 Tu essaies <b>${esc(this.prova.nome)}</b></span>
+@@ FIM
+@@ DE
+      <h2>🧍 ${this.prima ? 'Crea il tuo personaggio' : 'Il tuo personaggio'}</h2>
+      <div class="sub">${this.prima ? 'Così ti vedranno passeggiare per le città.' : 'Corpo, faccia, capelli e colori sono gratis. Nel negozio: outfit e accessori.'}</div>
+@@ PARA
+      <h2>🧍 ${this.prima ? 'Crée ton personnage' : 'Ton personnage'}</h2>
+      <div class="sub">${this.prima ? 'C’est comme ça qu’on te verra te promener dans les villes.' : 'Corps, visage, cheveux et couleurs sont gratuits. Dans la boutique : tenues et accessoires.'}</div>
+@@ FIM
+@@ DE
+<div class="bottoni"><button data-pg="salva">${this.dopo ? '✅ Salva e passeggia' : '✅ Salva'}</button>${this.prima && this.dopo ? '' : '<button class="sec" data-pg="annulla">Annulla</button>'}</div>`, null);
+@@ PARA
+<div class="bottoni"><button data-pg="salva">${this.dopo ? '✅ Enregistrer et se promener' : '✅ Enregistrer'}</button>${this.prima && this.dopo ? '' : '<button class="sec" data-pg="annulla">Annuler</button>'}</div>`, null);
+@@ FIM
+@@ DE
+<em>${tutti ? '✅ Tuo · indossa tutto' :
+@@ PARA
+<em>${tutti ? '✅ À toi · tout porter' :
+@@ FIM
+@@ DE
+<em>${ho ? (on ? '✅ Indossato' : '👕 Indossa') : `${x.nuovo ? '<u>NEW</u> ' : ''}
+@@ PARA
+<em>${ho ? (on ? '✅ Porté' : '👕 Porter') : `${x.nuovo ? '<u>NOUVEAU</u> ' : ''}
+@@ FIM
+@@ DE
+    return `<p class="ct-mini">Tocca per provarlo addosso prima di comprarlo. Comprato una volta, è tuo per sempre. Hai ${nIt(this.conto.p?.saldo ?? 0)} 💰 · ${own} capi tuoi.</p>
+@@ PARA
+    return `<p class="ct-mini">Touche pour l’essayer avant de l’acheter. Acheté une fois, il est à toi pour toujours. Tu as ${nIt(this.conto.p?.saldo ?? 0)} 💰 · ${own} vêtements à toi.</p>
+@@ FIM
+@@ DE
+      const nota = p.items.length > 1 ? `${p.items.length} capi insieme, tuoi per sempre.` : 'Tuo per sempre: lo metti e lo togli quando vuoi.';
+@@ PARA
+      const nota = p.items.length > 1 ? `${p.items.length} vêtements ensemble, à toi pour toujours.` : 'À toi pour toujours : tu le mets et tu l’enlèves quand tu veux.';
+@@ FIM
+@@ DE
+      this.ui.aviso('🧍 Personaggio salvato!');
+@@ PARA
+      this.ui.aviso('🧍 Personnage enregistré !');
+@@ FIM

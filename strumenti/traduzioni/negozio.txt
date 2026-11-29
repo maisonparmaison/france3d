@@ -1,0 +1,282 @@
+@@ DE
+<html lang="it">
+@@ PARA
+<html lang="fr">
+@@ FIM
+@@ DE
+<title>La tua attività sulla mappa · Italia Casa per Casa</title>
+<meta name="description" content="Metti il tuo negozio o il tuo cartellone sulla mappa 3D di Italia Casa per Casa: con il tuo nome, il tuo colore, il tuo logo e il tuo WhatsApp.">
+@@ PARA
+<title>Ton commerce sur la carte · France Maison par Maison</title>
+<meta name="description" content="Mets ta boutique ou ton panneau sur la carte 3D de France Maison par Maison : avec ton nom, ta couleur, ton logo et ton WhatsApp.">
+@@ FIM
+@@ DE
+  /* guia "cosa vedrai" antes de ir para a Hotmart */
+@@ PARA
+  /* guia "ce que tu verras" antes de ir para a Hotmart */
+@@ FIM
+@@ DE
+  <p><a href="./">← torna alla mappa</a></p>
+  <h1>🏪 La tua attività sulla mappa</h1>
+  <p class="sub">Un negozio in 3D con il tuo nome, il tuo colore e il tuo logo, nella tua città, oppure un cartellone gigante. Lo vede chi cerca la sua casa sulla mappa, e con un tocco ti scrive su WhatsApp.</p>
+  <div class="passi"><span data-p="1" class="on">1 · La tua attività</span><span data-p="2">2 · Controlla</span><span data-p="3">3 · Paga</span></div>
+@@ PARA
+  <p><a href="./">← retour à la carte</a></p>
+  <h1>🏪 Ton commerce sur la carte</h1>
+  <p class="sub">Une boutique en 3D avec ton nom, ta couleur et ton logo, dans ta ville, ou un panneau géant. Tous ceux qui cherchent leur maison sur la carte la voient, et en un clic ils t’écrivent sur WhatsApp.</p>
+  <div class="passi"><span data-p="1" class="on">1 · Ton commerce</span><span data-p="2">2 · Vérifie</span><span data-p="3">3 · Paie</span></div>
+@@ FIM
+@@ DE
+      <label><input type="radio" name="prodotto" value="negozio" checked><b>🏪 Negozio in città</b><small>il tuo negozio 3D, vicino alle case</small></label>
+      <label><input type="radio" name="prodotto" value="cartellone"><b>📣 Cartellone</b><small>un cartellone gigante con il tuo messaggio</small></label>
+    </div>
+    <label>Nome dell’attività<input name="nome" maxlength="40" autocomplete="organization" placeholder="es. Pizzeria Da Mario"><span class="errore" data-e="nome"></span></label>
+    <label>Instagram dell’attività (facoltativo)<input name="instagram" maxlength="31" placeholder="@la_tua_attivita"><span class="errore" data-e="instagram"></span></label>
+    <div><b style="font-size:14px">Che tipo di attività è?</b><div class="chips" id="tipi" style="margin-top:6px"></div><input type="hidden" name="tipo" value="pizzeria"></div>
+    <div class="cerca-citta">
+      <label>Città<input id="citta-q" autocomplete="off" placeholder="scrivi la tua città"><span class="aiuto">Solo città che hanno già case sulla mappa.</span><span class="errore" data-e="citta"></span></label>
+@@ PARA
+      <label><input type="radio" name="prodotto" value="negozio" checked><b>🏪 Boutique en ville</b><small>ta boutique 3D, près des maisons</small></label>
+      <label><input type="radio" name="prodotto" value="cartellone"><b>📣 Panneau</b><small>un panneau géant avec ton message</small></label>
+    </div>
+    <label>Nom du commerce<input name="nome" maxlength="40" autocomplete="organization" placeholder="ex. Boulangerie Martin"><span class="errore" data-e="nome"></span></label>
+    <label>Instagram du commerce (facultatif)<input name="instagram" maxlength="31" placeholder="@ton_commerce"><span class="errore" data-e="instagram"></span></label>
+    <div><b style="font-size:14px">C’est quel type de commerce ?</b><div class="chips" id="tipi" style="margin-top:6px"></div><input type="hidden" name="tipo" value="pizzeria"></div>
+    <div class="cerca-citta">
+      <label>Ville<input id="citta-q" autocomplete="off" placeholder="écris ta ville"><span class="aiuto">Seulement les villes qui ont déjà des maisons sur la carte.</span><span class="errore" data-e="citta"></span></label>
+@@ FIM
+@@ DE
+    <div><b style="font-size:14px">Colore del tuo marchio</b><div class="colori" id="colori"></div></div>
+    <label>Logo (facoltativo)<input type="file" id="logo" accept="image/png,image/jpeg,image/webp"><span class="aiuto">PNG, JPG o WebP, fino a 1 MB.</span><span class="errore" data-e="logo"></span></label>
+    <label id="l-descr">Descrizione (facoltativa)<textarea name="descrizione" maxlength="200" rows="3" placeholder="cosa fai, orari, cosa ti rende speciale"></textarea><span class="aiuto"><span id="n-descr">0</span>/200</span><span class="errore" data-e="descrizione"></span></label>
+    <label id="l-testo" hidden>Messaggio sul cartellone<input name="testo" maxlength="60" placeholder="es. La pizza più buona di Napoli"><span class="aiuto">Fino a 60 caratteri.</span><span class="errore" data-e="testo"></span></label>
+    <label>WhatsApp dell’attività<input name="whatsapp" type="tel" inputmode="tel" placeholder="es. 333 123 4567"><span class="aiuto">Appare sulla mappa: i clienti ti scrivono qui. Numero italiano o con prefisso internazionale.</span><span class="errore" data-e="whatsapp"></span></label>
+    <label>La tua email<input name="email" type="email" autocomplete="email" placeholder="nome@esempio.it"><span class="aiuto">Qui ricevi la ricevuta e le nostre risposte. Non viene pubblicata.</span><span class="errore" data-e="email"></span></label>
+    <label>🏅 Hai una casa nel gioco? Il tuo @ (facoltativo)<input name="giocatore" maxlength="31" placeholder="@il_tuo_account" autocomplete="off"><span class="aiuto">La tua casa riceve <b>+100 punti</b> (+50 se su misura) e il badge <b>Mecenate</b>. Fanno crescere la casa, ma non contano per le elezioni.</span><span class="errore" data-e="giocatore"></span></label>
+    <div class="misura" id="box-misura" hidden>
+      <label class="spunta"><input type="checkbox" id="su-misura"><span><b>La vuoi su misura?</b> <span id="prezzo-misura"></span><br><span class="aiuto">Componi il tuo negozio: colori, tenda, insegna, un oggetto gigante sul tetto e decorazioni.</span></span></label>
+      <div id="editor" hidden>
+        <div class="anteprima3d" id="anteprima3d"><canvas id="tela3d" width="960" height="720"></canvas><small>Trascina per girarlo. Così apparirà sulla mappa.</small></div>
+        <button type="button" class="sec idea" id="idea">💡 Un’altra idea</button>
+@@ PARA
+    <div><b style="font-size:14px">Couleur de ta marque</b><div class="colori" id="colori"></div></div>
+    <label>Logo (facultatif)<input type="file" id="logo" accept="image/png,image/jpeg,image/webp"><span class="aiuto">PNG, JPG ou WebP, jusqu’à 1 Mo.</span><span class="errore" data-e="logo"></span></label>
+    <label id="l-descr">Description (facultative)<textarea name="descrizione" maxlength="200" rows="3" placeholder="ce que tu fais, tes horaires, ce qui te rend unique"></textarea><span class="aiuto"><span id="n-descr">0</span>/200</span><span class="errore" data-e="descrizione"></span></label>
+    <label id="l-testo" hidden>Message sur le panneau<input name="testo" maxlength="60" placeholder="ex. Les meilleurs croissants de Lyon"><span class="aiuto">Jusqu’à 60 caractères.</span><span class="errore" data-e="testo"></span></label>
+    <label>WhatsApp du commerce<input name="whatsapp" type="tel" inputmode="tel" placeholder="ex. 06 12 34 56 78"><span class="aiuto">Il apparaît sur la carte : tes clients t’écrivent ici. Numéro français ou avec indicatif international.</span><span class="errore" data-e="whatsapp"></span></label>
+    <label>Ton e-mail<input name="email" type="email" autocomplete="email" placeholder="nom@exemple.fr"><span class="aiuto">Tu y reçois le reçu et nos réponses. Il n’est pas publié.</span><span class="errore" data-e="email"></span></label>
+    <label>🏅 Tu as une maison dans le jeu ? Ton @ (facultatif)<input name="giocatore" maxlength="31" placeholder="@ton_compte" autocomplete="off"><span class="aiuto">Ta maison reçoit <b>+100 points</b> (+50 si sur mesure) et le badge <b>Mécène</b>. Ils font grandir la maison, mais ne comptent pas pour les élections.</span><span class="errore" data-e="giocatore"></span></label>
+    <div class="misura" id="box-misura" hidden>
+      <label class="spunta"><input type="checkbox" id="su-misura"><span><b>Tu la veux sur mesure ?</b> <span id="prezzo-misura"></span><br><span class="aiuto">Compose ta boutique : couleurs, store, enseigne, un objet géant sur le toit et des décorations.</span></span></label>
+      <div id="editor" hidden>
+        <div class="anteprima3d" id="anteprima3d"><canvas id="tela3d" width="960" height="720"></canvas><small>Fais-la glisser pour la tourner. C’est comme ça qu’elle apparaîtra sur la carte.</small></div>
+        <button type="button" class="sec idea" id="idea">💡 Une autre idée</button>
+@@ FIM
+@@ DE
+    <label class="spunta"><input type="checkbox" name="regole"><span>La mia attività non riguarda scommesse, pirateria, contenuti per adulti, politica, armi, farmaci con ricetta, cripto/investimenti o prestiti. So che possono rifiutarla e restituirmi il pagamento.</span></label>
+    <span class="errore" data-e="regole"></span>
+    <label class="spunta"><input type="checkbox" name="consenso"><span>Accetto le <a href="#condizioni">condizioni</a> e la <a href="privacy.html" target="_blank" rel="noopener">privacy</a>.</span></label>
+    <span class="errore" data-e="consenso"></span>
+    <button type="submit">Continua</button>
+  </form>
+
+  <section id="p2" class="blocco" hidden>
+    <h2>Così apparirà sulla mappa</h2>
+    <div id="anteprima"></div>
+    <div id="riepilogo"></div>
+    <div class="bottoni"><button class="sec" id="correggi" type="button">← Correggi</button><button id="vai-pagare" type="button">Continua</button></div>
+@@ PARA
+    <label class="spunta"><input type="checkbox" name="regole"><span>Mon commerce ne concerne pas les paris, le piratage, les contenus pour adultes, la politique, les armes, les médicaments sur ordonnance, les cryptos/investissements ou les crédits. Je sais qu’il peut être refusé et que je serai alors remboursé.</span></label>
+    <span class="errore" data-e="regole"></span>
+    <label class="spunta"><input type="checkbox" name="consenso"><span>J’accepte les <a href="#condizioni">conditions</a> et la <a href="privacy.html" target="_blank" rel="noopener">politique de confidentialité</a>.</span></label>
+    <span class="errore" data-e="consenso"></span>
+    <button type="submit">Continuer</button>
+  </form>
+
+  <section id="p2" class="blocco" hidden>
+    <h2>Voilà comment il apparaîtra sur la carte</h2>
+    <div id="anteprima"></div>
+    <div id="riepilogo"></div>
+    <div class="bottoni"><button class="sec" id="correggi" type="button">← Corriger</button><button id="vai-pagare" type="button">Continuer</button></div>
+@@ FIM
+@@ DE
+    <summary>Condizioni</summary>
+    <p>La tua attività resta sulla mappa per il periodo indicato, a partire dal giorno in cui viene approvata. Controlliamo ogni attività prima di metterla sulla mappa: non accettiamo contenuti offensivi, ingannevoli, politici, per adulti, gioco d’azzardo, armi o tabacco. Se non approviamo la tua attività, ti restituiamo l’intero importo. Puoi chiedere il rimborso entro 7 giorni dal pagamento scrivendo a privacy@italiacasapercasa.com. Il pagamento è gestito da Hotmart: i tuoi dati di pagamento non passano da noi e la ricevuta arriva per email da Hotmart. Il posto in città è garantito solo dopo il pagamento e l’approvazione. Il negozio occupa un lotto della città: la sua posizione non cambia. Il gioco e la mappa possono cambiare aspetto nel tempo.</p>
+@@ PARA
+    <summary>Conditions</summary>
+    <p>Ton commerce reste sur la carte pendant la durée indiquée, à partir du jour où il est approuvé. Nous vérifions chaque commerce avant de le mettre sur la carte : nous n’acceptons pas les contenus offensants, trompeurs, politiques, pour adultes, les jeux d’argent, les armes ni le tabac. Si nous n’approuvons pas ton commerce, nous te remboursons l’intégralité du montant. Tu peux demander un remboursement dans les 14 jours suivant le paiement en écrivant à contact@maisonparmaison.com. Le paiement est géré par Hotmart : tes données de paiement ne passent pas par nous et le reçu t’est envoyé par e-mail par Hotmart. La place en ville n’est garantie qu’après le paiement et l’approbation. La boutique occupe une parcelle de la ville : sa position ne change pas. Le jeu et la carte peuvent changer d’aspect avec le temps. Les boutiques sur la carte sont des espaces publicitaires.</p>
+@@ FIM
+@@ DE
+// a Hotmart soma o IVA no checkout (22% na Itália) e zera para quem informa Partita IVA da UE
+const NOTA_IVA = '<div class="aiuto" style="margin-top:6px">Il totale con IVA 22% è quello che paghi. <b>🧾 Con Partita IVA: niente IVA</b> (inseriscila nel pagamento, verifica VIES).</div>';
+const conIva = c => euro(Math.round(c * 1.22));
+@@ PARA
+// a Hotmart soma a TVA no checkout (20% na França) e zera para quem informa número de TVA intracomunitário da UE
+const NOTA_IVA = '<div class="aiuto" style="margin-top:6px">Le total TTC (TVA 20 %) est ce que tu paies. <b>🧾 Avec un numéro de TVA intracommunautaire : pas de TVA</b> (saisis-le au paiement, vérification VIES).</div>';
+const conIva = c => euro(Math.round(c * 1.2));
+@@ FIM
+@@ DE
+const OGGETTO_TIPO = { pizzeria: 'pizza', ristorante: 'torta', bar: 'caffe', gelateria: 'gelato', alimentari: 'pane',
+@@ PARA
+const OGGETTO_TIPO = { pizzeria: 'pizza', ristorante: 'torta', bar: 'caffe', gelateria: 'cornetto', alimentari: 'pane',
+@@ FIM
+@@ DE
+const ETICHETTE = { tenda: 'Tenda', coloreTenda: 'Colore della tenda', coloreRighe: 'Colore delle righe', facciata: 'Colore della facciata', porta: 'Colore della porta', bordo: 'Colore del bordo del tetto', piani: 'Piani', vetrina: 'Vetrina', serranda: 'Serranda', insegna: 'Insegna con il tuo nome', tetto: 'Insegna sul tetto', oggetto: 'Oggetto gigante sul tetto', ornamenti: 'Decorazioni' };
+@@ PARA
+const ETICHETTE = { tenda: 'Store', coloreTenda: 'Couleur du store', coloreRighe: 'Couleur des rayures', facciata: 'Couleur de la façade', porta: 'Couleur de la porte', bordo: 'Couleur du bord du toit', piani: 'Étages', vetrina: 'Vitrine', serranda: 'Rideau métallique', insegna: 'Enseigne avec ton nom', tetto: 'Enseigne sur le toit', oggetto: 'Objet géant sur le toit', ornamenti: 'Décorations' };
+@@ FIM
+@@ DE
+<b>Grandezza dell’oggetto</b>
+@@ PARA
+<b>Taille de l’objet</b>
+@@ FIM
+@@ DE
+  const nome = f.nome.value.trim() || 'Il tuo negozio';
+@@ PARA
+  const nome = f.nome.value.trim() || 'Ta boutique';
+@@ FIM
+@@ DE
+  if (!cfg.aperto) { f.innerHTML = '<p><b>Le iscrizioni sono chiuse in questo momento.</b> Torna presto!</p>'; return; }
+@@ PARA
+  if (!cfg.aperto) { f.innerHTML = '<p><b>Les inscriptions sont fermées pour le moment.</b> Reviens bientôt !</p>'; return; }
+@@ FIM
+@@ DE
+<small>(${x.sigla}) · ${x.case} case</small></button>`).join('') : '<button type="button" disabled>Nessuna città con case con questo nome</button>';
+@@ PARA
+<small>(${x.sigla}) · ${x.case} ${x.case === 1 ? 'maison' : 'maisons'}</small></button>`).join('') : '<button type="button" disabled>Aucune ville avec des maisons sous ce nom</button>';
+@@ FIM
+@@ DE
+    ? `Non ci sono più posti a ${esc(scelta.nome)} per ora. Scegli una città vicina.`
+    : `${PRODOTTI[prodotto()].emoji} Piano ${esc(p.nome)} · ${pr.pieno > pr.lancio ? `<s>${euro(pr.pieno)}</s> ` : ''}<span class="prezzo">${euro(pr.lancio)}</span> + IVA per ${cfg.durata_giorni} giorni${pr.pieno > pr.lancio ? ' · prezzo di lancio' : ''} · ${r === 1 ? 'resta 1 posto' : `restano ${r} posti`}${suMisura() ? ` · <b>+ su misura ${euro(cfg.su_misura.prezzo)}</b>` : ''}<br><b>Totale: ${conIva(pr.lancio + (suMisura() ? cfg.su_misura.prezzo : 0))} IVA inclusa</b>${NOTA_IVA}`;
+  const rm = restantiMisura();
+  $('#prezzo-misura').textContent = cfg?.su_misura ? `(+${euro(cfg.su_misura.prezzo)} + IVA${scelta ? `, ${rm <= 0 ? 'esauriti' : rm === 1 ? 'ne resta 1' : `ne restano ${rm}`} a ${scelta.nome}` : ''})` : '';
+@@ PARA
+    ? `Il n’y a plus de place à ${esc(scelta.nome)} pour le moment. Choisis une ville voisine.`
+    : `${PRODOTTI[prodotto()].emoji} Formule ${esc(p.nome)} · ${pr.pieno > pr.lancio ? `<s>${euro(pr.pieno)}</s> ` : ''}<span class="prezzo">${euro(pr.lancio)}</span> HT pour ${cfg.durata_giorni} jours${pr.pieno > pr.lancio ? ' · prix de lancement' : ''} · ${r === 1 ? 'il reste 1 place' : `il reste ${r} places`}${suMisura() ? ` · <b>+ sur mesure ${euro(cfg.su_misura.prezzo)}</b>` : ''}<br><b>Total : ${conIva(pr.lancio + (suMisura() ? cfg.su_misura.prezzo : 0))} TTC</b>${NOTA_IVA}`;
+  const rm = restantiMisura();
+  $('#prezzo-misura').textContent = cfg?.su_misura ? `(+${euro(cfg.su_misura.prezzo)} HT${scelta ? `, ${rm <= 0 ? 'épuisé' : rm === 1 ? 'il en reste 1' : `il en reste ${rm}`} à ${scelta.nome}` : ''})` : '';
+@@ FIM
+@@ DE
+$('[data-e=logo]').textContent = 'Il logo deve essere PNG, JPG o WebP fino a 1 MB.';
+@@ PARA
+$('[data-e=logo]').textContent = 'Le logo doit être en PNG, JPG ou WebP, jusqu’à 1 Mo.';
+@@ FIM
+@@ DE
+  if (d.nome.length < 2) e.nome = 'Scrivi il nome dell’attività (da 2 a 40 caratteri).';
+  if (d.instagram && !/^[A-Za-z0-9._]{1,30}$/.test(d.instagram)) e.instagram = 'Solo lettere, numeri, punto e trattino basso (fino a 30).';
+  if (!d.istat) e.citta = 'Scegli la città dalla lista.';
+  else if (restanti() <= 0) e.citta = 'Non ci sono più posti in questa città.';
+  const cifre = d.whatsapp.replace(/\D/g, '');
+  if (cifre.length < 8 || cifre.length > 15) e.whatsapp = 'Scrivi il numero WhatsApp (con prefisso internazionale se non è italiano).';
+  else if (/^(\d)\1+$/.test(cifre) || /^(\d)\1*$/.test(cifre.replace(/^0+/, '') || '0')) e.whatsapp = 'Scrivi il tuo numero WhatsApp vero: i clienti ti scrivono lì.';
+  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(d.email)) e.email = 'Controlla la tua email.';
+  else if (/^(test|prova|esempio|example|asd|aaa+|xxx+)@|@(example|test)\./i.test(d.email)) e.email = 'Scrivi la tua email vera: ti mandiamo lì la conferma.';
+  else if (/@(gmail|hotmail|libero|yahoo|outlook|icloud|live|alice|virgilio)\.(con|cm|om|co|comm)$|@(gmial|gmai|gamil|hotmial|hotmal)\./i.test(d.email)) e.email = 'Controlla la tua email: sembra esserci un errore di battitura.';
+  if (d.giocatore && !/^[a-z0-9._]{1,30}$/.test(d.giocatore)) e.giocatore = 'Solo lettere, numeri, punto e trattino basso.';
+  if (d.prodotto === 'cartellone' && !d.testo) e.testo = 'Scrivi il messaggio del cartellone.';
+  if (d.su_misura && restantiMisura() <= 0) e.citta = 'In questa città i negozi su misura sono esauriti: togli «su misura» o scegli un’altra città.';
+  if (!d.regole) e.regole = 'Conferma che la tua attività rispetta le regole.';
+  if (!d.consenso) e.consenso = 'Per continuare, accetta le condizioni.';
+@@ PARA
+  if (d.nome.length < 2) e.nome = 'Écris le nom du commerce (de 2 à 40 caractères).';
+  if (d.instagram && !/^[A-Za-z0-9._]{1,30}$/.test(d.instagram)) e.instagram = 'Seulement des lettres, chiffres, points et tirets bas (jusqu’à 30).';
+  if (!d.istat) e.citta = 'Choisis la ville dans la liste.';
+  else if (restanti() <= 0) e.citta = 'Il n’y a plus de place dans cette ville.';
+  const cifre = d.whatsapp.replace(/\D/g, '');
+  if (cifre.length < 9 || cifre.length > 15) e.whatsapp = 'Écris le numéro WhatsApp (avec l’indicatif international s’il n’est pas français).';
+  else if (/^(\d)\1+$/.test(cifre) || /^(\d)\1*$/.test(cifre.replace(/^0+/, '') || '0')) e.whatsapp = 'Écris ton vrai numéro WhatsApp : tes clients t’écrivent là.';
+  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(d.email)) e.email = 'Vérifie ton e-mail.';
+  else if (/^(test|essai|exemple|example|asd|aaa+|xxx+)@|@(example|exemple|test)\./i.test(d.email)) e.email = 'Écris ton vrai e-mail : on t’envoie la confirmation là.';
+  else if (/@(gmail|hotmail|orange|free|sfr|laposte|wanadoo|yahoo|outlook|icloud|live)\.(con|cm|om|co|comm|fe|fT)$|@(gmial|gmai|gamil|hotmial|hotmal|ornage)\./i.test(d.email)) e.email = 'Vérifie ton e-mail : il semble y avoir une faute de frappe.';
+  if (d.giocatore && !/^[a-z0-9._]{1,30}$/.test(d.giocatore)) e.giocatore = 'Seulement des lettres, chiffres, points et tirets bas.';
+  if (d.prodotto === 'cartellone' && !d.testo) e.testo = 'Écris le message du panneau.';
+  if (d.su_misura && restantiMisura() <= 0) e.citta = 'Dans cette ville, les boutiques sur mesure sont épuisées : décoche « sur mesure » ou choisis une autre ville.';
+  if (!d.regole) e.regole = 'Confirme que ton commerce respecte les règles.';
+  if (!d.consenso) e.consenso = 'Pour continuer, accepte les conditions.';
+@@ FIM
+@@ DE
+img.alt = 'Il tuo negozio su misura';
+@@ PARA
+img.alt = 'Ta boutique sur mesure';
+@@ FIM
+@@ DE
+    ['Cosa', `${PRODOTTI[d.prodotto].emoji} ${PRODOTTI[d.prodotto].nome}`],
+    ['Dove', `${esc(scelta.nome)} (${scelta.sigla})`],
+    ['Tipo', esc(TIPI.find(t => t[0] === d.tipo)[2])],
+    ['WhatsApp', esc(d.whatsapp)],
+    ...(d.instagram ? [['Instagram', `@${esc(d.instagram)}`]] : []),
+    ['Durata', `${cfg.durata_giorni} giorni dall’approvazione`],
+    ['Prezzo', `${pr.pieno > pr.lancio ? `<s>${euro(pr.pieno)}</s> ` : ''}${euro(pr.lancio)} + IVA`],
+    ...(d.su_misura ? [['Su misura', `+${euro(cfg.su_misura.prezzo)} + IVA`]] : []),
+    ['Totale', `<b>${conIva(pr.lancio + (d.su_misura ? cfg.su_misura.prezzo : 0))} IVA inclusa</b>`],
+@@ PARA
+    ['Quoi', `${PRODOTTI[d.prodotto].emoji} ${PRODOTTI[d.prodotto].nome}`],
+    ['Où', `${esc(scelta.nome)} (${scelta.sigla})`],
+    ['Type', esc(TIPI.find(t => t[0] === d.tipo)[2])],
+    ['WhatsApp', esc(d.whatsapp)],
+    ...(d.instagram ? [['Instagram', `@${esc(d.instagram)}`]] : []),
+    ['Durée', `${cfg.durata_giorni} jours après l’approbation`],
+    ['Prix', `${pr.pieno > pr.lancio ? `<s>${euro(pr.pieno)}</s> ` : ''}${euro(pr.lancio)} HT`],
+    ...(d.su_misura ? [['Sur mesure', `+${euro(cfg.su_misura.prezzo)} HT`]] : []),
+    ['Total', `<b>${conIva(pr.lancio + (d.su_misura ? cfg.su_misura.prezzo : 0))} TTC</b>`],
+@@ FIM
+@@ DE
+      if (!j.ok) throw new Error(j.erro || 'Non siamo riusciti a inviare la richiesta. Riprova.');
+@@ PARA
+      if (!j.ok) throw new Error(j.erro || 'Impossible d’envoyer la demande. Réessaie.');
+@@ FIM
+@@ DE
+      // su misura: a página personalizada da Hotmart (checkoutMode=10) é a única que mostra o order bump «Negozio su misura»
+@@ PARA
+      // sur mesure: a página personalizada da Hotmart (checkoutMode=10) é a única que mostra o order bump «Boutique sur mesure»
+@@ FIM
+@@ DE
+        <h2>Ultimo passo: il pagamento</h2>
+        <p>Il tuo posto a ${esc(scelta.nome)} resta riservato appena paghi. I pagamenti li gestisce <b>Hotmart</b>, la piattaforma sicura che usiamo: i tuoi dati di pagamento non passano da noi.</p>
+        <div class="guida">
+          <b>👀 Ecco cosa vedrai:</b>
+          <img src="img/pagamento-hotmart.jpg" alt="La pagina di pagamento Hotmart di Italia Casa per Casa" width="618" height="228" loading="lazy">
+          <ol>
+            <li><b>Email (due volte), nome e cellulare</b>: servono per mandarti la ricevuta.</li>
+            <li>🧾 <b>Hai Partita IVA?</b> Tocca «Inserisci la Partita IVA comunitaria»: l’IVA viene azzerata.</li>
+            <li>💳 Scegli come pagare: ${d.su_misura ? 'carta, <b>PayPal</b> o addebito bancario' : 'carta, <b>Klarna «paga in 30 giorni»</b>, bonifico SEPA o <b>PayPal</b> (tocca «Mostra di più»)'}.</li>
+            ${d.su_misura ? `<li>🎨 Sotto «Acquista insieme», tocca <b>«Aggiungi all'acquisto»</b> su «Negozio su misura» (+${euro(cfg.su_misura.prezzo)} + IVA): un solo pagamento.</li>` : ''}
+            <li>✅ Controlla il totale (<b>${conIva(p.prezzo[d.prodotto].lancio + (d.su_misura ? cfg.su_misura.prezzo : 0))} IVA inclusa</b>) e tocca <b>«Acquista ora»</b>.</li>
+          </ol>
+          <p class="aiuto" style="margin:10px 0 0">Vedi un’altra valuta (R$, $…)? In alto tocca «Cambiare paese» e scegli Italia.</p>
+        </div>
+        <a class="botao" href="${esc(conCodice(link))}">💳 Vai al pagamento</a>
+        <p class="aiuto">Codice richiesta: <b>${idPedido}</b>. Controlliamo ogni attività prima di metterla sulla mappa; se non la approviamo, ti restituiamo l’importo.</p>`;
+@@ PARA
+        <h2>Dernière étape : le paiement</h2>
+        <p>Ta place à ${esc(scelta.nome)} est réservée dès que tu paies. Les paiements sont gérés par <b>Hotmart</b>, la plateforme sécurisée que nous utilisons : tes données de paiement ne passent pas par nous.</p>
+        <div class="guida">
+          <b>👀 Voici ce que tu verras :</b>
+          <ol>
+            <li><b>E-mail (deux fois), nom et téléphone</b> : pour t’envoyer le reçu.</li>
+            <li>🧾 <b>Tu as un numéro de TVA intracommunautaire ?</b> Saisis-le au paiement : la TVA est retirée.</li>
+            <li>💳 Choisis comment payer : ${d.su_misura ? 'carte, <b>PayPal</b> ou prélèvement bancaire' : 'carte, <b>Klarna</b>, virement SEPA ou <b>PayPal</b>'}.</li>
+            ${d.su_misura ? `<li>🎨 Sous « Acheter ensemble », ajoute « Boutique sur mesure » (+${euro(cfg.su_misura.prezzo)} HT) : un seul paiement.</li>` : ''}
+            <li>✅ Vérifie le total (<b>${conIva(p.prezzo[d.prodotto].lancio + (d.su_misura ? cfg.su_misura.prezzo : 0))} TTC</b>) et valide l’achat.</li>
+          </ol>
+          <p class="aiuto" style="margin:10px 0 0">Tu vois une autre devise (R$, $…) ? En haut, change le pays et choisis France.</p>
+        </div>
+        <a class="botao" href="${esc(conCodice(link))}">💳 Aller au paiement</a>
+        <p class="aiuto">Numéro de demande : <b>${idPedido}</b>. Nous vérifions chaque commerce avant de le mettre sur la carte ; si nous ne l’approuvons pas, nous te remboursons.</p>`;
+@@ FIM
+@@ DE
+        <div class="ok"><h2>Richiesta ricevuta! 🎉</h2>
+        <p>Controlliamo la tua attività e ti scriviamo entro 24 ore a <b>${esc(d.email)}</b> con il link per pagare. Dopo il pagamento, la tua attività appare sulla mappa di ${esc(scelta.nome)}.</p>
+        <p class="aiuto">Codice richiesta: <b>${idPedido}</b></p></div>
+        <div class="bottoni"><a class="botao" href="./">Torna alla mappa</a></div>`;
+@@ PARA
+        <div class="ok"><h2>Demande reçue ! 🎉</h2>
+        <p>Nous vérifions ton commerce et nous t’écrivons sous 24 heures à <b>${esc(d.email)}</b> avec le lien pour payer. Après le paiement, ton commerce apparaît sur la carte de ${esc(scelta.nome)}.</p>
+        <p class="aiuto">Numéro de demande : <b>${idPedido}</b></p></div>
+        <div class="bottoni"><a class="botao" href="./">Retour à la carte</a></div>`;
+@@ FIM
+@@ DE
+$('#piano').textContent = 'Non riusciamo a caricare le città. Controlla la connessione e ricarica la pagina.'; });
+@@ PARA
+$('#piano').textContent = 'Impossible de charger les villes. Vérifie ta connexion et recharge la page.'; });
+@@ FIM

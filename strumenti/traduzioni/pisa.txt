@@ -1,0 +1,93 @@
+@@ DE
+// Giochi fase 2: "Torre di Pisa" (habilidade). O andar balança em cima da torre; toque para soltar: o que sobra para fora cai.
+// Erra tudo = fim. A torre de verdade tem 8 andares: quem passa de 8 "batte la Torre" e ganha +punti (motore.mjs, igual ao Indovina).
+@@ PARA
+// Jeux fase 2: "Tour Eiffel" (habilidade; na Itália era a Torre di Pisa). O andar balança em cima da torre; toque para soltar:
+// o que sobra para fora cai. Erra tudo = fim. Cada andar = 40,5 m: 8 andares = 324 m, a altura da torre de verdade;
+// quem passa de 8 "bat la tour Eiffel" e ganha +punti (motore.mjs, igual ao Devine la ville). Ids internos seguem "pisa".
+@@ FIM
+@@ DE
+const W = 360, HH = 440, BH = 34, LARG = 200, SITO = 'https://italiacasapercasa.com';
+export const PISA_PIANI = 8;   // andares da torre de verdade
+@@ PARA
+const W = 360, HH = 440, BH = 34, LARG = 200, SITO = 'https://maisonparmaison.com';
+export const PISA_PIANI = 8;   // 8 × 40,5 m = 324 m (tour Eiffel)
+const METRI = n => Math.round(n * 40.5);
+@@ FIM
+@@ DE
+    this.ui.abrir(`<h2>🏛️ Torre di Pisa${treino ? ' · allenamento' : ''}</h2>
+      <div class="pi-info"><span>🧱 <b id="pi-n">0</b> piani</span><span>📐 Pendenza <b id="pi-p">0,0°</b></span></div>
+      <div class="pi-tela"><canvas width="${W}" height="${HH}"></canvas><div class="pi-msg">👆 Tocca per far cadere il piano</div></div>
+      <p class="nota">${treino ? 'Allenamento: non vale punti.' : `La vera Torre ha <b>${PISA_PIANI} piani</b>: superala e ricevi <b>+${REGOLE.punti.missione} punti</b>. Solo la prima partita di oggi vale!`}</p>`, 'giochi');
+@@ PARA
+    this.ui.abrir(`<h2>🗼 Tour Eiffel${treino ? ' · entraînement' : ''}</h2>
+      <div class="pi-info"><span>🧱 <b id="pi-n">0</b> étages · <b id="pi-m">0</b> m</span><span>📐 Inclinaison <b id="pi-p">0,0°</b></span></div>
+      <div class="pi-tela"><canvas width="${W}" height="${HH}"></canvas><div class="pi-msg">👆 Touche pour lâcher l’étage</div></div>
+      <p class="nota">${treino ? 'Entraînement : ça ne rapporte pas de points.' : `Chaque étage fait 40,5 m : dépasse les <b>324 m</b> de la vraie tour (${PISA_PIANI} étages) et reçois <b>+${REGOLE.punti.missione} points</b>. Seule la première partie du jour compte !`}</p>`, 'giochi');
+@@ FIM
+@@ DE
+this.msg('✨ Perfetto!');
+@@ PARA
+this.msg('✨ Parfait !');
+@@ FIM
+@@ DE
+    this.ui.conteudo.querySelector('#pi-n').textContent = n;
+@@ PARA
+    this.ui.conteudo.querySelector('#pi-n').textContent = n;
+    this.ui.conteudo.querySelector('#pi-m').textContent = METRI(n);
+@@ FIM
+@@ DE
+    if (n === PISA_PIANI) this.msg(`🏆 Hai battuto la Torre di Pisa! Continua…`);
+@@ PARA
+    if (n === PISA_PIANI) this.msg(`🏆 Tu as battu la tour Eiffel ! Continue…`);
+@@ FIM
+@@ DE
+c.fillText('🏛️ la vera Torre: 8 piani', 8, y8 - 6); }
+@@ PARA
+c.fillText('🗼 la vraie tour Eiffel : 324 m', 8, y8 - 6); }
+@@ FIM
+@@ DE
+    c.fillStyle = flash ? '#FFF3C4' : base ? '#E7DCC6' : '#F6F1E6'; c.fillRect(x, y, w, BH);
+    c.strokeStyle = '#B9A98A'; c.lineWidth = 2; c.strokeRect(x + 1, y + 1, w - 2, BH - 2);
+    c.fillStyle = '#E3D7BF'; c.fillRect(x, y, w, 5); c.fillRect(x, y + BH - 5, w, 5);
+    // archi del loggiato
+    c.fillStyle = mobile ? '#9C8B70' : '#8C7B62';
+    for (let ax = x + 9; ax + 12 <= x + w - 4; ax += 20) { c.beginPath(); c.moveTo(ax, y + BH - 6); c.lineTo(ax, y + 15); c.arc(ax + 6, y + 15, 6, Math.PI, 0); c.lineTo(ax + 12, y + BH - 6); c.fill(); }
+@@ PARA
+    // ferro pudlado "brun tour Eiffel" com treliça em X
+    c.fillStyle = flash ? '#FFF3C4' : base ? '#7A5B3E' : '#9C7650'; c.fillRect(x, y, w, BH);
+    c.strokeStyle = '#4E3826'; c.lineWidth = 2; c.strokeRect(x + 1, y + 1, w - 2, BH - 2);
+    c.fillStyle = '#5E4430'; c.fillRect(x, y, w, 4); c.fillRect(x, y + BH - 4, w, 4);
+    c.strokeStyle = mobile ? '#6E5038' : '#5A412C'; c.lineWidth = 1.6; c.beginPath();
+    for (let ax = x + 4; ax + 14 <= x + w - 2; ax += 16) { c.moveTo(ax, y + 5); c.lineTo(ax + 14, y + BH - 5); c.moveTo(ax + 14, y + 5); c.lineTo(ax, y + BH - 5); }
+    c.stroke();
+@@ FIM
+@@ DE
+      ? `<div class="ms-ok">⭐ <b>+${REGOLE.punti.missione} punti</b> alla casa di @${esc(conta)}: arrivano sulla mappa entro un'ora.</div>`
+      : `<div class="ms-codice">⭐ <b>+${REGOLE.punti.missione} punti in attesa.</b> Per riceverli commenta <b class="cod">${esc(s?.codice ?? '')}</b> sotto un post di @${PERFIL}.</div>`;
+    this.ui.abrir(`<h2>${ok ? '🏆 Hai battuto la Torre!' : '🧱 La torre è caduta!'}</h2>
+      <div class="ms-esito"><b>${p.piani}</b> ${p.piani === 1 ? 'piano' : 'piani'}${ok ? ` · la vera Torre ne ha ${PISA_PIANI}` : ` · la vera Torre ne ha ${PISA_PIANI}: ci sei quasi!`}</div>
+      ${p.treino ? '<p class="nota">Allenamento: non vale punti.</p>' : `<div class="ms-pt"><b>${num(p.punteggio ?? 0)}</b> punti in classifica<small>la prima partita di oggi</small></div>`}
+      ${punti}
+      <div class="bottoni"><button data-ms="pisa_treno">🔁 Allenati</button><button class="sec" data-ms="pisa_condividi">📤 Sfida un amico</button></div>
+      <p class="nota">Domani una nuova partita che vale. <button class="link" data-ms="home">Torna ai giochi</button></p>`, 'giochi');
+@@ PARA
+      ? `<div class="ms-ok">⭐ <b>+${REGOLE.punti.missione} points</b> pour la maison de @${esc(conta)} : ils arrivent sur la carte d’ici une heure.</div>`
+      : `<div class="ms-codice">⭐ <b>+${REGOLE.punti.missione} points en attente.</b> Pour les recevoir, commente <b class="cod">${esc(s?.codice ?? '')}</b> sous un post de @${PERFIL}.</div>`;
+    this.ui.abrir(`<h2>${ok ? '🏆 Tu as battu la tour Eiffel !' : '🧱 La tour est tombée !'}</h2>
+      <div class="ms-esito"><b>${p.piani}</b> ${p.piani < 2 ? 'étage' : 'étages'} · <b>${METRI(p.piani)} m</b>${ok ? ' · la vraie tour fait 324 m' : ' · la vraie tour fait 324 m : tu y es presque !'}</div>
+      ${p.treino ? '<p class="nota">Entraînement : ça ne rapporte pas de points.</p>' : `<div class="ms-pt"><b>${num(p.punteggio ?? 0)}</b> points au classement<small>la première partie du jour</small></div>`}
+      ${punti}
+      <div class="bottoni"><button data-ms="pisa_treno">🔁 Entraîne-toi</button><button class="sec" data-ms="pisa_condividi">📤 Défie un ami</button></div>
+      <p class="nota">Demain, une nouvelle partie qui compte. <button class="link" data-ms="home">Retour aux jeux</button></p>`, 'giochi');
+@@ FIM
+@@ DE
+    const txt = `🏛️ Torre di Pisa: ho costruito ${p.piani} piani${p.piani >= PISA_PIANI ? ' e ho battuto la Torre vera!' : ''}\nTu quanti ne fai? 👇`;
+@@ PARA
+    const txt = `🗼 Tour Eiffel : j’ai construit ${p.piani} étages (${METRI(p.piani)} m)${p.piani >= PISA_PIANI ? ' et j’ai battu la vraie tour !' : ''}\nEt toi, tu fais combien ? 👇`;
+@@ FIM
+@@ DE
+this.ui.aviso('Copiato! Incollalo dove vuoi.');
+@@ PARA
+this.ui.aviso('Copié ! Colle-le où tu veux.');
+@@ FIM

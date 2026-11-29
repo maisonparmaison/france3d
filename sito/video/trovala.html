@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<base href="../">
+<title>Registra reel trovala · Italia Casa per Casa</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900&display=block" rel="stylesheet">
+<script type="importmap">{ "imports": { "three": "./vendor/three.module.min.js", "three/addons/": "./vendor/addons/" } }</script>
+<style>
+  :root { --ink: #152033; --giallo: #FFC93C; --rosso: #E0473C; --verde: #2E9B55; --blu: #3FA9F5; --fuoco: #FF8A00; }
+  html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: #8EBFD2; font-family: 'Nunito', sans-serif; }
+  #mappa { position: absolute; inset: 0; width: 1080px; height: 1920px; display: block; }
+  #velo { position: absolute; inset: 0; background: #fff; opacity: 0; pointer-events: none; }
+  #brace { position: absolute; inset: 0; pointer-events: none; opacity: 0; box-shadow: inset 0 0 0 22px var(--fuoco), inset 0 0 240px rgba(255, 138, 0, .65); }
+  .forte { color: #fff; font-weight: 900; -webkit-text-stroke: 16px var(--ink); paint-order: stroke fill; text-transform: uppercase; letter-spacing: 1px; }
+  .forte .g, .g { color: var(--giallo); }
+  .forte .o { color: var(--fuoco); }
+  .forte .v { color: #6EE7A0; }
+  #sott { position: absolute; left: 40px; right: 40px; top: 1330px; text-align: center; font-size: 92px; line-height: 1.1; }
+  #fisso { position: absolute; left: 50%; top: 1588px; transform: translateX(-50%); white-space: nowrap; background: rgba(255, 255, 255, .94); color: var(--ink); font-size: 36px; font-weight: 900; border: 4px solid var(--ink); border-radius: 999px; padding: 6px 26px; box-shadow: 0 5px 0 rgba(21,32,51,.25); }
+  #onda { position: absolute; left: 50%; top: 60px; transform: translateX(-50%); white-space: nowrap; background: var(--giallo); color: var(--ink); font-size: 42px; font-weight: 900; border: 5px solid var(--ink); border-radius: 999px; padding: 6px 30px; box-shadow: 0 6px 0 rgba(21,32,51,.3); }
+  .stamp { position: absolute; left: 0; right: 0; text-align: center; opacity: 0; line-height: 1.04; }
+  #contatore { position: absolute; left: 0; right: 0; top: 230px; text-align: center; opacity: 0; }
+  #contatore .ic { font-size: 120px; line-height: 1; -webkit-text-stroke: 0; }
+  #contatore .n { font-size: 190px; -webkit-text-stroke-width: 32px; line-height: 1.05; font-variant-numeric: tabular-nums; }
+  #contatore .s { font-size: 80px; -webkit-text-stroke-width: 15px; }
+  #crono { position: absolute; left: 50%; top: 165px; transform: translateX(-50%); white-space: nowrap; opacity: 0; }
+  #crono span { display: inline-block; background: #fff; border: 7px solid var(--ink); border-radius: 999px; padding: 4px 34px; font-size: 76px; font-weight: 900; color: var(--ink); box-shadow: 0 10px 0 rgba(21,32,51,.3); font-variant-numeric: tabular-nums; }
+  #crono.ok span { background: #DFF7E7; color: var(--verde); }
+  /* busca do site */
+  #busca { position: absolute; left: 60px; right: 60px; top: 330px; opacity: 0; }
+  #busca .url { display: inline-block; background: var(--ink); color: #fff; font-size: 32px; font-weight: 900; border-radius: 18px 18px 0 0; padding: 8px 24px; }
+  #busca .bar { display: flex; align-items: center; gap: 18px; background: #fff; border: 7px solid var(--ink); border-radius: 0 30px 30px 30px; padding: 18px 26px; box-shadow: 0 10px 0 rgba(21,32,51,.25); }
+  #busca .bar i { font-style: normal; font-size: 56px; }
+  #busca .bar b { flex: 1; font-size: 54px; font-weight: 900; color: var(--ink); }
+  #busca .bar b.ph { color: #9AA3AE; font-size: 40px; }
+  #busca .bar .cur { display: inline-block; width: 5px; height: 54px; background: var(--ink); vertical-align: -8px; margin-left: 4px; }
+  #busca .bar em { font-style: normal; background: var(--giallo); border: 5px solid var(--ink); border-radius: 999px; padding: 4px 20px; font-size: 34px; font-weight: 900; color: var(--ink); }
+  #busca .ris { margin-top: 16px; display: flex; align-items: center; gap: 18px; background: #fff; border: 6px solid var(--ink); border-radius: 26px; padding: 16px 24px; box-shadow: 0 8px 0 rgba(21,32,51,.25); opacity: 0; }
+  #busca .ris i { font-style: normal; font-size: 60px; }
+  #busca .ris b { font-size: 46px; font-weight: 900; color: var(--ink); line-height: 1.1; }
+  #busca .ris b small { display: block; font-size: 32px; color: var(--rosso); }
+  /* story */
+  #storia { position: absolute; left: 290px; top: 380px; width: 500px; height: 860px; border: 14px solid var(--ink); border-radius: 64px; background: linear-gradient(170deg, #FFB26B, #FF6F91 55%, #8E6CFF); box-shadow: 0 16px 0 rgba(21,32,51,.3); opacity: 0; overflow: hidden; box-sizing: border-box; }
+  #storia .barre { position: absolute; left: 20px; right: 20px; top: 20px; display: flex; gap: 8px; }
+  #storia .barre i { flex: 1; height: 7px; border-radius: 4px; background: rgba(255,255,255,.5); }
+  #storia .barre i:first-child { background: #fff; }
+  #storia .foto { position: absolute; left: 34px; right: 34px; top: 120px; height: 420px; border-radius: 30px; border: 6px solid #fff; background: linear-gradient(180deg, #A5D9F0, #BFE3A0); display: flex; align-items: center; justify-content: center; font-size: 200px; }
+  #storia .tx { position: absolute; left: 0; right: 0; top: 570px; text-align: center; font-size: 46px; font-weight: 900; color: #fff; -webkit-text-stroke: 8px var(--ink); paint-order: stroke fill; }
+  #storia .tag { position: absolute; left: 50%; top: 660px; transform: translateX(-50%); white-space: nowrap; background: #fff; border: 5px solid var(--ink); border-radius: 18px; padding: 8px 20px; font-size: 32px; font-weight: 900; color: #A23BD6; opacity: 0; }
+  #punti { position: absolute; left: 0; right: 0; top: 230px; text-align: center; opacity: 0; }
+  #punti .n { font-size: 210px; -webkit-text-stroke-width: 34px; line-height: 1; }
+  #punti .s { font-size: 60px; -webkit-text-stroke-width: 12px; margin-top: 8px; }
+  #fine { position: absolute; left: 0; right: 0; top: 330px; text-align: center; opacity: 0; }
+  #fine .ore { display: inline-block; background: #fff; border: 8px solid var(--ink); border-radius: 40px; padding: 10px 36px; font-size: 80px; font-weight: 900; color: var(--ink); box-shadow: 0 12px 0 rgba(21,32,51,.3); -webkit-text-stroke: 0; }
+  #fine .t { font-size: 104px; -webkit-text-stroke-width: 19px; margin-top: 30px; }
+  #fine .t2 { font-size: 76px; -webkit-text-stroke-width: 15px; margin-top: 20px; opacity: 0; }
+  .cm { position: absolute; left: 60px; right: 60px; top: 330px; background: #fff; border: 6px solid var(--ink); border-radius: 34px; padding: 18px 26px; box-shadow: 0 10px 0 rgba(21,32,51,.25); opacity: 0; display: flex; align-items: center; gap: 20px; box-sizing: border-box; }
+  .cm .av { width: 88px; height: 88px; border-radius: 50%; border: 5px solid var(--ink); flex: none; display: flex; align-items: center; justify-content: center; font-size: 48px; background: var(--blu); }
+  .cm .tx { flex: 1; font-size: 50px; font-weight: 900; color: var(--ink); line-height: 1.15; }
+  .cm .tx small { display: block; font-size: 30px; color: #5B6475; }
+  .cm .cur { display: inline-block; width: 5px; height: 48px; background: var(--ink); vertical-align: -8px; margin-left: 4px; }
+  #etichette > div { position: absolute; left: 0; top: 0; opacity: 0; transform-origin: 50% 100%; }
+  .cartello { display: flex; flex-direction: column; align-items: center; }
+  .cartello .box { background: #fff; border: 5px solid var(--ink); border-radius: 22px; padding: 10px 26px 12px; text-align: center; box-shadow: 0 6px 0 rgba(21,32,51,.25); white-space: nowrap; }
+  .cartello .box b { display: block; font-size: 48px; font-weight: 900; color: var(--ink); line-height: 1.05; }
+  .cartello .box em { display: block; font-style: normal; font-size: 32px; font-weight: 900; color: var(--rosso); }
+  .cartello .freccia { width: 0; height: 0; border-left: 14px solid transparent; border-right: 14px solid transparent; border-top: 16px solid var(--ink); }
+  #like { position: absolute; left: 0; right: 0; top: 280px; text-align: center; opacity: 0; }
+  #like .cuore { display: inline-flex; width: 280px; height: 280px; border-radius: 50%; background: #fff; border: 10px solid var(--ink); align-items: center; justify-content: center; font-size: 160px; -webkit-text-stroke: 0; box-shadow: 0 14px 0 rgba(21,32,51,.3); }
+  #like .t { font-size: 84px; -webkit-text-stroke-width: 16px; margin-top: 24px; }
+  #cmLike { top: 800px; }
+  #tocco { position: absolute; width: 130px; height: 130px; margin: -65px 0 0 -65px; border-radius: 50%; background: rgba(255,255,255,.55); border: 6px solid #fff; opacity: 0; pointer-events: none; }
+  #cuori i { position: absolute; left: 0; top: 0; font-style: normal; font-size: 90px; opacity: 0; }
+</style>
+</head>
+<body>
+<canvas id="mappa"></canvas>
+<div id="brace"></div>
+<div id="velo"></div>
+<div id="etichette"></div>
+<div id="onda">🔎 TROVA LA TUA CASA</div>
+<div id="crono"><span></span></div>
+<div id="contatore" class="forte"><div class="ic">🏠</div><div class="n g"></div><div class="s">CASE</div></div>
+<div id="busca"><div class="url">🌐 italiacasapercasa.com</div><div class="bar"><i>🔍</i><b class="ph"></b><em>cerca</em></div><div class="ris"><i>🏠</i><b>@il_tuo_nome<small></small></b></div></div>
+<div id="storia"><div class="barre"><i></i><i></i><i></i></div><div class="foto">🏡</div><div class="tx">LA MIA CASA! 🏠</div><div class="tag">@italiacasapercasa</div></div>
+<div id="punti" class="forte"><div class="n g">+20</div><div class="s">PUNTI <span class="g">📸 OGNI STORIA</span></div></div>
+<div id="fine" class="forte"><div class="ore">⏰ DOMANI · 21:00</div><div class="t">SI <span class="g">VOTA</span></div><div class="t2">OGNI PUNTO <span class="g">CONTA</span></div></div>
+<div id="cmCitta" class="cm"><div class="av">😎</div><div class="tx"><small>@tu</small><span class="txt"></span><span class="cur"></span></div></div>
+<div id="stampi"></div>
+<div id="like" class="forte"><div class="cuore">🤍</div><div class="t">METTI <span class="g">LIKE</span></div></div>
+<div id="cuori"></div>
+<div id="cmLike" class="cm"><div class="av">😎</div><div class="tx"><small>@tu</small><span class="txt"></span><span class="cur"></span></div></div>
+<div id="tocco"></div>
+<div id="sott" class="forte"></div>
+<div id="fisso">📸 Storia con @italiacasapercasa → +20 punti 🔥</div>
+<script type="module" src="video/trovala.js"></script>
+</body>
+</html>

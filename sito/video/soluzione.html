@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<base href="../">
+<title>Registra reel soluzione · Italia Casa per Casa</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900&display=block" rel="stylesheet">
+<script type="importmap">{ "imports": { "three": "./vendor/three.module.min.js", "three/addons/": "./vendor/addons/" } }</script>
+<style>
+  :root { --ink: #152033; --giallo: #FFC93C; --rosso: #E0473C; --verde: #2E9B55; --blu: #3FA9F5; --viola: #7B4FD6; }
+  html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: #8EBFD2; font-family: 'Nunito', sans-serif; }
+  #mappa { position: absolute; inset: 0; width: 1080px; height: 1920px; display: block; }
+  #velo { position: absolute; inset: 0; background: #fff; opacity: 0; pointer-events: none; }
+  .forte { color: #fff; font-weight: 900; -webkit-text-stroke: 16px var(--ink); paint-order: stroke fill; text-transform: uppercase; letter-spacing: 1px; }
+  .forte .g, .g { color: var(--giallo); }
+  #sott { position: absolute; left: 40px; right: 40px; top: 1330px; text-align: center; font-size: 92px; line-height: 1.1; }
+  #fisso { position: absolute; left: 50%; top: 1588px; transform: translateX(-50%); white-space: nowrap; background: rgba(255, 255, 255, .94); color: var(--ink); font-size: 36px; font-weight: 900; border: 4px solid var(--ink); border-radius: 999px; padding: 6px 26px; box-shadow: 0 5px 0 rgba(21,32,51,.25); }
+  #onda { position: absolute; left: 50%; top: 60px; transform: translateX(-50%); white-space: nowrap; background: var(--verde); color: #fff; font-size: 42px; font-weight: 900; border: 5px solid var(--ink); border-radius: 999px; padding: 6px 30px; box-shadow: 0 6px 0 rgba(21,32,51,.3); }
+  #titolo { position: absolute; left: 20px; right: 20px; top: 170px; text-align: center; opacity: 0; transform-origin: 50% 0; }
+  #titolo .t1 { font-size: 150px; -webkit-text-stroke-width: 26px; line-height: 1; }
+  #titolo .t2 { font-size: 80px; -webkit-text-stroke-width: 15px; margin-top: 6px; }
+  .stamp { position: absolute; left: 0; right: 0; text-align: center; opacity: 0; line-height: 1.04; }
+  .proj > div { position: absolute; left: 0; top: 0; opacity: 0; transform-origin: 50% 100%; }
+  #pins > div { font-size: 50px; margin: -30px 0 0 -25px; }
+  #bolle > div { position: absolute; opacity: 0; display: flex; align-items: center; gap: 14px; background: #fff; border: 6px solid var(--ink); border-radius: 30px; padding: 10px 24px; font-size: 48px; font-weight: 900; color: var(--ink); box-shadow: 0 8px 0 rgba(21,32,51,.25); white-space: nowrap; }
+  #bolle > div.ok { background: #D8F5DF; border-color: var(--verde); }
+  #ncomm { position: absolute; left: 0; right: 0; top: 520px; text-align: center; opacity: 0; }
+  #ncomm span { display: inline-block; font-size: 52px; font-weight: 900; color: var(--ink); background: #fff; border: 6px solid var(--ink); border-radius: 999px; padding: 6px 34px; box-shadow: 0 8px 0 rgba(21,32,51,.25); }
+  #carta { position: absolute; left: 90px; right: 90px; top: 330px; opacity: 0; background: #fff; border: 9px solid var(--ink); border-radius: 40px; box-shadow: 0 16px 0 rgba(21,32,51,.3); overflow: hidden; text-align: center; }
+  #carta .h { background: var(--viola); color: #fff; font-size: 52px; font-weight: 900; padding: 12px 0; border-bottom: 7px solid var(--ink); letter-spacing: 3px; }
+  #carta .x { font-size: 104px; font-weight: 900; color: var(--ink); line-height: 1.1; padding: 34px 20px 40px; }
+  #carta.rivelata .h { background: var(--verde); }
+  #indizi { position: absolute; left: 0; right: 0; top: 330px; text-align: center; }
+  #indizi > div { margin: 0 auto 20px; width: max-content; opacity: 0; background: #fff; border: 6px solid var(--ink); border-radius: 999px; padding: 6px 34px; white-space: nowrap; font-size: 56px; font-weight: 900; color: var(--ink); box-shadow: 0 8px 0 rgba(21,32,51,.3); }
+  #etichetta { position: absolute; left: 0; top: 0; opacity: 0; transform-origin: 50% 100%; }
+  #etichetta .box { transform: translate(-50%, -100%); background: #fff; border: 7px solid var(--ink); border-radius: 28px; padding: 10px 30px 12px; text-align: center; box-shadow: 0 10px 0 rgba(21,32,51,.3); white-space: nowrap; }
+  #etichetta .box b { display: block; font-size: 54px; font-weight: 900; color: var(--ink); }
+  #etichetta .box small { display: block; font-size: 32px; font-weight: 900; color: #C79A00; letter-spacing: 3px; }
+  #etichetta .box::after { content: ''; position: absolute; left: 50%; bottom: -30px; margin-left: -18px; border: 18px solid transparent; border-top-color: var(--ink); }
+  #luna { position: absolute; right: 50px; top: 480px; font-size: 140px; opacity: 0; }
+  .conta { position: absolute; left: 0; right: 0; text-align: center; opacity: 0; }
+  .conta span { display: inline-block; background: #fff; border: 8px solid var(--ink); border-radius: 36px; padding: 6px 40px; font-size: 96px; font-weight: 900; color: var(--ink); box-shadow: 0 12px 0 rgba(21,32,51,.3); font-variant-numeric: tabular-nums; }
+  .conta small { font-size: 50px; }
+  .lista { position: absolute; left: 60px; right: 60px; opacity: 0; background: rgba(255,255,255,.96); border: 7px solid var(--ink); border-radius: 30px; box-shadow: 0 12px 0 rgba(21,32,51,.3); overflow: hidden; }
+  .lista .hd { position: absolute; left: 0; right: 0; top: 0; height: 74px; line-height: 74px; text-align: center; background: var(--giallo); border-bottom: 6px solid var(--ink); font-size: 42px; font-weight: 900; color: var(--ink); }
+  .lista .n { position: absolute; left: 0; width: 96px; text-align: center; font-weight: 900; color: #5B6475; }
+  .lista .row { position: absolute; left: 92px; right: 14px; border-radius: 18px; display: flex; align-items: center; padding: 0 22px; font-weight: 900; color: var(--ink); background: #EEF1F6; box-sizing: border-box; }
+  .lista .row span { flex: 1; white-space: nowrap; }
+  .lista .row i { font-style: normal; font-variant-numeric: tabular-nums; }
+  .lista .row.su { background: var(--verde); color: #fff; border: 5px solid var(--ink); }
+  #corsa { top: 330px; height: 362px; }
+  #corsa .n, #corsa .row { height: 84px; line-height: 84px; font-size: 48px; }
+  #regioni { top: 300px; height: 640px; }
+  #regioni .n { height: 68px; line-height: 68px; font-size: 38px; }
+  #regioni .row { height: 58px; font-size: 40px; }
+  #derby { position: absolute; left: 70px; right: 70px; top: 480px; opacity: 0; border: 8px solid var(--ink); border-radius: 34px; overflow: hidden; box-shadow: 0 14px 0 rgba(21,32,51,.3); background: #fff; }
+  #derby .h { text-align: center; font-size: 42px; font-weight: 900; color: var(--ink); padding: 8px 0; background: var(--giallo); border-bottom: 6px solid var(--ink); }
+  #derby .sq { display: flex; }
+  #derby .sq > div { flex: 1; text-align: center; padding: 14px 0 18px; color: #fff; }
+  #derby .sq b { display: block; font-size: 50px; font-weight: 900; }
+  #derby .sq .v { display: block; font-size: 130px; font-weight: 900; line-height: 1; font-variant-numeric: tabular-nums; }
+  #derby .pa { background: #D6447E; border-right: 6px solid var(--ink); }
+  #derby .ct { background: #2253B5; }
+  #comm { position: absolute; left: 60px; right: 60px; top: 820px; background: #fff; border: 6px solid var(--ink); border-radius: 36px; padding: 22px 28px; box-shadow: 0 10px 0 rgba(21,32,51,.25); opacity: 0; display: flex; align-items: center; gap: 20px; box-sizing: border-box; }
+  #comm .av { width: 96px; height: 96px; border-radius: 50%; border: 5px solid var(--ink); background: var(--blu); flex: none; display: flex; align-items: center; justify-content: center; font-size: 52px; }
+  #comm .tx { flex: 1; font-size: 54px; font-weight: 900; color: var(--ink); line-height: 1.2; }
+  #comm .tx small { display: block; font-size: 30px; color: #5B6475; }
+  #comm .cur { display: inline-block; width: 5px; height: 50px; background: var(--ink); vertical-align: -8px; margin-left: 4px; }
+  #like { position: absolute; left: 0; right: 0; top: 240px; text-align: center; opacity: 0; }
+  #like .cuore { display: inline-flex; width: 260px; height: 260px; border-radius: 50%; background: #fff; border: 10px solid var(--ink); align-items: center; justify-content: center; font-size: 150px; -webkit-text-stroke: 0; box-shadow: 0 14px 0 rgba(21,32,51,.3); }
+  #like .t { font-size: 84px; -webkit-text-stroke-width: 16px; margin-top: 20px; }
+  #tocco { position: absolute; width: 130px; height: 130px; margin: -65px 0 0 -65px; border-radius: 50%; background: rgba(255,255,255,.55); border: 6px solid #fff; opacity: 0; pointer-events: none; }
+  #cuori i, #coriandoli i { position: absolute; left: 0; top: 0; font-style: normal; font-size: 90px; opacity: 0; }
+  #coriandoli i { font-size: 70px; }
+</style>
+</head>
+<body>
+<canvas id="mappa"></canvas>
+<div id="velo"></div>
+<div id="pins" class="proj"></div>
+<div id="etichetta"><div class="box"><b></b><small></small></div></div>
+<div id="onda">✅ LA SOLUZIONE</div>
+<div id="titolo" class="forte"><div class="t1 g"></div><div class="t2"></div></div>
+<div id="ncomm"><span></span></div>
+<div id="bolle"></div>
+<div id="carta"><div class="h"></div><div class="x"></div></div>
+<div id="indizi"></div>
+<div id="luna">🌙</div>
+<div id="corsa" class="lista"></div>
+<div id="regioni" class="lista"></div>
+<div id="cpunti" class="conta" style="top:470px"><span></span></div>
+<div id="derby"><div class="h">🌋 DERBY DI SICILIA</div><div class="sq"><div class="pa"><b>PALERMO</b><span class="v">0</span></div><div class="ct"><b>CATANIA</b><span class="v">0</span></div></div></div>
+<div id="c306" class="conta" style="top:420px"><span></span></div>
+<div id="c23" class="conta" style="top:600px"><span></span></div>
+<div id="stampi"></div>
+<div id="comm"><div class="av">😎</div><div class="tx"><small>@tu</small><span class="txt"></span><span class="cur"></span></div></div>
+<div id="like" class="forte"><div class="cuore">🤍</div><div class="t">METTI <span class="g">LIKE</span></div></div>
+<div id="cuori"></div>
+<div id="coriandoli"></div>
+<div id="tocco"></div>
+<div id="sott" class="forte"></div>
+<div id="fisso">💬 L'avevi indovinata? Scrivilo nei commenti</div>
+<script type="module" src="video/soluzione.js"></script>
+</body>
+</html>

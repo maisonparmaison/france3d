@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<base href="../">
+<title>Registra reel spoglio · Italia Casa per Casa</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900&display=block" rel="stylesheet">
+<script type="importmap">{ "imports": { "three": "./vendor/three.module.min.js", "three/addons/": "./vendor/addons/" } }</script>
+<style>
+  :root { --ink: #152033; --giallo: #FFC93C; --rosso: #E0473C; --verde: #2E9B55; --blu: #3FA9F5; --oro: #B8860B; }
+  html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: #8EBFD2; font-family: 'Nunito', sans-serif; }
+  #mappa { position: absolute; inset: 0; width: 1080px; height: 1920px; display: block; }
+  #buio { position: absolute; inset: 0; background: radial-gradient(circle at 50% 40%, rgba(10,14,30,.35), rgba(10,14,30,.85)); opacity: 0; pointer-events: none; }
+  #velo { position: absolute; inset: 0; background: #fff; opacity: 0; pointer-events: none; }
+  .forte { color: #fff; font-weight: 900; -webkit-text-stroke: 16px var(--ink); paint-order: stroke fill; text-transform: uppercase; letter-spacing: 1px; }
+  .forte .g, .g { color: var(--giallo); }
+  #sott { position: absolute; left: 40px; right: 40px; top: 1330px; text-align: center; font-size: 92px; line-height: 1.1; }
+  #fisso { position: absolute; left: 50%; top: 1588px; transform: translateX(-50%); white-space: nowrap; background: rgba(255, 255, 255, .94); color: var(--ink); font-size: 36px; font-weight: 900; border: 4px solid var(--ink); border-radius: 999px; padding: 6px 26px; box-shadow: 0 5px 0 rgba(21,32,51,.25); }
+  #onda { position: absolute; left: 50%; top: 60px; transform: translateX(-50%); white-space: nowrap; background: var(--rosso); color: #fff; font-size: 42px; font-weight: 900; border: 5px solid var(--ink); border-radius: 999px; padding: 6px 30px; box-shadow: 0 6px 0 rgba(21,32,51,.3); }
+  #onda i { font-style: normal; display: inline-block; width: 22px; height: 22px; border-radius: 50%; background: #fff; margin-right: 12px; vertical-align: 3px; }
+  #titolo { position: absolute; left: 20px; right: 20px; top: 170px; text-align: center; opacity: 0; transform-origin: 50% 0; }
+  #titolo .t1 { font-size: 120px; -webkit-text-stroke-width: 22px; line-height: 1.02; }
+  #titolo .t2 { font-size: 72px; -webkit-text-stroke-width: 14px; margin-top: 10px; }
+  .stamp { position: absolute; left: 0; right: 0; text-align: center; opacity: 0; line-height: 1.04; }
+  /* urna */
+  #urna { position: absolute; left: 0; right: 0; top: 560px; height: 360px; opacity: 0; }
+  #urna .box { position: absolute; left: 50%; top: 120px; width: 320px; height: 230px; margin-left: -160px; background: #fff; border: 9px solid var(--ink); border-radius: 26px; box-shadow: 0 14px 0 rgba(21,32,51,.3); display: flex; align-items: center; justify-content: center; font-size: 46px; font-weight: 900; color: var(--ink); letter-spacing: 4px; box-sizing: border-box; }
+  #urna .box::before { content: ''; position: absolute; top: -9px; left: 60px; right: 60px; height: 22px; background: var(--ink); border-radius: 0 0 10px 10px; }
+  #urna i { position: absolute; left: 50%; top: 0; font-style: normal; font-size: 80px; opacity: 0; }
+  /* classifica */
+  #classifica { position: absolute; left: 40px; right: 40px; top: 170px; opacity: 0; background: rgba(255,255,255,.95); border: 8px solid var(--ink); border-radius: 34px; box-shadow: 0 14px 0 rgba(21,32,51,.3); overflow: hidden; }
+  #classifica .head { background: var(--ink); color: #fff; font-size: 44px; font-weight: 900; text-align: center; padding: 8px 0 10px; letter-spacing: 3px; }
+  .riga { display: flex; align-items: center; gap: 16px; padding: 12px 18px; border-top: 4px solid #E6E9EF; height: 108px; box-sizing: border-box; position: relative; }
+  .riga .pos { width: 86px; height: 86px; border-radius: 50%; border: 5px solid var(--ink); background: #CBD2DE; flex: none; display: flex; align-items: center; justify-content: center; font-size: 42px; font-weight: 900; color: var(--ink); box-sizing: border-box; }
+  .riga .info { flex: 1; min-width: 0; }
+  .riga .nm { font-size: 40px; font-weight: 900; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; line-height: 1.1; }
+  .riga .nm small { font-size: 28px; color: #5B6475; margin-left: 8px; }
+  .riga .barra { height: 26px; background: #E6E9EF; border-radius: 99px; margin-top: 8px; overflow: hidden; border: 3px solid var(--ink); }
+  .riga .barra b { display: block; height: 100%; width: 0; border-radius: 99px; }
+  .riga .pt { width: 200px; text-align: right; font-size: 52px; font-weight: 900; color: var(--ink); font-variant-numeric: tabular-nums; flex: none; }
+  .riga.on { background: #FFF6D8; }
+  .riga.re { background: linear-gradient(90deg, #FFE38A, #FFF6D8); }
+  .riga.re .pos { background: var(--giallo); }
+  /* cartão do presidente */
+  #poster { position: absolute; left: 170px; top: 170px; width: 740px; opacity: 0; transform-origin: 50% 0; }
+  .man { border: 9px solid var(--ink); border-radius: 18px; box-shadow: 0 16px 0 rgba(21,32,51,.3); overflow: hidden; text-align: center; color: #fff; background: var(--oro); position: relative; }
+  .man .vota { background: #fff; color: var(--ink); font-size: 44px; font-weight: 900; letter-spacing: 5px; padding: 6px 0; border-bottom: 7px solid var(--ink); }
+  .man .em { font-size: 140px; line-height: 1.15; margin-top: 6px; }
+  .man .nome { font-size: 62px; font-weight: 900; -webkit-text-stroke: 11px var(--ink); paint-order: stroke fill; line-height: 1.05; padding: 0 10px; }
+  .man .citta { font-size: 38px; font-weight: 900; color: var(--ink); background: rgba(255,255,255,.9); display: inline-block; border-radius: 999px; padding: 2px 22px; margin: 10px 0; }
+  .man .pts { background: var(--ink); color: var(--giallo); font-size: 92px; font-weight: 900; padding: 6px 0 10px; font-variant-numeric: tabular-nums; }
+  .man .pts small { font-size: 40px; color: #fff; }
+  #timbro { position: absolute; right: -40px; top: 110px; font-size: 52px; font-weight: 900; color: var(--verde); border: 9px solid var(--verde); border-radius: 18px; padding: 2px 22px; background: rgba(255,255,255,.92); opacity: 0; letter-spacing: 3px; }
+  /* duelos */
+  .duello { position: absolute; left: 50px; right: 50px; top: 330px; opacity: 0; }
+  .duello .lati { display: flex; border: 7px solid var(--ink); border-radius: 40px; overflow: hidden; box-shadow: 0 12px 0 rgba(21,32,51,.3); }
+  .duello .lato { flex: 1; text-align: center; padding: 18px 0 14px; color: #fff; }
+  .duello small { display: block; font-size: 42px; font-weight: 900; -webkit-text-stroke: 8px var(--ink); paint-order: stroke fill; text-transform: uppercase; white-space: nowrap; }
+  .duello .n { display: block; font-size: 120px; font-weight: 900; line-height: 1; font-variant-numeric: tabular-nums; -webkit-text-stroke: 14px var(--ink); paint-order: stroke fill; }
+  .duello .vs { position: absolute; left: 50%; top: 70px; width: 120px; height: 120px; margin-left: -60px; border-radius: 50%; background: var(--giallo); border: 7px solid var(--ink); box-sizing: border-box; display: flex; align-items: center; justify-content: center; font-size: 56px; }
+  .duello .re { position: absolute; top: -96px; font-size: 100px; opacity: 0; }
+  .duello .su { position: absolute; top: 250px; font-size: 54px; font-weight: 900; color: #fff; background: var(--verde); border: 6px solid var(--ink); border-radius: 999px; padding: 2px 24px; opacity: 0; box-shadow: 0 8px 0 rgba(21,32,51,.25); -webkit-text-stroke: 7px var(--ink); paint-order: stroke fill; }
+  #pres2 .a { background: var(--oro); } #pres2 .b { background: #C0392B; }
+  #derby .a { background: var(--blu); } #derby .b { background: #8E1F2F; }
+  #nuovo .a { background: #E8A33A; } #nuovo .b { background: #2E7D6B; }
+  #reset { position: absolute; left: 0; right: 0; top: 480px; text-align: center; opacity: 0; }
+  #reset span { display: inline-block; background: #fff; border: 8px solid var(--ink); border-radius: 40px; padding: 10px 44px; font-size: 130px; font-weight: 900; color: var(--ink); box-shadow: 0 12px 0 rgba(21,32,51,.3); font-variant-numeric: tabular-nums; min-width: 380px; }
+  #like { position: absolute; left: 0; right: 0; top: 260px; text-align: center; opacity: 0; }
+  #like .cuore { display: inline-flex; width: 280px; height: 280px; border-radius: 50%; background: #fff; border: 10px solid var(--ink); align-items: center; justify-content: center; font-size: 160px; -webkit-text-stroke: 0; box-shadow: 0 14px 0 rgba(21,32,51,.3); }
+  #like .t { font-size: 84px; -webkit-text-stroke-width: 16px; margin-top: 24px; }
+  #comm { position: absolute; left: 60px; right: 60px; top: 820px; background: #fff; border: 6px solid var(--ink); border-radius: 36px; padding: 22px 28px; box-shadow: 0 10px 0 rgba(21,32,51,.25); opacity: 0; display: flex; align-items: center; gap: 20px; box-sizing: border-box; }
+  #comm .av { width: 96px; height: 96px; border-radius: 50%; border: 5px solid var(--ink); background: var(--blu); flex: none; display: flex; align-items: center; justify-content: center; font-size: 52px; }
+  #comm .tx { flex: 1; font-size: 52px; font-weight: 900; color: var(--ink); line-height: 1.2; }
+  #comm .tx small { display: block; font-size: 30px; color: #5B6475; }
+  #comm .cur { display: inline-block; width: 5px; height: 48px; background: var(--ink); vertical-align: -8px; margin-left: 4px; }
+  #tocco { position: absolute; width: 130px; height: 130px; margin: -65px 0 0 -65px; border-radius: 50%; background: rgba(255,255,255,.55); border: 6px solid #fff; opacity: 0; pointer-events: none; }
+  #cuori i, #coriandoli i { position: absolute; left: 0; top: 0; font-style: normal; opacity: 0; }
+  #cuori i { font-size: 90px; }
+  #coriandoli i { width: 22px; height: 34px; border-radius: 4px; }
+</style>
+</head>
+<body>
+<canvas id="mappa"></canvas>
+<div id="buio"></div>
+<div id="velo"></div>
+<div id="onda"><i></i><span>SPOGLIO IN DIRETTA</span></div>
+<div id="titolo" class="forte"><div class="t1"></div><div class="t2 g"></div></div>
+<div id="urna"><div class="box">VOTI</div></div>
+<div id="classifica"><div class="head">📊 LO SPOGLIO</div></div>
+<div id="poster"><div class="man"><div class="vota">👑 PRESIDENTE</div><div class="em">👑</div><div class="nome"></div><div class="citta"></div><div class="pts"></div></div><div id="timbro">RIELETTO ✅</div></div>
+<div id="pres2" class="duello"><div class="lati"><div class="lato a"><small></small><b class="n"></b></div><div class="lato b"><small></small><b class="n"></b></div></div><div class="vs">⚔️</div><div class="su" style="left:40px">+2.600 🚀</div><div class="su" style="right:40px">+2.600 🚀</div></div>
+<div id="derby" class="duello"><div class="lati"><div class="lato a"><small></small><b class="n"></b></div><div class="lato b"><small></small><b class="n"></b></div></div><div class="vs">⚔️</div><div class="re" style="left:170px">🏆</div></div>
+<div id="nuovo" class="duello"><div class="lati"><div class="lato a"><small></small><b class="n"></b></div><div class="lato b"><small></small><b class="n"></b></div></div><div class="vs">🆕</div></div>
+<div id="reset"><span></span></div>
+<div id="stampi"></div>
+<div id="like" class="forte"><div class="cuore">🤍</div><div class="t">METTI <span class="g">LIKE</span></div></div>
+<div id="cuori"></div>
+<div id="coriandoli"></div>
+<div id="comm"><div class="av">😎</div><div class="tx"><small>@tu</small><span class="txt"></span><span class="cur"></span></div></div>
+<div id="tocco"></div>
+<div id="sott" class="forte"></div>
+<div id="fisso"></div>
+<script type="module" src="video/spoglio.js"></script>
+</body>
+</html>

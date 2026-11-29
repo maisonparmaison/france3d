@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="it"><head><meta charset="utf-8">
+<!-- Materiais do produto Hotmart "Sponsor Natale" (só local; sito/video não vai para o site): ?natale=1&modo=capa | ?natale=1&modo=pdf -->
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900&display=swap" rel="stylesheet">
+<script type="importmap">{ "imports": { "three": "../vendor/three.module.min.js", "three/addons/": "../vendor/addons/" } }</script>
+<style>
+  :root { --ink: #152033; --gold: #FFC93C; --red: #C8102E; --green: #1F6B3A; }
+  * { box-sizing: border-box; } body { margin: 0; font-family: 'Nunito', sans-serif; color: var(--ink); }
+  .capa { width: 600px; height: 600px; position: relative; overflow: hidden; background: radial-gradient(circle at 50% 38%, #2F8A4E, #0F3D22 70%); color: #fff; text-align: center; }
+  .neve i { position: absolute; width: 6px; height: 6px; border-radius: 50%; background: #fff; opacity: .8; }
+  .capa h1 { position: absolute; top: 26px; left: 0; right: 0; margin: 0; font-size: 50px; font-weight: 900; line-height: 1; text-shadow: 0 4px 0 rgba(0,0,0,.25); }
+  .capa h1 b { color: var(--gold); }
+  .capa .sub { position: absolute; top: 112px; left: 0; right: 0; font-size: 21px; font-weight: 800; opacity: .95; }
+  .capa canvas { position: absolute; left: 50px; top: 140px; width: 500px; height: 330px; }
+  .pills { position: absolute; bottom: 74px; left: 0; right: 0; display: flex; justify-content: center; gap: 8px; }
+  .pills span { background: #fff; color: var(--ink); border: 3px solid var(--ink); border-radius: 99px; padding: 6px 12px; font-weight: 900; font-size: 17px; box-shadow: 0 3px 0 rgba(0,0,0,.25); }
+  .marca { position: absolute; bottom: 22px; left: 0; right: 0; font-size: 20px; font-weight: 900; }
+  .marca b { color: var(--gold); }
+  /* PDF A4 */
+  .pag { width: 210mm; height: 296mm; overflow: hidden; padding: 14mm 16mm 12mm; position: relative; page-break-after: always; background: #FFFDF7; }
+  .pag h1 { font-size: 30px; margin: 0 0 4px; } .pag h2 { font-size: 20px; margin: 18px 0 6px; } .pag p, .pag li { font-size: 14px; font-weight: 700; line-height: 1.45; }
+  .testa { background: linear-gradient(90deg, var(--green), #2F8A4E); color: #fff; border-radius: 18px; padding: 16px 20px; margin-bottom: 14px; }
+  .testa small { font-size: 14px; opacity: .9; font-weight: 800; }
+  .box { border: 3px solid var(--ink); border-radius: 16px; padding: 10px 14px; margin: 10px 0; background: #fff; }
+  .box h3 { margin: 0 0 4px; font-size: 17px; } .prezzo { float: right; background: var(--gold); border: 2px solid var(--ink); border-radius: 99px; padding: 1px 10px; font-weight: 900; font-size: 14px; }
+  .chip { display: inline-block; background: #fff; border: 3px solid var(--ink); border-radius: 99px; padding: 6px 14px; font-weight: 800; font-size: 14px; box-shadow: 0 3px 0 rgba(21,32,51,.25); margin: 4px 0; }
+  .chip b { color: #E0473C; }
+  .riga { display: flex; align-items: center; gap: 10px; background: linear-gradient(90deg, #FFF1F1, #F1FFF4); border: 2px solid #E5E7EB; border-radius: 12px; padding: 8px 10px; max-width: 420px; }
+  .riga .logo { width: 34px; height: 34px; border-radius: 8px; border: 2px solid var(--ink); display: grid; place-items: center; background: #fff; }
+  .riga b { flex: 1; font-size: 14px; } .riga .oggi { background: #E0473C; color: #fff; border-radius: 99px; padding: 2px 8px; font-size: 11px; font-weight: 900; }
+  .pdf canvas { width: 100%; height: auto; border-radius: 16px; border: 3px solid var(--ink); background: #CFE6FF; }
+  .piede { position: absolute; bottom: 10mm; left: 16mm; right: 16mm; font-size: 11px; color: #6B7280; font-weight: 700; }
+  @page { size: A4; margin: 0; }
+</style></head>
+<body>
+<div id="capa" class="capa" hidden>
+  <div class="neve"></div>
+  <h1>Natale <b>sulla mappa</b></h1>
+  <div class="sub">Il tuo negozio in festa su Italia Casa per Casa</div>
+  <canvas id="c1" width="1000" height="660"></canvas>
+  <div class="pills"><span>🎄 Negozio di Natale</span><span>🎁 Avvento</span><span>⭐ Sponsor</span></div>
+  <div class="marca">Italia <b>Casa per Casa</b> · 28/11 – 6/1</div>
+</div>
+<div id="pdf" class="pdf" hidden>
+  <div class="pag">
+    <div class="testa"><h1>🎄 Guida · Natale sulla mappa</h1><small>Italia Casa per Casa · dal 28 novembre al 6 gennaio</small></div>
+    <p>Grazie! Con questo acquisto la tua attività partecipa al Natale sulla mappa 3D di Italia Casa per Casa: centinaia di persone ogni giorno visitano la mappa, passeggiano per le città e cercano i tesori davanti ai negozi, e migliaia vedono i nostri reel su Instagram.</p>
+    <canvas id="c2" width="1400" height="520"></canvas>
+    <h2>Cosa hai acquistato</h2>
+    <div class="box"><span class="prezzo">9,90 € + IVA</span><h3>🎄 Negozio di Natale</h3><p>Il tuo negozio si veste a festa fino al 6 gennaio: neve sul tetto, lucine colorate, ghirlanda sulla porta e alberello con la stella. In più entra nel «Mercatino di Natale», in cima alla Vetrina della mappa. Chi rinnova il negozio lo paga 7,90 € + IVA.</p></div>
+    <div class="box"><span class="prezzo">19,90 € + IVA</span><h3>🎁 Un giorno dell'Avvento</h3><p>Un giorno tutto tuo tra l'1 e il 24 dicembre: in tutta la mappa compare «Oggi l'Avvento è offerto da…» con il nome della tua attività, il tesoro davanti al tuo negozio vale il doppio dei crediti per chi passa a trovarti e ti citiamo nelle nostre storie. Il Negozio di Natale è incluso. Solo 24 giorni, uno per attività.</p></div>
+    <div class="box"><span class="prezzo">149 € + IVA</span><h3>⭐ Sponsor ufficiale del Natale</h3><p>Un solo posto in tutta Italia: «Il Natale sulla mappa è offerto da…» in tutta la mappa per tutto il periodo, citazione in tutti i reel di Natale, il tuo nome sotto l'albero in piazza a Roma.</p></div>
+    <div class="piede">Italia Casa per Casa · italiacasapercasa.com · Instagram @italiacasapercasa · privacy@italiacasapercasa.com</div>
+  </div>
+  <div class="pag">
+    <div class="testa"><h1>Come si vede sulla mappa</h1><small>Esempi con un'attività di prova</small></div>
+    <h2>La striscia in cima alla mappa</h2>
+    <div class="chip">🎁 <b>Avvento 12/12</b>: oggi è offerto da <b>Il tuo negozio</b> · Firenze · tesoro ×2</div><br>
+    <div class="chip">🎄 Il Natale sulla mappa è offerto da <b>Il tuo marchio</b></div>
+    <h2>Il Mercatino di Natale nella Vetrina</h2>
+    <div class="riga"><span class="logo">🏪</span><b>Il tuo negozio<br><small style="font-weight:700;color:#6B7280">Negozio · Firenze</small></b><span class="oggi">🎁 oggi</span></div>
+    <h2>Come si attiva</h2>
+    <ol>
+      <li>Dopo il pagamento lo attiviamo noi in giornata (di solito in poche ore) e ti avvisiamo via email.</li>
+      <li>Per l'Avvento: rispondi alla nostra email (o scrivici) con il giorno che preferisci tra l'1 e il 24 dicembre. Se è già preso, ti proponiamo il più vicino libero.</li>
+      <li>Il tuo negozio deve essere sulla mappa: se è scaduto, rinnovalo prima (30 giorni).</li>
+    </ol>
+    <h2>Domande frequenti</h2>
+    <p><b>Fino a quando dura?</b> Il Negozio di Natale e lo Sponsor fino al 6 gennaio; l'Avvento per il giorno scelto (00:00–24:00, ora italiana).</p>
+    <p><b>Posso cambiare nome o logo?</b> Sì, scrivici e lo aggiorniamo.</p>
+    <p><b>I crediti del tesoro sono soldi?</b> No: sono i crediti del gioco, servono solo dentro la mappa.</p>
+    <p><b>Aiuto o rimborso?</b> Scrivi a privacy@italiacasapercasa.com o in DM a @italiacasapercasa. Il pagamento e l'eventuale rimborso passano da Hotmart, secondo la sua garanzia; in caso di rimborso il pacchetto viene tolto dalla mappa.</p>
+    <div class="piede">I negozi sulla mappa sono simbolici e non indicano l'indirizzo reale dell'attività. Pubblicità.</div>
+  </div>
+</div>
+<script type="module">
+  import * as THREE from 'three';
+  import { creaNegozio3D } from '../js/negozio3d.js';
+  const modo = new URLSearchParams(location.search).get('modo') ?? 'capa';
+  document.getElementById(modo).hidden = false;
+  if (modo === 'capa') { const n = document.querySelector('.neve'); for (let k = 0; k < 70; k++) { const i = document.createElement('i'); i.style.left = Math.random() * 600 + 'px'; i.style.top = Math.random() * 600 + 'px'; i.style.transform = `scale(${0.4 + Math.random()})`; n.appendChild(i); } }
+  const cv = document.getElementById(modo === 'capa' ? 'c1' : 'c2');
+  const r = new THREE.WebGLRenderer({ canvas: cv, antialias: true, alpha: modo === 'capa', preserveDrawingBuffer: true });
+  if (modo !== 'capa') r.setClearColor('#CFE6FF');
+  const s = new THREE.Scene(); s.add(new THREE.HemisphereLight(0xffffff, 0xb9c7a8, 2.3)); const l = new THREE.DirectionalLight(0xfff1dc, 2); l.position.set(-0.6, 1, 0.9); s.add(l);
+  const chao = new THREE.Mesh(new THREE.CircleGeometry(0.9, 40), new THREE.MeshLambertMaterial({ color: '#FFFFFF' })); chao.rotation.x = -Math.PI / 2; s.add(chao);
+  const cam = new THREE.PerspectiveCamera(30, cv.width / cv.height, 0.01, 50); cam.position.set(0.55, 0.75, 2.2); cam.lookAt(0.03, 0.33, 0);
+  const cm = { nome: 'Il tuo negozio', colore: '#C8102E', natale: true, stile: { tenda: 'righe', coloreRighe: '#FFFFFF' } };
+  const o = creaNegozio3D(cm, { aoMudar: () => { r.render(s, cam); window.pronto = true; } }); s.add(o);
+  r.render(s, cam);
+</script>
+</body></html>

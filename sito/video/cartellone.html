@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<base href="../">
+<title>Registra reel cartellone · Italia Casa per Casa</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900&display=block" rel="stylesheet">
+<script type="importmap">{ "imports": { "three": "./vendor/three.module.min.js", "three/addons/": "./vendor/addons/" } }</script>
+<style>
+  :root { --ink: #152033; --inchiostro: #152033; --giallo: #FFC93C; --rosso: #E0473C; --verde: #2E9B55; --blu: #3FA9F5; --grigio: #5B6475; }
+  html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: #8EBFD2; font-family: 'Nunito', sans-serif; }
+  #mappa { position: absolute; inset: 0; width: 1080px; height: 1920px; display: block; }
+  #velo { position: absolute; inset: 0; background: #fff; opacity: 0; pointer-events: none; z-index: 8; }
+  .forte { color: #fff; font-weight: 900; -webkit-text-stroke: 16px var(--ink); paint-order: stroke fill; text-transform: uppercase; letter-spacing: 1px; }
+  .forte .g, .g { color: var(--giallo); }
+  #sott { position: absolute; left: 40px; right: 40px; top: 1330px; text-align: center; font-size: 92px; line-height: 1.1; z-index: 6; }
+  #fisso { position: absolute; left: 50%; top: 1588px; transform: translateX(-50%); white-space: nowrap; background: rgba(255, 255, 255, .94); color: var(--ink); font-size: 36px; font-weight: 900; border: 4px solid var(--ink); border-radius: 999px; padding: 6px 26px; box-shadow: 0 5px 0 rgba(21,32,51,.25); z-index: 6; }
+  .stamp { position: absolute; left: 0; right: 0; text-align: center; opacity: 0; line-height: 1.04; z-index: 5; }
+  .el { position: absolute; opacity: 0; z-index: 4; }
+  #tags .tg { position: absolute; transform: translate(-50%, -100%); background: #FFE3D6; border: 7px solid var(--ink); border-radius: 999px; padding: 8px 30px; font-size: 54px; font-weight: 900; color: var(--ink); white-space: nowrap; box-shadow: 0 8px 0 rgba(21,32,51,.3); z-index: 3; text-align: center; line-height: 1.05; }
+  #tags .tg small { display: block; font-size: 34px; color: var(--grigio); }
+  /* minimapa de verdade (js/minimappa.js) em tamanho de vídeo */
+  #psbox { position: absolute; inset: 0; pointer-events: none; z-index: 4; }
+  #psbox .ps-mini { position: absolute; right: 50px; top: 190px; width: 330px; height: 330px; padding: 0; border-radius: 50%; border: 10px solid var(--ink); background: #A9D18E; overflow: hidden; box-shadow: 0 10px 0 rgba(21,32,51,.3); opacity: 0; }
+  #psbox .ps-mini canvas { display: block; width: 100%; height: 100%; }
+  #psbox .ps-mini-n { position: absolute; left: 50%; top: 50%; width: 40px; height: 40px; margin: -24px 0 0 -24px; border-radius: 50%; background: var(--rosso); color: #fff; font: 900 24px/40px 'Nunito', sans-serif; text-align: center; border: 4px solid var(--ink); }
+  #psbox .ps-mappa { display: none; }
+  #bussola { left: 0; right: 0; margin: 0 auto; width: fit-content; top: 560px; white-space: nowrap; background: #FFF6D6; border: 7px solid var(--ink); border-radius: 999px; padding: 10px 34px 10px 14px; font-size: 50px; font-weight: 900; color: var(--ink); box-shadow: 0 8px 0 rgba(21,32,51,.25); display: flex; align-items: center; gap: 16px; }
+  #bussola i { display: inline-flex; width: 74px; height: 74px; border-radius: 50%; background: var(--giallo); border: 5px solid var(--ink); align-items: center; justify-content: center; font-style: normal; font-size: 44px; }
+  #mezzi { left: 0; right: 0; top: 330px; display: flex; justify-content: center; gap: 26px; }
+  #mezzi b { width: 150px; height: 150px; border-radius: 50%; background: #fff; border: 8px solid var(--ink); display: flex; align-items: center; justify-content: center; font-size: 86px; box-shadow: 0 10px 0 rgba(21,32,51,.3); opacity: .35; transition: none; }
+  #mezzi b.on { background: var(--giallo); opacity: 1; }
+  #card { left: 70px; right: 70px; top: 880px; background: #fff; border: 9px solid var(--ink); border-radius: 44px; padding: 26px 30px 30px; box-shadow: 0 16px 0 rgba(21,32,51,.3); text-align: center; }
+  #card .h { font-size: 58px; font-weight: 900; color: var(--ink); line-height: 1.1; }
+  #card .u { display: inline-block; margin-top: 18px; background: var(--giallo); border: 7px solid var(--ink); border-radius: 999px; padding: 10px 34px; font-size: 62px; font-weight: 900; color: var(--ink); }
+  #contatti { left: 80px; right: 80px; top: 300px; background: #fff; border: 8px solid var(--ink); border-radius: 36px; box-shadow: 0 14px 0 rgba(21,32,51,.3); padding: 20px 26px; }
+  #contatti .h { font-size: 44px; font-weight: 900; color: var(--grigio); margin-bottom: 10px; text-align: center; }
+  #contatti .r { display: flex; align-items: center; gap: 22px; padding: 12px 0; opacity: 0; }
+  #contatti .r b { width: 120px; height: 120px; border-radius: 50%; border: 6px solid var(--ink); display: flex; align-items: center; justify-content: center; font-size: 70px; flex: none; }
+  #contatti .r span { font-size: 46px; font-weight: 900; color: var(--ink); flex: 1; line-height: 1.15; } #contatti .r span small { display: block; font-size: 32px; color: var(--grigio); }
+  #contatti .r em { font-style: normal; font-size: 40px; font-weight: 900; color: #fff; background: var(--blu); border: 5px solid var(--ink); border-radius: 999px; padding: 4px 22px; }
+  #aereo { left: 0; top: 0; font-size: 150px; z-index: 5; }
+  #tocco { position: absolute; width: 130px; height: 130px; margin: -65px 0 0 -65px; border-radius: 50%; background: rgba(255,255,255,.55); border: 6px solid #fff; opacity: 0; pointer-events: none; z-index: 9; }
+</style>
+</head>
+<body>
+<canvas id="mappa"></canvas>
+<div id="tags"></div>
+<div id="psbox"></div>
+<div id="bussola" class="el"><i>⬆</i><span></span></div>
+<div id="mezzi" class="el"><b>🚶</b><b>🚲</b><b>🛵</b></div>
+<div id="card" class="el"><div class="h">📣 Il tuo cartellone qui</div><div class="u">italiacasapercasa.com</div></div>
+<div id="contatti" class="el"><div class="h">📤 Invia a…</div>
+  <div class="r"><b style="background:#FFE3D6">🍕</b><span>Marco<small>ha una pizzeria</small></span><em>INVIA</em></div>
+  <div class="r"><b style="background:#E7E0FF">💇</b><span>Sara<small>ha un salone</small></span><em>INVIA</em></div></div>
+<div id="aereo" class="el">✈️</div>
+<div id="velo"></div>
+<div id="stampi"></div>
+<div id="tocco"></div>
+<div id="sott" class="forte"></div>
+<div id="fisso">🏪 Il tuo negozio sulla mappa · link in bio</div>
+<script type="module" src="video/cartellone.js"></script>
+</body>
+</html>

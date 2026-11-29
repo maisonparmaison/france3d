@@ -1,0 +1,310 @@
+@@ DE
+const num = v => Number(v).toLocaleString('it-IT');
+const eur = cent =>`€${(cent / 100).toFixed(2).replace('.', ',')}`;
+@@ PARA
+const num = v => Number(v).toLocaleString('fr-FR').replace(/ /g, ' ');
+const eur = cent => `${(cent / 100).toFixed(2).replace('.', ',')} €`;
+@@ FIM
+@@ DE
+const dataCurta = ms => new Date(ms).toLocaleDateString('it-IT', { day: 'numeric', month: 'short', timeZone: 'Europe/Paris' });
+
+// cores das camisas (só as cores: nome e escudo dos clubes são marcas registradas)
+export const SQUADRE = [
+  { id: 'bianconero', nome: 'Bianconero', muro: '#F4F4F2', tetto: '#1C1C1C' },
+  { id: 'nerazzurro', nome: 'Nerazzurro', muro: '#1F5BB8', tetto: '#151515' },
+  { id: 'rossonero', nome: 'Rossonero', muro: '#D3252B', tetto: '#151515' },
+  { id: 'azzurro', nome: 'Azzurro', muro: '#5BB8EC', tetto: '#F6F6F6' },
+  { id: 'giallorosso', nome: 'Giallorosso', muro: '#F2B33D', tetto: '#8E1F2F' },
+  { id: 'biancoceleste', nome: 'Biancoceleste', muro: '#F6F6F6', tetto: '#86C8EE' },
+  { id: 'viola', nome: 'Viola', muro: '#6B3FA0', tetto: '#F2F2F2' },
+  { id: 'granata', nome: 'Granata', muro: '#8B1E2B', tetto: '#F2F2F2' },
+  { id: 'rossoblu', nome: 'Rossoblù', muro: '#C8102E', tetto: '#0B2C6B' },
+];
+@@ PARA
+const dataCurta = ms => new Date(ms).toLocaleDateString('fr-FR', { day: 'numeric', month: 'short', timeZone: 'Europe/Paris' });
+
+// cores das camisas (só as cores: nome e escudo dos clubes são marcas registradas). Ids iguais aos da Itália (api/decora.php);
+// combinações dos clubes franceses: marine/rouge (Paris), blanc/ciel (Marseille), rouge/noir (Rennes, Nice), sang et or (Lens),
+// blanc/rouge (Monaco, Lille), vert (Saint-Étienne), violet (Toulouse), jaune/vert (Nantes), marine/blanc (Bordeaux)
+export const SQUADRE = [
+  { id: 'bianconero', nome: 'Marine et rouge', muro: '#0B2A5B', tetto: '#D3252B' },
+  { id: 'nerazzurro', nome: 'Blanc et ciel', muro: '#F6F6F6', tetto: '#2FA9E0' },
+  { id: 'rossonero', nome: 'Rouge et noir', muro: '#D3252B', tetto: '#151515' },
+  { id: 'azzurro', nome: 'Sang et or', muro: '#F2C230', tetto: '#C8102E' },
+  { id: 'giallorosso', nome: 'Rouge et blanc', muro: '#F6F6F6', tetto: '#D3252B' },
+  { id: 'biancoceleste', nome: 'Vert', muro: '#1E9B4B', tetto: '#F2F2F2' },
+  { id: 'viola', nome: 'Violet', muro: '#6B3FA0', tetto: '#F2F2F2' },
+  { id: 'granata', nome: 'Jaune et vert', muro: '#F7D417', tetto: '#1E8A3C' },
+  { id: 'rossoblu', nome: 'Marine et blanc', muro: '#123A7A', tetto: '#F2F2F2' },
+];
+@@ FIM
+@@ DE
+  { id: 'oro', em: '✨', nome: 'Casa d’oro', mia: true, regalo: true },
+  { id: 'neon', em: '🌈', nome: 'Neon', mia: true, regalo: true },
+  { id: 'corona', em: '👑', nome: 'Corona', mia: true, regalo: true },
+  { id: 'fuochi', em: '🎆', nome: 'Fuochi', mia: true, regalo: true },
+  { id: 'campione', em: '🏆', nome: 'Campione', mia: true, regalo: true },
+  { id: 'palloncini', em: '🎈', nome: 'Compleanno', mia: false, regalo: true },
+  { id: 'tricolore', em: '🇮🇹', nome: 'Tricolore', mia: true, regalo: false },
+  { id: 'cornice', em: '🖼', nome: 'Cornice @', mia: true, regalo: true },
+@@ PARA
+  { id: 'oro', em: '✨', nome: 'Maison en or', mia: true, regalo: true },
+  { id: 'neon', em: '🌈', nome: 'Néon', mia: true, regalo: true },
+  { id: 'corona', em: '👑', nome: 'Couronne', mia: true, regalo: true },
+  { id: 'fuochi', em: '🎆', nome: 'Feu d’artifice', mia: true, regalo: true },
+  { id: 'campione', em: '🏆', nome: 'Champion', mia: true, regalo: true },
+  { id: 'palloncini', em: '🎈', nome: 'Anniversaire', mia: false, regalo: true },
+  { id: 'tricolore', em: '🇫🇷', nome: 'Tricolore', mia: true, regalo: false },
+  { id: 'cornice', em: '🖼', nome: 'Cadre @', mia: true, regalo: true },
+@@ FIM
+@@ DE
+// faixa tricolor: cinta verde-branca-vermelha em volta da casa, a meia altura
+// no chão em volta da casa: três molduras rentes ao solo (verde por dentro, branca, vermelha por fora), dentro do lote
+@@ PARA
+// faixa tricolor (écharpe do maire): no chão em volta da casa, três molduras rentes ao solo
+// (azul por dentro, branca, vermelha por fora), dentro do lote
+@@ FIM
+@@ DE
+  ['#2E9B55', '#FFFFFF', '#E0473C'].forEach((cor, k) => {
+@@ PARA
+  ['#0055A4', '#FFFFFF', '#EF4135'].forEach((cor, k) => {
+@@ FIM
+@@ DE
+  pietra: lambert('#E5D3AE'), pietra2: lambert('#C9B285'), rosso: lambert('#C8483A'), verde: lambert('#2E9B55'), legno: lambert('#5A3A22') });
+@@ PARA
+  pietra: lambert('#E5D3AE'), pietra2: lambert('#C9B285'), rosso: lambert('#EF4135'), verde: lambert('#2E9B55'), legno: lambert('#5A3A22'),
+  blu: lambert('#0055A4'), ardesia: lambert('#4A5563') });
+@@ FIM
+@@ DE
+    const r = new THREE.Mesh(new THREE.ConeGeometry(0.135, 0.3, 10), M.rosso); r.position.set(x, 0.74 + 0.15, z); g.add(r);
+@@ PARA
+    const r = new THREE.Mesh(new THREE.ConeGeometry(0.135, 0.3, 10), M.ardesia); r.position.set(x, 0.74 + 0.15, z); g.add(r);   // telhado de ardósia (château da Loire)
+@@ FIM
+@@ DE
+  [M.verde, M.bianco, M.rosso].forEach((m, i) => {
+@@ PARA
+  [M.blu, M.bianco, M.rosso].forEach((m, i) => {
+@@ FIM
+@@ DE
+  if (ex.has('tricolore') || ex.has('fascia')) { const b = bandiera(['#2E9B55', '#FFFFFF', '#E0473C']);
+@@ PARA
+  if (ex.has('tricolore') || ex.has('fascia')) { const b = bandiera(['#0055A4', '#FFFFFF', '#EF4135']);
+@@ FIM
+@@ DE
+    if (cg === 'presidente') return { cls: 'et-casa vip', html: `👑 ${base}<small>PRESIDENTE DEL CONSIGLIO</small>`, y };
+    if (cg === 'sindaco') return { cls: 'et-casa vip', html: `🏛️ ${base}<small>SINDACO DI ${esc(this.D.luoghi[casa.luogo].nome).toUpperCase()}</small>`, y };
+    if (this.prop.castelloDi.has(casa.conta)) return { cls: 'et-casa vip', html: `🏰 ${base}<small>CASTELLO · ${esc(String(this.prop.castelloDi.get(casa.conta)).toUpperCase())}</small>`, y };
+    if (casa.conta === this.campioneMs) return { cls: 'et-casa vip', html: `🏆 ${base}<small>CAMPIONE DEI GIOCHI</small>`, y };
+@@ PARA
+    if (cg === 'presidente') return { cls: 'et-casa vip', html: `👑 ${base}<small>PRÉSIDENT(E) DE LA RÉPUBLIQUE</small>`, y };
+    if (cg === 'sindaco') return { cls: 'et-casa vip', html: `🏛️ ${base}<small>MAIRE DE ${esc(this.D.luoghi[casa.luogo].nome).toUpperCase()}</small>`, y };
+    if (this.prop.castelloDi.has(casa.conta)) return { cls: 'et-casa vip', html: `🏰 ${base}<small>CHÂTEAU · ${esc(String(this.prop.castelloDi.get(casa.conta)).toUpperCase())}</small>`, y };
+    if (casa.conta === this.campioneMs) return { cls: 'et-casa vip', html: `🏆 ${base}<small>CHAMPION DES JEUX</small>`, y };
+@@ FIM
+@@ DE
+<small>🎁 da @${esc(a.da)}</small>`, y };
+    if (cornice) return { cls: 'et-casa vip', html: `✨ ${base}<small>CASA SPECIALE</small>`, y };
+@@ PARA
+<small>🎁 de @${esc(a.da)}</small>`, y };
+    if (cornice) return { cls: 'et-casa vip', html: `✨ ${base}<small>MAISON SPÉCIALE</small>`, y };
+@@ FIM
+@@ DE
+    if (d) return d.da ? `<span class="badge regalo">🎁 Regalo da @${esc(d.da)} · per sempre</span>` : '<span class="badge regalo">✨ Decorata · per sempre</span>';
+    const p = this.pagata(casa.conta);
+    if (!p) return '';
+    const pts = `+${this.punti} punti`;
+    return p.da ? `<span class="badge regalo">🎁 Regalo da @${esc(p.da)} · ${pts} · fino al ${dataCurta(p.scade)}</span>` : `<span class="badge regalo">✨ Casa speciale · ${pts} · fino al ${dataCurta(p.scade)}</span>`;
+@@ PARA
+    if (d) return d.da ? `<span class="badge regalo">🎁 Cadeau de @${esc(d.da)} · pour toujours</span>` : '<span class="badge regalo">✨ Décorée · pour toujours</span>';
+    const p = this.pagata(casa.conta);
+    if (!p) return '';
+    const pts = `+${this.punti} points`;
+    return p.da ? `<span class="badge regalo">🎁 Cadeau de @${esc(p.da)} · ${pts} · jusqu’au ${dataCurta(p.scade)}</span>` : `<span class="badge regalo">✨ Maison spéciale · ${pts} · jusqu’au ${dataCurta(p.scade)}</span>`;
+@@ FIM
+@@ DE
+      const nota = r.attiva ? (g <= 1 ? '⏳ Scade domani!' : `Scade tra ${g} giorni`) : '⌛ Scaduta: la casa ha perso i suoi +' + this.punti + ' punti';
+      return `<button class="decora-btn rinnova${r.attiva && g > 5 ? '' : ' urgente'}" data-dp="rinnova" data-v="${esc(casa.conta)}">🔄 Rinnova · +${this.cfg.giorni} giorni · ${eur(this.cfg.prezzo)}<small>${nota}</small></button>
+        <button class="decora-btn sec" data-decora="${esc(casa.conta)}" data-modo="mia">✨ Cambia decorazione</button>`;
+    }
+    return eMinha ? `<button class="decora-btn" data-decora="${esc(casa.conta)}" data-modo="mia">✨ Decora la tua casa<small>+${this.punti} punti finché è decorata</small></button>`
+      : `<button class="decora-btn" data-decora="${esc(casa.conta)}">🎁 Fai un regalo a @${esc(casa.conta)}<small>+${this.punti} punti alla sua casa</small></button>`;
+@@ PARA
+      const nota = r.attiva ? (g <= 1 ? '⏳ Expire demain !' : `Expire dans ${g} jours`) : '⌛ Expirée : la maison a perdu ses +' + this.punti + ' points';
+      return `<button class="decora-btn rinnova${r.attiva && g > 5 ? '' : ' urgente'}" data-dp="rinnova" data-v="${esc(casa.conta)}">🔄 Renouveler · +${this.cfg.giorni} jours · ${eur(this.cfg.prezzo)}<small>${nota}</small></button>
+        <button class="decora-btn sec" data-decora="${esc(casa.conta)}" data-modo="mia">✨ Changer la décoration</button>`;
+    }
+    return eMinha ? `<button class="decora-btn" data-decora="${esc(casa.conta)}" data-modo="mia">✨ Décore ta maison<small>+${this.punti} points tant qu’elle est décorée</small></button>`
+      : `<button class="decora-btn" data-decora="${esc(casa.conta)}">🎁 Fais un cadeau à @${esc(casa.conta)}<small>+${this.punti} points pour sa maison</small></button>`;
+@@ FIM
+@@ DE
+      if (testo.textContent.includes('Rinnova')) return this.home();
+@@ PARA
+      if (testo.textContent.includes('Renouvelle')) return this.home();
+@@ FIM
+@@ DE
+this.ui.aviso('Entra e collega il tuo Instagram: poi decori la tua casa.'); this.ui.conto?.apri(); },
+@@ PARA
+this.ui.aviso('Connecte-toi et relie ton Instagram : ensuite tu décores ta maison.'); this.ui.conto?.apri(); },
+@@ FIM
+@@ DE
+      salva: () => (this.ui.conto?.p ? this.salva(t) : (this.ui.aviso('Entra nel tuo account per decorare.'), this.ui.conto?.apri())),
+@@ PARA
+      salva: () => (this.ui.conto?.p ? this.salva(t) : (this.ui.aviso('Connecte-toi à ton compte pour décorer.'), this.ui.conto?.apri())),
+@@ FIM
+@@ DE
+      <h2>Rendi speciale una casa ✨</h2>
+      <div class="sub">Provala <b>gratis</b> qui sulla mappa. Con i crediti è <b>per sempre</b>: la tua casa ${num(this.ui.conto?.cfg?.interni?.prezzo ?? 990)} 💰 (dentro e fuori), un regalo ${num(this.prezzoRegalo())} 💰.</div>
+      <div class="scelta2">
+        <button data-dp="mia"><span class="em">🏠</span><span><b>La mia casa</b><small>Colori della tua squadra, casa d’oro, neon, corona…</small></span></button>
+        <button data-dp="regalo"><span class="em">🎁</span><span><b>Regala a un amico</b><small>Una sorpresa sulla sua casa, con il tuo nome sopra</small></span></button>
+      </div>
+      <div class="regola">✅ Solo estetica: le decorazioni non danno punti. Presidente e Sindaci li sceglie sempre chi gioca.</div>`);
+@@ PARA
+      <h2>Rends une maison spéciale ✨</h2>
+      <div class="sub">Essaie <b>gratuitement</b> ici sur la carte. Avec les crédits, c’est <b>pour toujours</b> : ta maison ${num(this.ui.conto?.cfg?.interni?.prezzo ?? 990)} 💰 (dedans et dehors), un cadeau ${num(this.prezzoRegalo())} 💰.</div>
+      <div class="scelta2">
+        <button data-dp="mia"><span class="em">🏠</span><span><b>Ma maison</b><small>Couleurs de ton équipe, maison en or, néon, couronne…</small></span></button>
+        <button data-dp="regalo"><span class="em">🎁</span><span><b>Offrir à un ami</b><small>Une surprise sur sa maison, avec ton nom dessus</small></span></button>
+      </div>
+      <div class="regola">✅ Purement esthétique : les décorations ne donnent pas de points. Le Président et les maires, ce sont toujours les joueurs qui les choisissent.</div>`);
+@@ FIM
+@@ DE
+    if (!conto?.p) { this.ui.aviso('Entra nel tuo account per decorare.'); return conto?.apri(); }
+@@ PARA
+    if (!conto?.p) { this.ui.aviso('Connecte-toi à ton compte pour décorer.'); return conto?.apri(); }
+@@ FIM
+@@ DE
+      if (!(await conto.compra('interni', 'la tua casa (dentro e fuori)', prezzo, 'La decori dentro e fuori quando vuoi, per sempre. 5 mobili in regalo.'))) return;
+    } else if (!mia) {
+      const pr = this.prezzoRegalo(), manca = pr - (conto.p.saldo ?? 0);
+      if (manca > 0) { if (confirm(`Il regalo costa ${pr.toLocaleString('it-IT')} 💰: ti mancano ${manca.toLocaleString('it-IT')} 💰.\n\nVuoi ricaricare i crediti?`)) conto.apriRicarica('', 'regalo', { nome: 'il regalo', manca }); return; }
+      if (!confirm(`Regalare questa decorazione a @${ed.casa.conta} per ${pr.toLocaleString('it-IT')} 💰?\nResta sulla sua casa per sempre${conto.p.conta ? `, con «🎁 da @${conto.p.conta}»` : ''}.`)) return;
+@@ PARA
+      if (!(await conto.compra('interni', 'ta maison (dedans et dehors)', prezzo, 'Tu la décores dedans et dehors quand tu veux, pour toujours. 5 meubles offerts.'))) return;
+    } else if (!mia) {
+      const pr = this.prezzoRegalo(), manca = pr - (conto.p.saldo ?? 0);
+      if (manca > 0) { if (confirm(`Le cadeau coûte ${num(pr)} 💰 : il te manque ${num(manca)} 💰.\n\nTu veux recharger tes crédits ?`)) conto.apriRicarica('', 'regalo', { nome: 'le cadeau', manca }); return; }
+      if (!confirm(`Offrir cette décoration à @${ed.casa.conta} pour ${num(pr)} 💰 ?\nElle reste sur sa maison pour toujours${conto.p.conta ? `, avec « 🎁 de @${conto.p.conta} »` : ''}.`)) return;
+@@ FIM
+@@ DE
+      this.ui.aviso(mia ? '✨ La tua casa è decorata, per sempre!' : `🎁 Regalo consegnato a @${casa.conta}!`);
+@@ PARA
+      this.ui.aviso(mia ? '✨ Ta maison est décorée, pour toujours !' : `🎁 Cadeau livré à @${casa.conta} !`);
+@@ FIM
+@@ DE
+      <h2>${modo === 'regalo' ? 'A chi vuoi fare il regalo? 🎁' : 'Qual è la tua casa? 🏠'}</h2>
+      <div class="sub">${modo === 'regalo' ? 'Scrivi il suo @ di Instagram: deve avere già una casa sulla mappa.' : 'Scrivi il tuo @ di Instagram.'}</div>
+      <div class="cerca-dec"><span>@</span><input id="dec-q" placeholder="${modo === 'regalo' ? 'il_suo_account' : 'il_tuo_account'}" autocomplete="off" autocapitalize="off" spellcheck="false"></div>
+      <div class="sugg-dec" id="dec-sugg"></div>
+      <div class="bottoni"><button class="sec" data-dp="home">← indietro</button></div>`);
+@@ PARA
+      <h2>${modo === 'regalo' ? 'À qui veux-tu faire un cadeau ? 🎁' : 'C’est laquelle, ta maison ? 🏠'}</h2>
+      <div class="sub">${modo === 'regalo' ? 'Écris son @ Instagram : il doit déjà avoir une maison sur la carte.' : 'Écris ton @ Instagram.'}</div>
+      <div class="cerca-dec"><span>@</span><input id="dec-q" placeholder="${modo === 'regalo' ? 'son_compte' : 'ton_compte'}" autocomplete="off" autocapitalize="off" spellcheck="false"></div>
+      <div class="sugg-dec" id="dec-sugg"></div>
+      <div class="bottoni"><button class="sec" data-dp="home">← retour</button></div>`);
+@@ FIM
+@@ DE
+        : '<div class="nota">Nessuna casa con questo @. Per avere una casa basta commentare città e regione sotto un nostro post.</div>';
+@@ PARA
+        : '<div class="nota">Aucune maison avec ce @. Pour avoir une maison, il suffit de commenter sa ville et son département sous un de nos posts.</div>';
+@@ FIM
+@@ DE
+      <div class="sub">${regalo ? 'Tocca un regalo: lo vedi subito sulla sua casa. Resta per sempre.' : 'Tocca e guarda la tua casa cambiare. Puoi cambiarla quando vuoi.'}</div>
+      ${regalo && d?.da ? `<div class="regola">🎁 Ha già un regalo da @${esc(d.da)}: il tuo lo sostituisce.</div>` : ''}
+      ${regalo ? '' : `<div class="gruppo-dec">⚽ Colori della tua squadra</div>
+@@ PARA
+      <div class="sub">${regalo ? 'Touche un cadeau : tu le vois tout de suite sur sa maison. Il reste pour toujours.' : 'Touche et regarde ta maison changer. Tu peux la modifier quand tu veux.'}</div>
+      ${regalo && d?.da ? `<div class="regola">🎁 Il a déjà un cadeau de @${esc(d.da)} : le tien le remplace.</div>` : ''}
+      ${regalo ? '' : `<div class="gruppo-dec">⚽ Couleurs de ton équipe</div>
+@@ FIM
+@@ DE
+      <div class="gruppo-dec">${regalo ? '🎁 Scegli il regalo' : '✨ Effetti'} <small>· scegli quanti vuoi</small></div>
+@@ PARA
+      <div class="gruppo-dec">${regalo ? '🎁 Choisis le cadeau' : '✨ Effets'} <small>· autant que tu veux</small></div>
+@@ FIM
+@@ DE
+      <div class="riga-vista"><button data-dp="notte" data-v="0">☀️ Di giorno</button><button data-dp="notte" data-v="1">🌙 Di notte</button></div>
+@@ PARA
+      <div class="riga-vista"><button data-dp="notte" data-v="0">☀️ De jour</button><button data-dp="notte" data-v="1">🌙 De nuit</button></div>
+@@ FIM
+@@ DE
+    const n = quanti(ed.sel), num = v => Number(v).toLocaleString('it-IT');
+    let tit, sub;
+    if (!conto?.p) { tit = '👤 Entra per decorare'; sub = 'serve l’account (gratis)'; }
+    else if (regalo) { tit = `🎁 Regala · ${num(this.prezzoRegalo())} 💰`; sub = `per sempre${haCasa ? ' · prezzo speciale: hai già la tua casa' : ' · 490 💰 se hai già la tua casa'}`; }
+    else if (haCasa) { tit = '✅ Salva · è tua per sempre'; sub = 'puoi cambiarla quando vuoi, gratis'; }
+    else { tit = `🏠 Sblocca la tua casa · ${num(conto.cfg?.interni?.prezzo ?? 990)} 💰`; sub = 'decorala dentro e fuori, per sempre'; }
+    $('#dec-conto').innerHTML = `<button class="paga-dec" data-dp="salva" ${n || (!regalo && haCasa) ? '' : 'disabled'}>${n || (!regalo && haCasa) ? tit : 'Scegli almeno un effetto'}<small>${sub}</small></button>
+      <p class="nota" style="text-align:center;margin-top:6px">Solo estetica: la decorazione non dà punti.</p>`;
+@@ PARA
+    const n = quanti(ed.sel);
+    let tit, sub;
+    if (!conto?.p) { tit = '👤 Connecte-toi pour décorer'; sub = 'il faut un compte (gratuit)'; }
+    else if (regalo) { tit = `🎁 Offrir · ${num(this.prezzoRegalo())} 💰`; sub = `pour toujours${haCasa ? ' · prix spécial : tu as déjà ta maison' : ' · 490 💰 si tu as déjà ta maison'}`; }
+    else if (haCasa) { tit = '✅ Enregistrer · elle est à toi pour toujours'; sub = 'tu peux la modifier quand tu veux, gratuitement'; }
+    else { tit = `🏠 Débloque ta maison · ${num(conto.cfg?.interni?.prezzo ?? 990)} 💰`; sub = 'décore-la dedans et dehors, pour toujours'; }
+    $('#dec-conto').innerHTML = `<button class="paga-dec" data-dp="salva" ${n || (!regalo && haCasa) ? '' : 'disabled'}>${n || (!regalo && haCasa) ? tit : 'Choisis au moins un effet'}<small>${sub}</small></button>
+      <p class="nota" style="text-align:center;margin-top:6px">Purement esthétique : la décoration ne donne pas de points.</p>`;
+@@ FIM
+@@ DE
+      <h2>${ed.rinnovo ? 'Rinnova la tua casa 🔄' : 'Quasi fatto! 🔒'}</h2>
+      <div class="sub">${ed.modo === 'regalo' ? `Regalo per @${esc(ed.casa.conta)} da @${esc(ed.da)}` : `Casa di @${esc(ed.casa.conta)}`} · ${n} ${n === 1 ? 'effetto' : 'effetti'} · ${this.cfg.giorni} giorni · <b>${eur(this.cfg.prezzo)}</b></div>
+      <div class="vantaggio-dec">⭐ +${this.punti} punti · ${p ? `scade il ${dataCurta(p.scade)} → <b>nuova scadenza ${dataCurta(fine)}</b>` : `visibile a tutti fino al <b>${dataCurta(fine)}</b>`}</div>
+      <label class="consenso-dec"><input type="checkbox" id="dec-ok"><span>Voglio che la decorazione si attivi subito dopo il pagamento. Ho letto la <a href="privacy.html#decorazioni" target="_blank" rel="noopener">privacy</a>.</span></label>
+      <div class="regola">👨‍👩‍👧 Hai meno di 18 anni? Chiedi a un genitore prima di pagare.</div>
+      <button class="paga-dec" data-dp="paga" style="margin-top:12px">Vai al pagamento sicuro · ${eur(this.cfg.prezzo)}<small>carta, PayPal, Google Pay · con Hotmart</small></button>
+      <div class="bottoni"><button class="sec" data-dp="indietro">← torna</button></div>`);
+@@ PARA
+      <h2>${ed.rinnovo ? 'Renouvelle ta maison 🔄' : 'Presque fini ! 🔒'}</h2>
+      <div class="sub">${ed.modo === 'regalo' ? `Cadeau pour @${esc(ed.casa.conta)} de @${esc(ed.da)}` : `Maison de @${esc(ed.casa.conta)}`} · ${n} ${n === 1 ? 'effet' : 'effets'} · ${this.cfg.giorni} jours · <b>${eur(this.cfg.prezzo)}</b></div>
+      <div class="vantaggio-dec">⭐ +${this.punti} points · ${p ? `expire le ${dataCurta(p.scade)} → <b>nouvelle échéance ${dataCurta(fine)}</b>` : `visible par tous jusqu’au <b>${dataCurta(fine)}</b>`}</div>
+      <label class="consenso-dec"><input type="checkbox" id="dec-ok"><span>Je veux que la décoration s’active tout de suite après le paiement et je renonce à mon droit de rétractation. J’ai lu la <a href="privacy.html#decorazioni" target="_blank" rel="noopener">politique de confidentialité</a>.</span></label>
+      <div class="regola">👨‍👩‍👧 Tu as moins de 18 ans ? Demande à un parent avant de payer.</div>
+      <button class="paga-dec" data-dp="paga" style="margin-top:12px">Paiement sécurisé · ${eur(this.cfg.prezzo)}<small>carte, PayPal, Google Pay · avec Hotmart</small></button>
+      <div class="bottoni"><button class="sec" data-dp="indietro">← retour</button></div>`);
+@@ FIM
+@@ DE
+    if (!$('#dec-ok')?.checked) return this.ui.aviso('Spunta la casella per continuare.');
+    if (!this.cfg.checkout) return this.ui.aviso('Pagamento non ancora disponibile. Riprova più tardi.');
+@@ PARA
+    if (!$('#dec-ok')?.checked) return this.ui.aviso('Coche la case pour continuer.');
+    if (!this.cfg.checkout) return this.ui.aviso('Paiement pas encore disponible. Réessaie plus tard.');
+@@ FIM
+@@ DE
+      if (!j.ok) throw new Error(j.erro || 'Non siamo riusciti a preparare il pagamento. Riprova.');
+@@ PARA
+      if (!j.ok) throw new Error(j.erro || 'Impossible de préparer le paiement. Réessaie.');
+@@ FIM
+@@ DE
+      if (!avisou) { avisou = true; this.ui.aviso('⏳ Aspettiamo la conferma del pagamento…'); }
+@@ PARA
+      if (!avisou) { avisou = true; this.ui.aviso('⏳ On attend la confirmation du paiement…'); }
+@@ FIM
+@@ DE
+      <h2>${regalo ? 'Regalo consegnato! 🎁' : 'Fatto! La tua casa brilla ✨'}</h2>
+      <div class="sub">${regalo ? `@${esc(casa.conta)} lo vede appena apre la mappa. Mandagli la storia e taggalo! 👇` : `Ora la vedono tutti sulla mappa, fino al ${dataCurta(p.scade)}.`}</div>
+      <div class="vantaggio-dec">⭐ +${this.punti} punti ${regalo ? 'alla sua casa' : 'alla tua casa'}: arrivano entro 10 minuti.</div>
+      <div class="anteprima vuota" id="dec-img">preparo la storia…</div>
+      <div class="bottoni"><button class="sec" data-dp="home">✨ Decora un’altra casa</button></div>`);
+@@ PARA
+      <h2>${regalo ? 'Cadeau livré ! 🎁' : 'C’est fait ! Ta maison brille ✨'}</h2>
+      <div class="sub">${regalo ? `@${esc(casa.conta)} le voit dès qu’il ouvre la carte. Envoie-lui la story et identifie-le ! 👇` : `Maintenant, tout le monde la voit sur la carte, jusqu’au ${dataCurta(p.scade)}.`}</div>
+      <div class="vantaggio-dec">⭐ +${this.punti} points ${regalo ? 'pour sa maison' : 'pour ta maison'} : ils arrivent d’ici 10 minutes.</div>
+      <div class="anteprima vuota" id="dec-img">je prépare la story…</div>
+      <div class="bottoni"><button class="sec" data-dp="home">✨ Décorer une autre maison</button></div>`);
+@@ FIM
+@@ DE
+    const url = await this.storia(casa, regalo ? '🎁 Un regalo per' : 'La mia casa è speciale ✨', `@${casa.conta}${regalo ? '!' : ''}`, regalo ? `${emoji} da @${p.da}` : `${emoji} ${this.D.luoghi[casa.luogo].nome}`.trim());
+    const box = $('#dec-img');
+    if (box) box.outerHTML = `<img class="anteprima" src="${url}" alt="storia"><a class="botao" download="${regalo ? 'regalo' : 'la-mia-casa'}.png" href="${url}">⬇️ Scarica la storia</a>`;
+@@ PARA
+    const url = await this.storia(casa, regalo ? '🎁 Un cadeau pour' : 'Ma maison est spéciale ✨', `@${casa.conta}${regalo ? ' !' : ''}`, regalo ? `${emoji} de @${p.da}` : `${emoji} ${this.D.luoghi[casa.luogo].nome}`.trim());
+    const box = $('#dec-img');
+    if (box) box.outerHTML = `<img class="anteprima" src="${url}" alt="story"><a class="botao" download="${regalo ? 'cadeau' : 'ma-maison'}.png" href="${url}">⬇️ Télécharger la story</a>`;
+@@ FIM
+@@ DE
+    testo(`italiacasapercasa.com · @${PERFIL}`, 1760, 52, '#FFC93C');
+@@ PARA
+    testo(`maisonparmaison.com · @${PERFIL}`, 1760, 52, '#FFC93C');
+@@ FIM

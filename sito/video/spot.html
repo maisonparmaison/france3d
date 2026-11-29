@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<base href="../">
+<title>Registra reel spot · Italia Casa per Casa</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900&display=block" rel="stylesheet">
+<script type="importmap">{ "imports": { "three": "./vendor/three.module.min.js", "three/addons/": "./vendor/addons/" } }</script>
+<style>
+  :root { --ink: #152033; --giallo: #FFC93C; --rosso: #E0473C; --verde: #2E9B55; --wa: #25D366; --blu: #3FA9F5; }
+  html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: #8EBFD2; font-family: 'Nunito', sans-serif; }
+  #mappa { position: absolute; inset: 0; width: 1080px; height: 1920px; display: block; }
+  #velo { position: absolute; inset: 0; background: #fff; opacity: 0; pointer-events: none; }
+  #tv { position: absolute; inset: 0; pointer-events: none; opacity: 0; background: repeating-linear-gradient(0deg, rgba(0,0,0,.10) 0 3px, transparent 3px 7px); box-shadow: inset 0 0 220px rgba(0,0,0,.55); }
+  .forte { color: #fff; font-weight: 900; -webkit-text-stroke: 16px var(--ink); paint-order: stroke fill; text-transform: uppercase; letter-spacing: 1px; }
+  .forte .g, .g { color: var(--giallo); }
+  #sott { position: absolute; left: 40px; right: 40px; top: 1330px; text-align: center; font-size: 92px; line-height: 1.1; }
+  #fisso { position: absolute; left: 50%; top: 1588px; transform: translateX(-50%); white-space: nowrap; background: rgba(255, 255, 255, .94); color: var(--ink); font-size: 36px; font-weight: 900; border: 4px solid var(--ink); border-radius: 999px; padding: 6px 26px; box-shadow: 0 5px 0 rgba(21,32,51,.25); }
+  #onda { position: absolute; left: 50%; top: 60px; transform: translateX(-50%); white-space: nowrap; background: var(--rosso); color: #fff; font-size: 44px; font-weight: 900; border: 5px solid var(--ink); border-radius: 999px; padding: 6px 30px; box-shadow: 0 6px 0 rgba(21,32,51,.3); }
+  #onda i { font-style: normal; display: inline-block; width: 22px; height: 22px; border-radius: 50%; background: #fff; margin-right: 12px; vertical-align: 3px; }
+  #titolo { position: absolute; left: 20px; right: 20px; top: 170px; text-align: center; opacity: 0; transform-origin: 50% 0; }
+  #titolo .t1 { font-size: 104px; -webkit-text-stroke-width: 19px; line-height: 1.02; }
+  #titolo .t2 { font-size: 70px; -webkit-text-stroke-width: 14px; margin-top: 6px; }
+  .stamp { position: absolute; left: 0; right: 0; text-align: center; opacity: 0; line-height: 1.04; }
+  #pins > div { position: absolute; left: 0; top: 0; width: 76px; height: 76px; margin: -76px 0 0 -38px; border-radius: 50% 50% 50% 0; transform-origin: 50% 100%; background: var(--giallo); border: 5px solid var(--ink); box-sizing: border-box; opacity: 0; }
+  #pins > div span { display: block; transform: rotate(45deg); text-align: center; line-height: 66px; font-size: 36px; }
+  .riquadro { position: absolute; left: 60px; right: 60px; background: #fff; border: 6px solid var(--ink); border-radius: 36px; padding: 22px 28px; box-shadow: 0 10px 0 rgba(21,32,51,.25); opacity: 0; box-sizing: border-box; transform-origin: 50% 0; }
+  /* cartão-spot da loja */
+  #scheda { top: 250px; left: 80px; right: 80px; padding: 0; overflow: hidden; }
+  #scheda .testa { height: 140px; display: flex; align-items: center; gap: 20px; padding: 0 26px; border-bottom: 5px solid var(--ink); position: relative; }
+  #scheda .testa .logo { width: 96px; height: 96px; border-radius: 20px; border: 4px solid var(--ink); background: #fff center/cover no-repeat; flex: none; display: flex; align-items: center; justify-content: center; font-size: 56px; }
+  #scheda .testa b { font-size: 54px; font-weight: 900; color: #fff; -webkit-text-stroke: 9px var(--ink); paint-order: stroke fill; line-height: 1.05; }
+  #scheda .spot { position: absolute; right: 18px; top: 14px; background: var(--rosso); color: #fff; font-size: 26px; font-weight: 900; border: 4px solid var(--ink); border-radius: 999px; padding: 2px 14px; }
+  #scheda .barra { height: 14px; background: #E6E9EF; border-bottom: 4px solid var(--ink); }
+  #scheda .barra i { display: block; height: 100%; width: 0; background: var(--giallo); }
+  #scheda .corpo { padding: 18px 28px 24px; }
+  #scheda .riga { font-size: 36px; font-weight: 900; color: var(--ink); line-height: 1.2; margin-bottom: 8px; }
+  #scheda .r2 { color: var(--rosso); }
+  #contatore { position: absolute; left: 0; right: 0; top: 230px; text-align: center; opacity: 0; }
+  #contatore .ic { font-size: 120px; line-height: 1; -webkit-text-stroke: 0; }
+  #contatore .n { font-size: 170px; -webkit-text-stroke-width: 30px; line-height: 1.05; font-variant-numeric: tabular-nums; }
+  #contatore .s { font-size: 66px; -webkit-text-stroke-width: 13px; }
+  /* telefone com o reel */
+  #tel { position: absolute; left: 300px; top: 505px; width: 480px; height: 660px; border: 14px solid var(--ink); border-radius: 70px; background: linear-gradient(180deg, #8EC9E6, #BFE3C9); box-shadow: 0 16px 0 rgba(21,32,51,.3); opacity: 0; overflow: hidden; box-sizing: border-box; }
+  #tel .top { position: absolute; left: 22px; top: 26px; font-size: 28px; font-weight: 900; color: #fff; -webkit-text-stroke: 6px var(--ink); paint-order: stroke fill; }
+  #tel .card { position: absolute; left: 34px; right: 34px; top: 230px; background: #fff; border: 6px solid var(--ink); border-radius: 30px; text-align: center; padding: 26px 10px; }
+  #tel .card .e { font-size: 110px; line-height: 1; }
+  #tel .card b { display: block; font-size: 46px; font-weight: 900; color: var(--ink); line-height: 1.1; margin-top: 10px; }
+  #tel .card small { display: block; font-size: 30px; font-weight: 900; color: var(--rosso); margin-top: 6px; }
+  #tel .side { position: absolute; right: 18px; bottom: 120px; display: flex; flex-direction: column; gap: 26px; font-size: 54px; }
+  #tel .bot { position: absolute; left: 22px; bottom: 40px; font-size: 28px; font-weight: 900; color: #fff; -webkit-text-stroke: 6px var(--ink); paint-order: stroke fill; }
+  #cal { position: absolute; left: 0; right: 0; top: 1185px; text-align: center; opacity: 0; }
+  #cal span { display: inline-block; background: #fff; border: 7px solid var(--ink); border-radius: 30px; padding: 8px 34px; font-size: 64px; font-weight: 900; color: var(--ink); box-shadow: 0 10px 0 rgba(21,32,51,.3); }
+  #prezzo { top: 330px; text-align: center; padding: 26px 28px 30px; }
+  #prezzo .caffe { font-size: 52px; font-weight: 900; color: var(--ink); text-transform: uppercase; }
+  #prezzo .p { font-size: 150px; font-weight: 900; color: var(--verde); line-height: 1.05; -webkit-text-stroke: 10px var(--ink); paint-order: stroke fill; opacity: 0; }
+  #prezzo .p small { font-size: 62px; }
+  #prezzo .d { font-size: 50px; font-weight: 900; color: var(--ink); opacity: 0; }
+  #passi { position: absolute; left: 70px; right: 70px; top: 300px; opacity: 0; }
+  #passi .p { display: flex; align-items: center; gap: 22px; background: #fff; border: 6px solid var(--ink); border-radius: 30px; padding: 16px 26px; margin-bottom: 18px; box-shadow: 0 8px 0 rgba(21,32,51,.25); opacity: 0; -webkit-text-stroke: 0; }
+  #passi .p i { font-style: normal; width: 78px; height: 78px; border-radius: 50%; background: var(--giallo); border: 5px solid var(--ink); display: flex; align-items: center; justify-content: center; font-size: 46px; font-weight: 900; color: var(--ink); flex: none; }
+  #passi .p b { font-size: 46px; font-weight: 900; color: var(--ink); text-transform: none; }
+  .lampo { box-shadow: 0 0 0 10px var(--giallo) !important; }
+  #tocco { position: absolute; width: 120px; height: 120px; margin: -60px 0 0 -60px; border-radius: 50%; background: rgba(255,255,255,.55); border: 6px solid #fff; opacity: 0; pointer-events: none; }
+  #like { position: absolute; left: 0; right: 0; top: 260px; text-align: center; opacity: 0; }
+  #like .cuore { display: inline-flex; width: 280px; height: 280px; border-radius: 50%; background: #fff; border: 10px solid var(--ink); align-items: center; justify-content: center; font-size: 160px; -webkit-text-stroke: 0; box-shadow: 0 14px 0 rgba(21,32,51,.3); }
+  #like .t { font-size: 84px; -webkit-text-stroke-width: 16px; margin-top: 24px; }
+  #comm { position: absolute; left: 60px; right: 60px; top: 760px; background: #fff; border: 6px solid var(--ink); border-radius: 36px; padding: 22px 28px; box-shadow: 0 10px 0 rgba(21,32,51,.25); opacity: 0; display: flex; align-items: center; gap: 20px; box-sizing: border-box; }
+  #comm .av { width: 96px; height: 96px; border-radius: 50%; border: 5px solid var(--ink); background: var(--blu); flex: none; display: flex; align-items: center; justify-content: center; font-size: 52px; }
+  #comm .tx { flex: 1; font-size: 46px; font-weight: 900; color: var(--ink); line-height: 1.2; }
+  #comm .tx small { display: block; font-size: 30px; color: #5B6475; }
+  #comm .tx .v { color: #2160C4; background: #E3EEFF; border-radius: 12px; padding: 0 8px; }
+  #comm .cur { display: inline-block; width: 5px; height: 46px; background: var(--ink); vertical-align: -8px; margin-left: 4px; }
+  #cuori i { position: absolute; left: 0; top: 0; font-style: normal; font-size: 90px; opacity: 0; }
+</style>
+</head>
+<body>
+<canvas id="mappa"></canvas>
+<div id="tv"></div>
+<div id="velo"></div>
+<div id="pins"></div>
+<div id="onda"><i></i>SPOT</div>
+<div id="titolo" class="forte"><div class="t1"></div><div class="t2 g"></div></div>
+<div id="stampi"></div>
+<div id="scheda" class="riquadro"><div class="testa"><div class="logo"></div><b></b><div class="spot">● SPOT</div></div><div class="barra"><i></i></div><div class="corpo"><div class="riga r1"></div><div class="riga r2"></div></div></div>
+<div id="tel"><div class="top">@italiacasapercasa</div><div class="card"><div class="e">🏪</div><b>IL TUO NEGOZIO</b><small>📢 IN QUESTO REEL</small></div><div class="side"><span>❤️</span><span>💬</span><span>📤</span></div><div class="bot">♪ Italia Casa per Casa</div></div>
+<div id="cal"><span>📅 IN DATE DEDICATE</span></div>
+<div id="contatore" class="forte"><div class="ic">👀</div><div class="n g"></div><div class="s"></div></div>
+<div id="prezzo" class="riquadro"><div class="caffe">🏪 Il tuo negozio sulla mappa</div><div class="p">9,90 €<small> + IVA</small></div><div class="d">📅 PER 30 GIORNI</div></div>
+<div id="passi" class="forte"><div class="p"><i>1</i><b>🌐 italiacasapercasa.com</b></div><div class="p"><i>2</i><b>🏪 Tocca «Negozio»</b></div><div class="p"><i>3</i><b>📍 Scegli la tua città</b></div></div>
+<div id="like" class="forte"><div class="cuore">🤍</div><div class="t">METTI <span class="g">LIKE</span></div></div>
+<div id="cuori"></div>
+<div id="comm"><div class="av">😎</div><div class="tx"><small>@tu</small><span class="txt"></span><span class="cur"></span></div></div>
+<div id="tocco"></div>
+<div id="sott" class="forte"></div>
+<div id="fisso">🏪 Il tuo negozio sulla mappa e nei nostri reel → link in bio</div>
+<script type="module" src="video/spot.js"></script>
+</body>
+</html>

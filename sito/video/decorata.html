@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<base href="../">
+<title>Registra reel decorata · Italia Casa per Casa</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900&display=block" rel="stylesheet">
+<script type="importmap">{ "imports": { "three": "./vendor/three.module.min.js", "three/addons/": "./vendor/addons/" } }</script>
+<style>
+  :root { --ink: #152033; --giallo: #FFC93C; --rosso: #CE2B37; --verde: #009246; --blu: #2F6FB3; --az: #3FA9F5; --rosa: #FF5FC8; }
+  html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: #8EBFD2; font-family: 'Nunito', sans-serif; }
+  #mappa { position: absolute; inset: 0; width: 1080px; height: 1920px; display: block; }
+  #velo { position: absolute; inset: 0; background: #fff; opacity: 0; pointer-events: none; }
+  .forte { color: #fff; font-weight: 900; -webkit-text-stroke: 16px var(--ink); paint-order: stroke fill; text-transform: uppercase; letter-spacing: 1px; }
+  .forte .g, .g { color: var(--giallo); }
+  .forte .r { color: var(--rosa); }
+  #sott { position: absolute; left: 40px; right: 40px; top: 1330px; text-align: center; font-size: 92px; line-height: 1.1; }
+  #fisso { position: absolute; left: 50%; top: 1588px; transform: translateX(-50%); white-space: nowrap; background: rgba(255, 255, 255, .94); color: var(--ink); font-size: 36px; font-weight: 900; border: 4px solid var(--ink); border-radius: 999px; padding: 6px 26px; box-shadow: 0 5px 0 rgba(21,32,51,.25); }
+  #onda { position: absolute; left: 50%; top: 60px; transform: translateX(-50%); white-space: nowrap; background: var(--giallo); color: var(--ink); font-size: 42px; font-weight: 900; border: 5px solid var(--ink); border-radius: 999px; padding: 6px 30px; box-shadow: 0 6px 0 rgba(21,32,51,.3); }
+  .stamp { position: absolute; left: 0; right: 0; text-align: center; opacity: 0; line-height: 1.04; }
+  #etichette > div { position: absolute; left: 0; top: 0; opacity: 0; transform-origin: 50% 100%; }
+  .cartello { display: flex; flex-direction: column; align-items: center; }
+  .cartello .box { background: var(--giallo); border: 5px solid var(--ink); border-radius: 22px; padding: 10px 26px 12px; text-align: center; box-shadow: 0 6px 0 rgba(21,32,51,.25); white-space: nowrap; }
+  .cartello .box b { display: block; font-size: 46px; font-weight: 900; color: var(--ink); line-height: 1.05; }
+  .cartello .box small { display: block; font-size: 25px; font-weight: 800; color: #3B2A08; }
+  .cartello .freccia { width: 0; height: 0; border-left: 14px solid transparent; border-right: 14px solid transparent; border-top: 16px solid var(--ink); }
+  .cartello.sq .box { padding: 8px 22px 10px; }
+  .cartello.sq .box b { font-size: 40px; color: #fff; -webkit-text-stroke: 9px var(--ink); paint-order: stroke fill; }
+  .cartello.regalo .box { background: #FFE3EE; border-radius: 99px; padding: 8px 30px 10px; }
+  .cartello.regalo .box b { font-size: 38px; }
+  .cartello.regalo .box small { color: #B0125B; font-size: 30px; font-weight: 900; }
+  #novita { position: absolute; left: 0; right: 0; top: 520px; text-align: center; opacity: 0; }
+  #novita span { display: inline-block; background: var(--rosso); color: #fff; font-size: 170px; font-weight: 900; border: 12px solid var(--ink); border-radius: 46px; padding: 0 50px 10px; box-shadow: 0 16px 0 rgba(21,32,51,.35); letter-spacing: 4px; }
+  #novita small { display: block; font-size: 64px; -webkit-text-stroke-width: 13px; margin-top: 16px; }
+  .card { position: absolute; left: 90px; right: 90px; top: 280px; opacity: 0; background: #fff; border: 9px solid var(--ink); border-radius: 44px; box-shadow: 0 16px 0 rgba(21,32,51,.3); text-align: center; overflow: hidden; }
+  .card .h { background: var(--giallo); color: var(--ink); font-size: 52px; font-weight: 900; padding: 12px 0; border-bottom: 8px solid var(--ink); }
+  .card .big { font-size: 250px; font-weight: 900; line-height: 1.02; color: var(--giallo); -webkit-text-stroke: 22px var(--ink); paint-order: stroke fill; font-variant-numeric: tabular-nums; }
+  .card .sub { font-size: 64px; font-weight: 900; color: var(--ink); padding-bottom: 18px; }
+  .card .barra { margin: 0 50px 30px; height: 46px; border: 6px solid var(--ink); border-radius: 99px; background: #EEF1F6; overflow: hidden; }
+  .card .barra i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, #FFC93C, #FF5FC8); }
+  #cal .h { background: var(--rosso); color: #fff; }
+  #caffe .em { font-size: 230px; line-height: 1.1; }
+  #caffe .sub b { color: var(--rosso); }
+  #caffe .prezzo { display: inline-block; margin: 0 0 26px; font-size: 50px; font-weight: 900; color: #fff; background: var(--verde); border: 6px solid var(--ink); border-radius: 999px; padding: 4px 30px; }
+  #urna .em { font-size: 230px; line-height: 1.1; position: relative; }
+  #urna .no { position: absolute; left: 50%; top: 50%; width: 300px; height: 300px; margin: -150px 0 0 -150px; border: 26px solid var(--rosso); border-radius: 50%; box-sizing: border-box; opacity: 0; }
+  #urna .no::after { content: ''; position: absolute; left: 50%; top: -10%; width: 26px; height: 120%; margin-left: -13px; background: var(--rosso); transform: rotate(45deg); }
+  #monete i { position: absolute; left: 0; top: 0; font-style: normal; font-size: 80px; opacity: 0; }
+  #contatti { position: absolute; left: 70px; right: 70px; top: 300px; opacity: 0; background: #fff; border: 8px solid var(--ink); border-radius: 36px; box-shadow: 0 14px 0 rgba(21,32,51,.3); padding: 20px 26px; }
+  #contatti .h { font-size: 44px; font-weight: 900; color: #5B6475; margin-bottom: 10px; text-align: center; }
+  #contatti .r { display: flex; align-items: center; gap: 22px; padding: 12px 0; opacity: 0; }
+  #contatti .r b { width: 120px; height: 120px; border-radius: 50%; border: 6px solid var(--ink); display: flex; align-items: center; justify-content: center; font-size: 70px; flex: none; }
+  #contatti .r span { font-size: 48px; font-weight: 900; color: var(--ink); flex: 1; line-height: 1.1; }
+  #contatti .r span small { display: block; font-size: 32px; color: #B0125B; }
+  #contatti .r em { font-style: normal; font-size: 40px; font-weight: 900; color: #fff; background: var(--az); border: 5px solid var(--ink); border-radius: 999px; padding: 4px 22px; }
+  #aereo { position: absolute; left: 0; top: 0; font-size: 150px; opacity: 0; }
+  #tocco { position: absolute; width: 130px; height: 130px; margin: -65px 0 0 -65px; border-radius: 50%; background: rgba(255,255,255,.55); border: 6px solid #fff; opacity: 0; pointer-events: none; }
+</style>
+</head>
+<body>
+<canvas id="mappa"></canvas>
+<div id="velo"></div>
+<div id="etichette"></div>
+<div id="onda">✨ NOVITÀ · CASA DECORATA</div>
+<div id="novita" class="forte"><span>NOVITÀ</span><small>DI OGGI ⭐</small></div>
+<div id="pts" class="card"><div class="h">🏠 CASA DECORATA</div><div class="big">+0</div><div class="sub">PUNTI ⭐</div><div class="barra"><i></i></div></div>
+<div id="cal" class="card"><div class="h">📅 RESTA COSÌ PER</div><div class="big">1</div><div class="sub">GIORNI</div></div>
+<div id="caffe" class="card"><div class="h">💶 QUANTO COSTA?</div><div class="em">☕</div><div class="sub">MENO DI <b>1 CAFFÈ</b><br>A SETTIMANA</div><div class="prezzo">4,99 € · 30 GIORNI</div></div>
+<div id="urna" class="card"><div class="h">🗳️ ELEZIONI</div><div class="em">🗳️<div class="no"></div></div><div class="sub">I +50 PUNTI<br>NON CONTANO</div></div>
+<div id="monete"></div>
+<div id="contatti"><div class="h">📤 Invia a…</div>
+  <div class="r"><b style="background:#DCE9FA">🧑</b><span>Luca<small>si merita un regalo 🎁</small></span><em>INVIA</em></div>
+  <div class="r"><b style="background:#FFD9DB">👩</b><span>Sara<small>si merita un regalo 🎁</small></span><em>INVIA</em></div></div>
+<div id="aereo">✈️</div>
+<div id="stampi"></div>
+<div id="tocco"></div>
+<div id="sott" class="forte"></div>
+<div id="fisso">✨ Decora la tua casa · +50 punti · 30 giorni</div>
+<script type="module" src="video/decorata.js"></script>
+</body>
+</html>

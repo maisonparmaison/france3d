@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<base href="../">
+<title>Registra reel rinforzi · Italia Casa per Casa</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900&display=block" rel="stylesheet">
+<script type="importmap">{ "imports": { "three": "./vendor/three.module.min.js", "three/addons/": "./vendor/addons/" } }</script>
+<style>
+  :root { --ink: #152033; --giallo: #FFC93C; --rosso: #E0473C; --verde: #2E9B55; --blu: #3FA9F5; --toro: #8E1F2F; }
+  html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: #8EBFD2; font-family: 'Nunito', sans-serif; }
+  #mappa { position: absolute; inset: 0; width: 1080px; height: 1920px; display: block; }
+  #velo { position: absolute; inset: 0; background: #fff; opacity: 0; pointer-events: none; }
+  #allarme { position: absolute; inset: 0; pointer-events: none; opacity: 0; box-shadow: inset 0 0 0 26px var(--rosso), inset 0 0 260px rgba(224, 71, 60, .7); }
+  .forte { color: #fff; font-weight: 900; -webkit-text-stroke: 16px var(--ink); paint-order: stroke fill; text-transform: uppercase; letter-spacing: 1px; }
+  .forte .g, .g { color: var(--giallo); }
+  #sott { position: absolute; left: 40px; right: 40px; top: 1330px; text-align: center; font-size: 92px; line-height: 1.1; }
+  #fisso { position: absolute; left: 50%; top: 1588px; transform: translateX(-50%); white-space: nowrap; background: rgba(255, 255, 255, .94); color: var(--ink); font-size: 36px; font-weight: 900; border: 4px solid var(--ink); border-radius: 999px; padding: 6px 26px; box-shadow: 0 5px 0 rgba(21,32,51,.25); }
+  #onda { position: absolute; left: 50%; top: 60px; transform: translateX(-50%); white-space: nowrap; display: flex; border: 5px solid var(--ink); border-radius: 999px; overflow: hidden; box-shadow: 0 6px 0 rgba(21,32,51,.3); font-size: 42px; font-weight: 900; color: #fff; }
+  #onda span { padding: 6px 26px; }
+  #onda .a { background: var(--toro); } #onda .m { background: var(--giallo); color: var(--ink); } #onda .b { background: var(--blu); }
+  #titolo { position: absolute; left: 20px; right: 20px; top: 170px; text-align: center; opacity: 0; transform-origin: 50% 0; }
+  #titolo .t1 { font-size: 110px; -webkit-text-stroke-width: 20px; line-height: 1.02; }
+  #titolo .t2 { font-size: 74px; -webkit-text-stroke-width: 14px; margin-top: 6px; }
+  .stamp { position: absolute; left: 0; right: 0; text-align: center; opacity: 0; line-height: 1.04; }
+  .duello { position: absolute; left: 50px; right: 50px; top: 330px; opacity: 0; }
+  .duello .lati { display: flex; border: 7px solid var(--ink); border-radius: 40px; overflow: hidden; box-shadow: 0 12px 0 rgba(21,32,51,.3); }
+  .duello .lato { flex: 1; text-align: center; padding: 18px 0 14px; color: #fff; }
+  .duello .a { background: var(--toro); } .duello .b { background: var(--blu); }
+  .duello small { display: block; font-size: 42px; font-weight: 900; -webkit-text-stroke: 8px var(--ink); paint-order: stroke fill; text-transform: uppercase; }
+  .duello .n { display: block; font-size: 130px; font-weight: 900; line-height: 1; font-variant-numeric: tabular-nums; -webkit-text-stroke: 14px var(--ink); paint-order: stroke fill; }
+  .duello .vs { position: absolute; left: 50%; top: 70px; width: 120px; height: 120px; margin-left: -60px; border-radius: 50%; background: var(--giallo); border: 7px solid var(--ink); box-sizing: border-box; display: flex; align-items: center; justify-content: center; font-size: 56px; }
+  /* barra até 2.000 */
+  #quota { position: absolute; left: 70px; right: 70px; top: 330px; opacity: 0; text-align: center; }
+  #quota .lbl { font-size: 64px; -webkit-text-stroke-width: 13px; margin-bottom: 18px; }
+  #quota .barra { height: 110px; border: 8px solid var(--ink); border-radius: 999px; background: #fff; overflow: hidden; position: relative; box-shadow: 0 10px 0 rgba(21,32,51,.3); }
+  #quota .barra i { position: absolute; left: 0; top: 0; bottom: 0; width: 0; background: linear-gradient(90deg, #B0283A, var(--toro)); }
+  #quota .barra b { position: absolute; right: 26px; top: 50%; transform: translateY(-50%); font-size: 52px; color: var(--ink); }
+  #quota .diff { margin-top: 26px; font-size: 190px; -webkit-text-stroke-width: 32px; opacity: 0; line-height: 1; }
+  #quota .diff small { display: block; font-size: 60px; -webkit-text-stroke-width: 12px; }
+  /* torcidas */
+  #tifo { position: absolute; left: 0; right: 0; top: 340px; display: flex; flex-direction: column; align-items: center; gap: 26px; }
+  #tifo div { font-size: 74px; font-weight: 900; color: #fff; border: 7px solid var(--ink); border-radius: 999px; padding: 10px 46px; box-shadow: 0 10px 0 rgba(21,32,51,.3); -webkit-text-stroke: 9px var(--ink); paint-order: stroke fill; opacity: 0; }
+  #tifo .na { background: var(--blu); } #tifo .to { background: var(--toro); }
+  #case i { position: absolute; left: 0; top: 0; font-style: normal; font-size: 70px; opacity: 0; }
+  /* o que dá pontos */
+  #regole { position: absolute; left: 80px; right: 80px; top: 320px; opacity: 0; }
+  #regole .r { display: flex; align-items: center; gap: 24px; background: #fff; border: 7px solid var(--ink); border-radius: 34px; padding: 18px 30px; margin-bottom: 22px; box-shadow: 0 10px 0 rgba(21,32,51,.25); opacity: 0; }
+  #regole .r .e { font-size: 90px; line-height: 1; }
+  #regole .r b { flex: 1; font-size: 56px; font-weight: 900; color: var(--ink); }
+  #regole .r em { font-style: normal; font-size: 54px; font-weight: 900; color: #fff; background: var(--verde); border: 5px solid var(--ink); border-radius: 999px; padding: 4px 22px; }
+  #regole .r b, #regole .r em { -webkit-text-stroke: 0; text-transform: none; letter-spacing: 0; }
+  #quota .barra b { color: #fff; -webkit-text-stroke: 9px var(--ink); paint-order: stroke fill; }
+  #fine .ore { font-size: 74px; }
+  #regole .tot { text-align: center; font-size: 80px; -webkit-text-stroke-width: 15px; opacity: 0; margin-top: 10px; }
+  /* comentários */
+  #flusso { position: absolute; left: 60px; right: 60px; top: 300px; }
+  .cm { position: absolute; left: 0; right: 0; background: #fff; border: 6px solid var(--ink); border-radius: 34px; padding: 18px 26px; box-shadow: 0 10px 0 rgba(21,32,51,.25); opacity: 0; display: flex; align-items: center; gap: 20px; box-sizing: border-box; }
+  .cm .av { width: 88px; height: 88px; border-radius: 50%; border: 5px solid var(--ink); flex: none; display: flex; align-items: center; justify-content: center; font-size: 48px; }
+  .cm .tx { flex: 1; font-size: 50px; font-weight: 900; color: var(--ink); line-height: 1.15; }
+  .cm .tx small { display: block; font-size: 30px; color: #5B6475; }
+  .cm .tx .v { color: #2160C4; background: #E3EEFF; border-radius: 12px; padding: 0 8px; }
+  .cm .cur { display: inline-block; width: 5px; height: 48px; background: var(--ink); vertical-align: -8px; margin-left: 4px; }
+  #etichette > div { position: absolute; left: 0; top: 0; opacity: 0; transform-origin: 50% 100%; }
+  .cartello { display: flex; flex-direction: column; align-items: center; }
+  .cartello .box { background: #fff; border: 5px solid var(--ink); border-radius: 22px; padding: 10px 26px 12px; text-align: center; box-shadow: 0 6px 0 rgba(21,32,51,.25); white-space: nowrap; }
+  .cartello .box b { display: block; font-size: 46px; font-weight: 900; color: var(--ink); line-height: 1.05; }
+  .cartello .box em { display: block; font-style: normal; font-size: 32px; font-weight: 900; color: var(--rosso); }
+  .cartello .freccia { width: 0; height: 0; border-left: 14px solid transparent; border-right: 14px solid transparent; border-top: 16px solid var(--ink); }
+  #fine { position: absolute; left: 0; right: 0; top: 330px; text-align: center; opacity: 0; }
+  #fine .ore { display: inline-block; background: #fff; border: 8px solid var(--ink); border-radius: 40px; padding: 10px 36px; font-size: 74px; font-weight: 900; color: var(--ink); box-shadow: 0 12px 0 rgba(21,32,51,.3); -webkit-text-stroke: 0; }
+  #fine .t { font-size: 96px; -webkit-text-stroke-width: 18px; margin-top: 30px; }
+  #like { position: absolute; left: 0; right: 0; top: 300px; text-align: center; opacity: 0; }
+  #like .cuore { display: inline-flex; width: 300px; height: 300px; border-radius: 50%; background: #fff; border: 10px solid var(--ink); align-items: center; justify-content: center; font-size: 170px; -webkit-text-stroke: 0; box-shadow: 0 14px 0 rgba(21,32,51,.3); }
+  #like .t { font-size: 84px; -webkit-text-stroke-width: 16px; margin-top: 30px; }
+  #tocco { position: absolute; width: 140px; height: 140px; margin: -70px 0 0 -70px; border-radius: 50%; background: rgba(255,255,255,.55); border: 6px solid #fff; opacity: 0; pointer-events: none; }
+  #cuori i { position: absolute; left: 0; top: 0; font-style: normal; font-size: 90px; opacity: 0; }
+</style>
+</head>
+<body>
+<canvas id="mappa"></canvas>
+<div id="allarme"></div>
+<div id="velo"></div>
+<div id="case"></div>
+<div id="etichette"></div>
+<div id="onda"><span class="a">🐂 TORINO</span><span class="m">⚔️ DERBY</span><span class="b">NAPOLI 🌋</span></div>
+<div id="titolo" class="forte"><div class="t1"></div><div class="t2 g"></div></div>
+<div id="stampi"></div>
+<div id="derby" class="duello"><div class="lati"><div class="lato a"><small>🐂 Torino</small><b class="n"></b></div><div class="lato b"><small>🌋 Napoli</small><b class="n"></b></div></div><div class="vs">⚔️</div></div>
+<div id="quota" class="forte"><div class="lbl">🐂 TORINO → QUOTA <span class="g">2.000</span></div><div class="barra"><i></i><b>2.000</b></div><div class="diff g"><small>MANCANO</small>49</div></div>
+<div id="tifo"><div class="na">🌋 NAPOLETANI</div><div class="to">🐂 TORINESI</div></div>
+<div id="regole" class="forte"><div class="r"><span class="e">💬</span><b>Ogni commento</b><em>+ PUNTI</em></div><div class="r"><span class="e">🏠</span><b>Ogni casa nuova</b><em>+ PUNTI</em></div><div class="tot">ALLA TUA <span class="g">CITTÀ</span></div></div>
+<div id="flusso"></div>
+<div id="fine" class="forte"><div class="ore">⏰ DOMENICA · 21:00</div><div class="t">IL DERBY <span class="g">SI CHIUDE</span></div></div>
+<div id="like" class="forte"><div class="cuore">🤍</div><div class="t">METTI <span class="g">LIKE</span></div></div>
+<div id="cuori"></div>
+<div id="tocco"></div>
+<div id="sott" class="forte"></div>
+<div id="fisso">💬 Scrivi «Napoli» o «Torino» → la tua casa 3D</div>
+<script type="module" src="video/rinforzi.js"></script>
+</body>
+</html>

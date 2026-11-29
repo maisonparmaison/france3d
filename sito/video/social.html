@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<base href="../">
+<title>Visuels réseaux · France Maison par Maison</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900&display=block" rel="stylesheet">
+<script type="importmap">{ "imports": { "three": "./vendor/three.module.min.js", "three/addons/": "./vendor/addons/" } }</script>
+<style>
+  :root { --ink: #152033; --giallo: #FFC93C; --rosso: #D3252B; --verde: #2E9B55; --grigio: #5B6475; }
+  html, body { margin: 0; overflow: hidden; background: #8EBFD2; font-family: 'Nunito', sans-serif; }
+  #mappa { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+  #ov { position: absolute; inset: 0; }
+  .forte { color: #fff; font-weight: 900; -webkit-text-stroke: 16px var(--ink); paint-order: stroke fill; text-transform: uppercase; letter-spacing: 1px; text-align: center; line-height: 1.05; }
+  .g { color: var(--giallo); }
+  .box { background: #fff; border: 8px solid var(--ink); border-radius: 36px; box-shadow: 0 14px 0 rgba(21,32,51,.3); }
+  .pill { display: inline-block; background: rgba(255,255,255,.95); border: 5px solid var(--ink); border-radius: 999px; padding: 8px 30px; font-size: 40px; font-weight: 900; color: var(--ink); box-shadow: 0 6px 0 rgba(21,32,51,.25); }
+  .rank { position: absolute; left: 40px; top: 40px; width: 150px; height: 150px; border-radius: 50%; background: var(--giallo); border: 9px solid var(--ink); display: flex; align-items: center; justify-content: center; font-size: 76px; font-weight: 900; color: var(--ink); box-shadow: 0 10px 0 rgba(21,32,51,.3); }
+  .rg { display: flex; align-items: center; gap: 18px; border: 6px solid var(--ink); border-radius: 26px; background: #EEF1F6; padding: 12px 22px; margin-top: 14px; }
+  .rg b { font-size: 60px; width: 80px; text-align: center; } .rg .n { font-size: 46px; font-weight: 900; color: var(--ink); line-height: 1.05; flex: 1; } .rg .n small { display: block; font-size: 28px; color: var(--grigio); }
+  .rg .v { font-size: 50px; font-weight: 900; color: var(--ink); }
+</style>
+</head>
+<body>
+<canvas id="mappa"></canvas>
+<div id="ov"></div>
+<script type="module" src="video/social.js"></script>
+</body>
+</html>

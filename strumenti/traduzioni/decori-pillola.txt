@@ -1,0 +1,16 @@
+@@ DE
+    testo.textContent = '💰 Ricarica crediti';
+@@ PARA
+    testo.textContent = '💰 Recharge tes crédits';
+@@ FIM
+@@ DE
+      const base = ['💰 Ricarica crediti', '🎨 Casa dentro e fuori', '🏰 Castelli e ville', '🛵 Bici, Vespa e auto', '🎁 Fino a +50% crediti'];
+      return r && (!r.attiva || this.giorniA(r.scade) <= 5) ? ['🔄 Rinnova la casa', ...base] : base;
+    };
+    const seli = ['NOVITÀ', '+50%', '🏰 1 PER REGIONE'];
+@@ PARA
+      const base = ['💰 Recharge tes crédits', '🎨 Maison dedans et dehors', '🏰 Châteaux et villas', '🛵 Vélo, scooter et voiture', '🎁 Jusqu’à +50 % de crédits'];
+      return r && (!r.attiva || this.giorniA(r.scade) <= 5) ? ['🔄 Renouvelle ta maison', ...base] : base;
+    };
+    const seli = ['NOUVEAU', '+50 %', '🏰 1 PAR RÉGION'];
+@@ FIM

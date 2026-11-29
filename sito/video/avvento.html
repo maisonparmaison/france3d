@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<base href="../">
+<title>Registra reel avvento · Italia Casa per Casa</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900&display=block" rel="stylesheet">
+<script type="importmap">{ "imports": { "three": "./vendor/three.module.min.js", "three/addons/": "./vendor/addons/" } }</script>
+<style>
+  :root { --ink: #152033; --giallo: #FFC93C; --rosso: #D3252B; --verde: #2E7D3A; --az: #3FA9F5; --grigio: #5B6475; }
+  html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: #1B2E55; font-family: 'Nunito', sans-serif; }
+  #mappa { position: absolute; inset: 0; width: 1080px; height: 1920px; display: block; }
+  #velo { position: absolute; inset: 0; background: #fff; opacity: 0; pointer-events: none; z-index: 8; }
+  #buio { position: absolute; inset: 0; background: rgba(10, 16, 40, .62); opacity: 0; z-index: 3; }
+  .forte { color: #fff; font-weight: 900; -webkit-text-stroke: 16px var(--ink); paint-order: stroke fill; text-transform: uppercase; letter-spacing: 1px; }
+  .forte .g, .g { color: var(--giallo); }
+  .forte .r { color: #FF6B6B; }
+  #sott { position: absolute; left: 40px; right: 40px; top: 1330px; text-align: center; font-size: 92px; line-height: 1.1; z-index: 6; }
+  #fisso { position: absolute; left: 50%; top: 1588px; transform: translateX(-50%); white-space: nowrap; background: rgba(255, 255, 255, .94); color: var(--ink); font-size: 36px; font-weight: 900; border: 4px solid var(--ink); border-radius: 999px; padding: 6px 26px; box-shadow: 0 5px 0 rgba(21,32,51,.25); z-index: 6; }
+  .stamp { position: absolute; left: 0; right: 0; text-align: center; opacity: 0; line-height: 1.04; z-index: 5; }
+  .el { position: absolute; opacity: 0; z-index: 4; }
+  #tags .tg { position: absolute; transform: translate(-50%, -100%); background: #FFE3D6; border: 7px solid var(--ink); border-radius: 999px; padding: 8px 30px; font-size: 52px; font-weight: 900; color: var(--ink); white-space: nowrap; box-shadow: 0 8px 0 rgba(21,32,51,.3); z-index: 3; }
+  #cal { left: 60px; right: 60px; top: 260px; background: #FFF6E6; border: 9px solid var(--ink); border-radius: 40px; box-shadow: 0 16px 0 rgba(21,32,51,.35); padding: 0 0 26px; overflow: hidden; }
+  #cal .h { background: var(--rosso); color: #fff; font-size: 52px; font-weight: 900; text-align: center; padding: 14px 0; border-bottom: 8px solid var(--ink); }
+  #cal .gr { display: grid; grid-template-columns: repeat(6, 1fr); gap: 14px; padding: 22px 22px 0; }
+  #cal .gr i { position: relative; height: 128px; border-radius: 18px; border: 5px solid var(--ink); background: var(--verde); color: #fff; font-style: normal; font-size: 54px; font-weight: 900; display: flex; align-items: center; justify-content: center; box-shadow: 0 6px 0 rgba(21,32,51,.3); }
+  #cal .gr i:nth-child(3n) { background: var(--rosso); } #cal .gr i:nth-child(4n+1) { background: #C9962E; }
+  #cal .gr i.ap { background: #fff; color: var(--ink); font-size: 60px; }
+  #cal .gr i.preso::after { content: 'PRESO'; position: absolute; left: -6px; right: -6px; top: 44px; background: var(--ink); color: var(--giallo); font-size: 24px; text-align: center; transform: rotate(-12deg); border-radius: 6px; }
+  #cal .gr i.tuo { background: var(--giallo); color: var(--ink); outline: 8px solid #fff; }
+  #chip { left: 40px; right: 40px; top: 230px; background: #fff; border: 7px solid var(--ink); border-radius: 999px; padding: 14px 26px; font-size: 40px; font-weight: 800; color: var(--ink); text-align: center; box-shadow: 0 10px 0 rgba(21,32,51,.3); line-height: 1.2; }
+  #chip b { font-weight: 900; }
+  #x2 { left: 0; right: 0; top: 760px; text-align: center; }
+  #x2 span { display: inline-block; background: var(--giallo); border: 9px solid var(--ink); border-radius: 40px; padding: 8px 44px; font-size: 110px; font-weight: 900; color: var(--ink); box-shadow: 0 14px 0 rgba(21,32,51,.35); }
+  #dm { left: 90px; right: 90px; top: 380px; background: #fff; border: 8px solid var(--ink); border-radius: 36px; box-shadow: 0 14px 0 rgba(21,32,51,.3); padding: 24px 28px 28px; }
+  #dm .t { display: flex; align-items: center; gap: 18px; font-size: 42px; font-weight: 900; color: var(--ink); border-bottom: 4px solid #E5E8EE; padding-bottom: 18px; }
+  #dm .t b { width: 90px; height: 90px; border-radius: 50%; background: linear-gradient(135deg, #FFC93C, #E0473C); border: 5px solid var(--ink); display: flex; align-items: center; justify-content: center; font-size: 50px; }
+  #dm .msg { margin: 30px 0 0 auto; width: fit-content; background: #3797F0; color: #fff; font-size: 64px; font-weight: 900; border-radius: 40px; padding: 14px 40px; opacity: 0; }
+  #dm .in { margin-top: 30px; border: 4px solid #D5D9E0; border-radius: 999px; padding: 14px 28px; font-size: 44px; font-weight: 800; color: var(--grigio); display: flex; justify-content: space-between; }
+  #dm .in em { font-style: normal; color: #3797F0; font-weight: 900; }
+  #contatti { left: 80px; right: 80px; top: 300px; background: #fff; border: 8px solid var(--ink); border-radius: 36px; box-shadow: 0 14px 0 rgba(21,32,51,.3); padding: 20px 26px; }
+  #contatti .h { font-size: 44px; font-weight: 900; color: var(--grigio); margin-bottom: 10px; text-align: center; }
+  #contatti .r { display: flex; align-items: center; gap: 22px; padding: 12px 0; opacity: 0; }
+  #contatti .r b { width: 120px; height: 120px; border-radius: 50%; border: 6px solid var(--ink); display: flex; align-items: center; justify-content: center; font-size: 70px; flex: none; }
+  #contatti .r span { font-size: 46px; font-weight: 900; color: var(--ink); flex: 1; line-height: 1.15; } #contatti .r span small { display: block; font-size: 32px; color: var(--grigio); }
+  #contatti .r em { font-style: normal; font-size: 40px; font-weight: 900; color: #fff; background: var(--az); border: 5px solid var(--ink); border-radius: 999px; padding: 4px 22px; }
+  #aereo { left: 0; top: 0; font-size: 150px; z-index: 5; }
+  #monete i { position: absolute; left: 0; top: 0; font-style: normal; font-size: 80px; opacity: 0; z-index: 4; }
+  #tocco { position: absolute; width: 130px; height: 130px; margin: -65px 0 0 -65px; border-radius: 50%; background: rgba(255,255,255,.55); border: 6px solid #fff; opacity: 0; pointer-events: none; z-index: 9; }
+</style>
+</head>
+<body>
+<canvas id="mappa"></canvas>
+<div id="tags"></div>
+<div id="buio"></div>
+<div id="cal" class="el"><div class="h">🎄 CALENDARIO DELL'AVVENTO</div><div class="gr"></div></div>
+<div id="chip" class="el">🎁 <b>Avvento 7/12</b>: oggi è offerto da <b>IL TUO NEGOZIO</b> · tesoro ×2</div>
+<div id="x2" class="el"><span>🎁 TESORO ×2</span></div>
+<div id="monete"></div>
+<div id="dm" class="el"><div class="t"><b>🏠</b>italiacasapercasa</div><div class="msg">NATALE 🎄</div><div class="in"><span class="tx">Messaggio…</span><em>Invia</em></div></div>
+<div id="contatti" class="el"><div class="h">📤 Invia a…</div>
+  <div class="r"><b style="background:#FFE3D6">☕</b><span>Luca<small>ha un bar</small></span><em>INVIA</em></div>
+  <div class="r"><b style="background:#E2F3E5">🥐</b><span>Anna<small>ha una pasticceria</small></span><em>INVIA</em></div></div>
+<div id="aereo" class="el">✈️</div>
+<div id="velo"></div>
+<div id="stampi"></div>
+<div id="tocco"></div>
+<div id="sott" class="forte"></div>
+<div id="fisso">🎄 Natale sulla mappa · scrivi NATALE in direct</div>
+<script type="module" src="video/avvento.js"></script>
+</body>
+</html>

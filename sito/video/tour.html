@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<base href="../">
+<title>Registra reel tour · Italia Casa per Casa</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900&display=block" rel="stylesheet">
+<script type="importmap">{ "imports": { "three": "./vendor/three.module.min.js", "three/addons/": "./vendor/addons/" } }</script>
+<style>
+  :root { --ink: #152033; --giallo: #FFC93C; --rosso: #E0473C; --verde: #2E9B55; --blu: #3FA9F5; --grigio: #5B6475; }
+  html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: #8EBFD2; font-family: 'Nunito', sans-serif; }
+  #mappa { position: absolute; inset: 0; width: 1080px; height: 1920px; display: block; }
+  #velo { position: absolute; inset: 0; background: #fff; opacity: 0; pointer-events: none; z-index: 6; }
+  #vignetta { position: absolute; inset: 0; pointer-events: none; opacity: 0; background: radial-gradient(ellipse at 50% 45%, transparent 55%, rgba(10, 15, 50, .6) 100%); }
+  .forte { color: #fff; font-weight: 900; -webkit-text-stroke: 16px var(--ink); paint-order: stroke fill; text-transform: uppercase; letter-spacing: 1px; }
+  .forte .g, .g { color: var(--giallo); }
+  #sott { position: absolute; left: 40px; right: 40px; top: 1330px; text-align: center; font-size: 92px; line-height: 1.1; z-index: 5; }
+  #fisso { position: absolute; left: 50%; top: 1588px; transform: translateX(-50%); white-space: nowrap; background: rgba(255, 255, 255, .94); color: var(--ink); font-size: 36px; font-weight: 900; border: 4px solid var(--ink); border-radius: 999px; padding: 6px 26px; box-shadow: 0 5px 0 rgba(21,32,51,.25); z-index: 5; }
+  .stamp { position: absolute; left: 0; right: 0; text-align: center; opacity: 0; line-height: 1.04; z-index: 4; }
+  .el { position: absolute; opacity: 0; z-index: 3; }
+  #tags .tg { position: absolute; transform: translate(-50%, -100%); background: #fff; border: 7px solid var(--ink); border-radius: 999px; padding: 6px 26px; font-size: 52px; font-weight: 900; color: var(--ink); white-space: nowrap; box-shadow: 0 8px 0 rgba(21,32,51,.3); z-index: 3; }
+  #tags .tg.oro { background: var(--giallo); } #tags .tg.gratis { background: #E8F6EC; border-color: var(--verde); }
+  #prezzo { left: 0; right: 0; top: 1080px; text-align: center; }
+  #prezzo span { display: inline-block; background: var(--giallo); border: 9px solid var(--ink); border-radius: 40px; padding: 10px 40px 14px; font-size: 84px; font-weight: 900; color: var(--ink); box-shadow: 0 14px 0 rgba(21,32,51,.3); }
+  #prezzo small { display: block; font-size: 40px; letter-spacing: 1px; }
+  #contatti { left: 80px; right: 80px; top: 300px; background: #fff; border: 8px solid var(--ink); border-radius: 36px; box-shadow: 0 14px 0 rgba(21,32,51,.3); padding: 20px 26px; }
+  #contatti .h { font-size: 44px; font-weight: 900; color: var(--grigio); margin-bottom: 10px; text-align: center; }
+  #contatti .r { display: flex; align-items: center; gap: 22px; padding: 12px 0; opacity: 0; }
+  #contatti .r b { width: 120px; height: 120px; border-radius: 50%; border: 6px solid var(--ink); display: flex; align-items: center; justify-content: center; font-size: 70px; flex: none; }
+  #contatti .r span { font-size: 46px; font-weight: 900; color: var(--ink); flex: 1; line-height: 1.15; } #contatti .r span small { display: block; font-size: 32px; color: var(--grigio); }
+  #contatti .r em { font-style: normal; font-size: 40px; font-weight: 900; color: #fff; background: var(--blu); border: 5px solid var(--ink); border-radius: 999px; padding: 4px 22px; }
+  #aereo { left: 0; top: 0; font-size: 150px; z-index: 4; }
+  #tocco { position: absolute; width: 130px; height: 130px; margin: -65px 0 0 -65px; border-radius: 50%; background: rgba(255,255,255,.55); border: 6px solid #fff; opacity: 0; pointer-events: none; z-index: 7; }
+  #coriandoli i { position: absolute; left: 0; top: 0; font-style: normal; font-size: 80px; opacity: 0; z-index: 3; }
+</style>
+</head>
+<body>
+<canvas id="mappa"></canvas>
+<div id="vignetta"></div>
+<div id="tags"></div>
+<div id="prezzo" class="el"><span><small>LA CASA</small>990 💰 · per sempre</span></div>
+<div id="coriandoli"></div>
+<div id="contatti" class="el"><div class="h">📤 Invia a…</div>
+  <div class="r"><b style="background:#FFE3EF">🏚️</b><span>Luca<small>casa ancora vuota</small></span><em>INVIA</em></div>
+  <div class="r"><b style="background:#D5F7EF">🛋️</b><span>Giulia<small>ama arredare</small></span><em>INVIA</em></div></div>
+<div id="aereo" class="el">✈️</div>
+<div id="velo"></div>
+<div id="stampi"></div>
+<div id="tocco"></div>
+<div id="sott" class="forte"></div>
+<div id="fisso">🏠 Casa con 5 stanze · link in bio</div>
+<script type="module" src="video/tour.js"></script>
+</body>
+</html>

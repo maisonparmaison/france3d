@@ -1,0 +1,112 @@
+@@ DE
+// Noite (pelo sol em Roma), luzes das cidades, fogos de artifício e o calendário italiano de festas.
+// Testes: ?notte=1 / ?notte=0 forçam a noite; ?fuochi=capodanno|ferragosto|repubblica|patrono|elezione forçam uma festa.
+@@ PARA
+// Noite (pelo sol em Paris), luzes das cidades, fogos de artifício e o calendário francês de festas.
+// Testes: ?notte=1 / ?notte=0 forçam a noite; ?fuochi=capodanno|luglio14|patrono|elezione|frecce forçam uma festa.
+@@ FIM
+@@ DE
+// nascer e pôr do sol em Roma (aproximação astronômica, erro de poucos minutos); devolve horas UTC
+@@ PARA
+// nascer e pôr do sol em Paris (aproximação astronômica, erro de poucos minutos); devolve horas UTC
+@@ FIM
+@@ DE
+  const decl = 23.44 * Math.sin(2 * Math.PI * (284 + N) / 365) * RAD, lat = 41.9 * RAD;
+@@ PARA
+  const decl = 23.44 * Math.sin(2 * Math.PI * (284 + N) / 365) * RAD, lat = 46.6 * RAD;   // centro da França (Paris 48.9, Marseille 43.3)
+@@ FIM
+@@ DE
+  const mezzodi = 12 - 12.5 / 15 - eqt / 60;
+@@ PARA
+  const mezzodi = 12 - 2.5 / 15 - eqt / 60;
+@@ FIM
+@@ DE
+// data e hora em Roma
+@@ PARA
+// data e hora em Paris
+@@ FIM
+@@ DE
+// padroeiros das grandes cidades: [comune, sigla, mm-dd, festa]
+export const PATRONI = [
+  ['Roma', 'RM', '06-29', 'Santi Pietro e Paolo'], ['Milano', 'MI', '12-07', 'Sant’Ambrogio'], ['Napoli', 'NA', '09-19', 'San Gennaro'],
+  ['Torino', 'TO', '06-24', 'San Giovanni'], ['Genova', 'GE', '06-24', 'San Giovanni Battista'], ['Firenze', 'FI', '06-24', 'San Giovanni'],
+  ['Palermo', 'PA', '07-15', 'Santa Rosalia'], ['Bologna', 'BO', '10-04', 'San Petronio'], ['Bari', 'BA', '05-09', 'San Nicola'],
+  ['Catania', 'CT', '02-05', 'Sant’Agata'], ['Venezia', 'VE', '04-25', 'San Marco'], ['Padova', 'PD', '06-13', 'Sant’Antonio'],
+  ['Trieste', 'TS', '11-03', 'San Giusto'], ['Brescia', 'BS', '02-15', 'Santi Faustino e Giovita'], ['Parma', 'PR', '01-13', 'Sant’Ilario'],
+  ['Modena', 'MO', '01-31', 'San Geminiano'], ['Siracusa', 'SR', '12-13', 'Santa Lucia'], ['Salerno', 'SA', '09-21', 'San Matteo'],
+  ['Lecce', 'LE', '08-26', 'Sant’Oronzo'], ['Bergamo', 'BG', '08-26', 'Sant’Alessandro'], ['Trento', 'TN', '06-26', 'San Vigilio'],
+  ['Ancona', 'AN', '05-04', 'San Ciriaco'], ['Cagliari', 'CA', '10-30', 'San Saturnino'], ['Pescara', 'PE', '10-10', 'San Cetteo'],
+  ['Rimini', 'RN', '10-14', 'San Gaudenzo'], ['Ravenna', 'RA', '07-23', 'Sant’Apollinare'], ['Ferrara', 'FE', '04-23', 'San Giorgio'],
+  ['Novara', 'NO', '01-22', 'San Gaudenzio'], ['Piacenza', 'PC', '07-04', 'Sant’Antonino'], ['Messina', 'ME', '06-03', 'Madonna della Lettera'],
+  ['Perugia', 'PG', '01-29', 'San Costanzo'], ['Monza', 'MB', '06-24', 'San Giovanni Battista'], ['Livorno', 'LI', '05-22', 'Santa Giulia'],
+  ['Taranto', 'TA', '05-10', 'San Cataldo'], ['Reggio nell’Emilia', 'RE', '11-24', 'San Prospero'], ['La Spezia', 'SP', '03-19', 'San Giuseppe'],
+  ['Udine', 'UD', '07-12', 'Santi Ermacora e Fortunato'], ['Sassari', 'SS', '08-14', 'Discesa dei Candelieri'],
+];
+// Redentore em Venezia: sábado antes do 3º domingo de julho
+function redentore(ano) {
+  const d = new Date(Date.UTC(ano, 6, 1)), primoDom = 1 + ((7 - d.getUTCDay()) % 7);
+  return `07-${String(primoDom + 14 - 1).padStart(2, '0')}`;
+}
+
+const PAL = { oro: ['#FFD66B', '#FFF1B8'], rosso: ['#FF5A4E', '#FFC2B8'], verde: ['#3FE07A', '#C9FFD9'], bianco: ['#FFFFFF', '#DDE8FF'], blu: ['#5AA8FF', '#CDE6FF'], rosa: ['#FF6FB5', '#FFD0EA'] };
+const TRICOLORE = ['verde', 'bianco', 'rosso'];
+@@ PARA
+// fêtes locais das grandes cidades (padroeiros e festas tradicionais de data fixa): [commune, département, mm-dd, festa]
+export const PATRONI = [
+  ['Paris', '75', '01-03', 'la Sainte-Geneviève'], ['Lyon', '69', '12-08', 'la Fête des Lumières'],
+  ['Marseille', '13', '08-15', 'l’Assomption à Notre-Dame-de-la-Garde'], ['Nice', '06', '10-08', 'la Sainte-Réparate'],
+  ['Strasbourg', '67', '12-13', 'la Sainte-Odile'], ['Nancy', '54', '12-06', 'la Saint-Nicolas'], ['Metz', '57', '12-06', 'la Saint-Nicolas'],
+  ['Orléans', '45', '05-08', 'les Fêtes johanniques'], ['Rouen', '76', '05-30', 'la fête de Jeanne d’Arc'],
+  ['Montpellier', '34', '08-16', 'la Saint-Roch'], ['Ajaccio', '2A', '03-18', 'la Madunnuccia'], ['Bastia', '2B', '06-24', 'la Saint-Jean'],
+  ['Brest', '29', '05-19', 'la Saint-Yves'], ['Quimper', '29', '05-19', 'la Saint-Yves'], ['Toulouse', '31', '11-29', 'la Saint-Sernin'],
+];
+// Braderie de Lille: 1º sábado de setembro
+function braderie(ano) {
+  const d = new Date(Date.UTC(ano, 8, 1)), primoSab = 1 + ((6 - d.getUTCDay() + 7) % 7);
+  return `09-${String(primoSab).padStart(2, '0')}`;
+}
+
+const PAL = { oro: ['#FFD66B', '#FFF1B8'], rosso: ['#FF5A4E', '#FFC2B8'], verde: ['#3FE07A', '#C9FFD9'], bianco: ['#FFFFFF', '#DDE8FF'], blu: ['#5AA8FF', '#CDE6FF'], rosa: ['#FF6FB5', '#FFD0EA'] };
+const TRICOLORE = ['blu', 'bianco', 'rosso'];
+@@ FIM
+@@ DE
+    const ferragosto = (r.md === '08-14' || r.md === '08-15') && r.ora >= 20;
+    const repubblica = r.md === '06-02' && r.ora >= 20;
+    if (capodanno || forca === 'capodanno') { top.slice(0, 45).forEach(l => citta(l, 0.45)); avvisi.push('🎆 Buon anno da Italia Casa per Casa!'); }
+    if (ferragosto || forca === 'ferragosto') { top.slice(0, 40).forEach(l => citta(l, 0.35)); avvisi.push('🎆 Buon Ferragosto!'); }
+    if (repubblica || forca === 'repubblica') { top.slice(0, 30).forEach(l => citta(l, 0.3, TRICOLORE)); avvisi.push('🇮🇹 Festa della Repubblica'); }
+    if (halloweenAttivo(agora)) avvisi.push('🎃 Buon Halloween! Quale città fa più paura?');
+    // Frecce Tricolori: desligadas do calendário automático (o dono liga perto de 2 de junho); prévia com ?fuochi=frecce
+    const frecce = forca === 'frecce';
+    if (frecce && !avvisi.includes('🇮🇹 Festa della Repubblica')) avvisi.push('🇮🇹 Festa della Repubblica: passano le Frecce Tricolori!');
+@@ PARA
+    // 14 juillet: aviso o dia todo; fogos à noite (e na véspera, noite dos bals des pompiers, fogos menores)
+    const luglio14 = r.md === '07-14', vigilia14 = r.md === '07-13' && r.ora >= 21;
+    if (capodanno || forca === 'capodanno') { top.slice(0, 45).forEach(l => citta(l, 0.45)); avvisi.push('🎆 Bonne année de la part de France Maison par Maison !'); }
+    if (luglio14 || forca === 'luglio14') { if (r.ora >= 21 || forca === 'luglio14') top.slice(0, 45).forEach(l => citta(l, 0.4, TRICOLORE)); avvisi.push('🇫🇷 Bonne fête nationale ! Vive le 14 juillet !'); }
+    if (vigilia14) top.slice(0, 15).forEach(l => citta(l, 0.15, TRICOLORE));
+    if (r.md === '06-21') avvisi.push('🎶 C’est la Fête de la musique ! Quelle ville fait le plus de bruit ?');
+    if (halloweenAttivo(agora)) avvisi.push('🎃 Joyeux Halloween ! Quelle ville fait le plus peur ?');
+    // Patrouille de France: desligada do calendário automático (o dono liga perto de 14 de julho); prévia com ?fuochi=frecce
+    const frecce = forca === 'frecce';
+    if (frecce && !avvisi.some(a => a.startsWith('🇫🇷'))) avvisi.push('🇫🇷 14 juillet : la Patrouille de France passe au-dessus de la carte !');
+@@ FIM
+@@ DE
+    const patroni = PATRONI.map(([n, s, md, festa]) => ({ c: this.comune(n, s), md, festa })).concat([{ c: this.comune('Venezia', 'VE'), md: redentore(r.ano), festa: 'Festa del Redentore' }]);
+    for (const p of patroni) if (p.c && (p.md === r.md || (forca === 'patrono' && p.c.nome === 'Napoli'))) {
+      avvisi.push(`🎆 Oggi è ${p.festa} a ${p.c.nome}`);
+@@ PARA
+    const patroni = PATRONI.map(([n, s, md, festa]) => ({ c: this.comune(n, s), md, festa })).concat([{ c: this.comune('Lille', '59'), md: braderie(r.ano), festa: 'la Braderie' }]);
+    for (const p of patroni) if (p.c && (p.md === r.md || (forca === 'patrono' && p.c.nome === 'Lyon'))) {
+      avvisi.push(`🎆 Aujourd’hui, c’est ${p.festa} à ${p.c.nome}`);
+@@ FIM
+@@ DE
+      avvisi.push(`🏛 Eletto il nuovo Presidente: @${pc.conta}`);
+@@ PARA
+      avvisi.push(`🏛 Nouveau Président de la République élu : @${pc.conta}`);
+@@ FIM
+@@ DE
+  // ---------- Frecce Tricolori: 3 rastros de fumaça (verde, branco, vermelho) de Torino a Bari, passando por Roma ----------
+@@ PARA
+  // ---------- Patrouille de France: 3 rastros de fumaça (azul, branco, vermelho) de Lille a Marseille, passando por Paris ----------
+@@ FIM

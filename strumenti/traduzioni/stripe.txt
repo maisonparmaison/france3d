@@ -1,0 +1,66 @@
+@@ DE
+    $url = $p['checkout'] . (str_contains($p['checkout'], '?') ? '&' : '?') . 'sck=c' . $id . '&email=' . rawurlencode((string)$u['email']);
+    conti_traccia('checkout', (string)$p['id'], (string)($d['da'] ?? ''), $id);   // foi para a Hotmart
+@@ PARA
+    $url = $p['checkout'] . (str_contains($p['checkout'], '?') ? '&' : '?') . 'client_reference_id=c' . $id . '&prefilled_email=' . rawurlencode((string)$u['email']);
+    conti_traccia('checkout', (string)$p['id'], (string)($d['da'] ?? ''), $id);   // foi para a Stripe
+@@ FIM
+@@ DE
+    // a Hotmart não leva metadata: fica no log (só acrescenta) e na conta
+@@ PARA
+    // fica no log (só acrescenta) e na conta
+@@ FIM
+@@ DE
+// e devolve o id, que vai como "sck" no link da Hotmart. Só aparece no mapa depois que hotmart.php confirma o pagamento.
+@@ PARA
+// e devolve o id, que vai como "client_reference_id" no link da Stripe. Só aparece no mapa depois que stripe.php confirma o pagamento.
+@@ FIM
+@@ DE
+// funil da recarga por dia (UTC): apre (de onde) → pacco → annulla / checkout (foi para a Hotmart); pessoas = contas diferentes
+@@ PARA
+// funil da recarga por dia (UTC): apre (de onde) → pacco → annulla / checkout (foi para a Stripe); pessoas = contas diferentes
+@@ FIM
+@@ DE
+'hotmart_crediti' => $hot,
+@@ PARA
+'stripe_crediti' => $hot,
+@@ FIM
+@@ DE
+// Recuperação de carrinho: e-mail em italiano (1 vez por pedido) para quem foi ao pagamento da Hotmart e não pagou.
+@@ PARA
+// Recuperação de carrinho: e-mail em francês (1 vez por pedido) para quem foi ao pagamento da Stripe e não pagou.
+@@ FIM
+@@ DE
+// Usado por api/conto.php (site) e api/hotmart.php (recargas). Não é chamado direto pelo navegador.
+@@ PARA
+// Usado por api/conto.php (site) e api/_pagamenti.php (recargas, via stripe.php). Não é chamado direto pelo navegador.
+@@ FIM
+@@ DE
+//   transazioni.json        recargas da Hotmart já processadas (não credita 2 vezes)
+@@ PARA
+//   transazioni.json        recargas da Stripe já processadas (não credita 2 vezes)
+@@ FIM
+@@ DE
+// id da conta = hash do e-mail (com APP_SECRET): a Hotmart manda o e-mail do comprador e acha a conta sem cadastro extra.
+@@ PARA
+// id da conta = hash do e-mail (com APP_SECRET): a Stripe manda o e-mail do comprador e acha a conta sem cadastro extra.
+@@ FIM
+@@ DE
+// ---------- recargas da Hotmart (chamado por hotmart.php) ----------
+// acha o pacote pelo id do produto na Hotmart (crediti.json pacchi[].hotmart) ou pelo número de créditos no nome do produto
+function conti_pacco_di(string $prodId, string $nome, string $offerta = ''): ?array {
+    $pacchi = (array)(conti_cfg()['pacchi'] ?? []);
+    foreach ($pacchi as $p) if ($offerta !== '' && (string)($p['offerta'] ?? '') === $offerta) return $p;   // 1 produto, 6 ofertas (código off=...)
+    foreach ($pacchi as $p) if ($prodId !== '' && (string)($p['hotmart'] ?? '') === $prodId) return $p;
+@@ PARA
+// ---------- recargas pagas na Stripe (chamado por _pagamenti.php) ----------
+// acha o pacote pela metadata "offerta" do Payment Link (= id do pacote em crediti.json, ex. p10) ou pelo número de créditos no nome
+function conti_pacco_di(string $prodId, string $nome, string $offerta = ''): ?array {
+    $pacchi = (array)(conti_cfg()['pacchi'] ?? []);
+    foreach ($pacchi as $p) if ($offerta !== '' && ((string)$p['id'] === $offerta || (string)($p['offerta'] ?? '') === $offerta)) return $p;
+@@ FIM
+@@ DE
+    $link .= (str_contains($link, '?') ? '&' : '?') . http_build_query(['sck' => $p['id'], 'email' => $p['email'], 'name' => $p['nome']] + ($mis ? ['checkoutMode' => '10'] : []));
+@@ PARA
+    $link .= (str_contains($link, '?') ? '&' : '?') . http_build_query(['client_reference_id' => $p['id'], 'prefilled_email' => $p['email']]);
+@@ FIM

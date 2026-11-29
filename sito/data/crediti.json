@@ -1,0 +1,1455 @@
+{
+  "euro": 100,
+  "giornaliero": {
+    "base": 2,
+    "serie": [
+      [
+        30,
+        100
+      ],
+      [
+        7,
+        20
+      ]
+    ]
+  },
+  "decora": {
+    "regalo_con_casa": 490,
+    "regalo": 990
+  },
+  "tesori": {
+    "citta": 2,
+    "negozio": 3,
+    "max": 5,
+    "negozi": "tutti"
+  },
+  "ricarica_aperta": true,
+  "prima_ricarica": {
+    "bonus": 100,
+    "max": 1100
+  },
+  "limite_mese_euro": 150,
+  "email_giorno_max": 3000,
+  "pacchi": [
+    {
+      "id": "p5",
+      "prezzo": 4.99,
+      "crediti": 500,
+      "bonus": 0,
+      "offerta": "",
+      "checkout": "https://buy.stripe.com/test_4gM3cv8xo51L8T1gqW63K00"
+    },
+    {
+      "id": "p10",
+      "prezzo": 9.99,
+      "crediti": 1100,
+      "bonus": 10,
+      "etichetta": "le plus choisi",
+      "offerta": "",
+      "checkout": "https://buy.stripe.com/test_3cI6oHaFweClb19b6C63K01"
+    },
+    {
+      "id": "p20",
+      "prezzo": 19.99,
+      "crediti": 2400,
+      "bonus": 20,
+      "offerta": "",
+      "checkout": "https://buy.stripe.com/test_14AdR9bJA51L4CL7Uq63K02"
+    },
+    {
+      "id": "p30",
+      "prezzo": 29.99,
+      "crediti": 3750,
+      "bonus": 25,
+      "offerta": "",
+      "checkout": "https://buy.stripe.com/test_7sY5kDbJA3XHd9h5Mi63K03"
+    },
+    {
+      "id": "p60",
+      "prezzo": 59.99,
+      "crediti": 7800,
+      "bonus": 30,
+      "offerta": "",
+      "checkout": "https://buy.stripe.com/test_eVqeVdcNE9i1b19caG63K04"
+    },
+    {
+      "id": "p100",
+      "prezzo": 99.99,
+      "crediti": 15000,
+      "bonus": 50,
+      "etichetta": "meilleure offre",
+      "offerta": "",
+      "checkout": "https://buy.stripe.com/test_8x2bJ1eVMam51qza2y63K05"
+    }
+  ],
+  "interni": {
+    "prezzo": 990,
+    "regalo": [
+      "divano",
+      "tavolo",
+      "sedia",
+      "letto",
+      "pianta",
+      "wc",
+      "lavandino"
+    ],
+    "pavimenti": [
+      [
+        "legno",
+        "Parquet",
+        "#C8955C"
+      ],
+      [
+        "noce",
+        "Noyer",
+        "#7B5233"
+      ],
+      [
+        "piastrelle",
+        "Carrelage",
+        "#E8E2D6"
+      ],
+      [
+        "marmo",
+        "Marbre",
+        "#F3F1EC"
+      ],
+      [
+        "cotto",
+        "Tomettes",
+        "#C9714A"
+      ],
+      [
+        "moquette",
+        "Moquette",
+        "#7C8DB5"
+      ],
+      [
+        "spina",
+        "Parquet à chevrons",
+        "#C89B6A"
+      ],
+      [
+        "rovere",
+        "Chêne clair",
+        "#D9B98C"
+      ],
+      [
+        "scacchi",
+        "Damier",
+        "#F4F1EA"
+      ],
+      [
+        "marmo_nero",
+        "Marbre noir",
+        "#2B2D33"
+      ],
+      [
+        "cemento",
+        "Béton ciré",
+        "#B8B4AC"
+      ]
+    ],
+    "pareti": [
+      "#FFF6E6",
+      "#F5DDAE",
+      "#F2C27B",
+      "#E8836B",
+      "#9ED1F2",
+      "#A7D98B",
+      "#C9A7F2",
+      "#FFFFFF",
+      "#2F4A6D",
+      "#3E6B4F",
+      "#F4A6C0",
+      "#FFD23F",
+      "#5B6475",
+      "#E8DCC8",
+      "#C25B4A",
+      "#23262E"
+    ]
+  },
+  "mobili": [
+    {
+      "id": "divano",
+      "icona": "🛋️",
+      "nome": "Canapé",
+      "prezzo": 0,
+      "cat": "soggiorno"
+    },
+    {
+      "id": "tavolo",
+      "icona": "🍽️",
+      "nome": "Table",
+      "prezzo": 0,
+      "cat": "cucina"
+    },
+    {
+      "id": "sedia",
+      "icona": "🪑",
+      "nome": "Chaise",
+      "prezzo": 0,
+      "cat": "cucina"
+    },
+    {
+      "id": "letto",
+      "icona": "🛏️",
+      "nome": "Lit",
+      "prezzo": 0,
+      "cat": "camera"
+    },
+    {
+      "id": "pianta",
+      "icona": "🪴",
+      "nome": "Plante",
+      "prezzo": 0,
+      "cat": "piante"
+    },
+    {
+      "id": "wc",
+      "icona": "🚽",
+      "nome": "WC",
+      "prezzo": 0,
+      "cat": "bagno"
+    },
+    {
+      "id": "lavandino",
+      "icona": "🚰",
+      "nome": "Lavabo",
+      "prezzo": 0,
+      "cat": "bagno"
+    },
+    {
+      "id": "mensola",
+      "icona": "📚",
+      "nome": "Étagère murale",
+      "prezzo": 20,
+      "cat": "parete"
+    },
+    {
+      "id": "specchio",
+      "icona": "🪞",
+      "nome": "Miroir mural",
+      "prezzo": 25,
+      "cat": "parete"
+    },
+    {
+      "id": "tappeto",
+      "icona": "🟥",
+      "nome": "Tapis",
+      "prezzo": 20,
+      "cat": "soggiorno"
+    },
+    {
+      "id": "comodino",
+      "icona": "🗄️",
+      "nome": "Table de chevet",
+      "prezzo": 20,
+      "cat": "camera"
+    },
+    {
+      "id": "quadro",
+      "icona": "🖼️",
+      "nome": "Tableau",
+      "prezzo": 20,
+      "cat": "parete"
+    },
+    {
+      "id": "lampada",
+      "icona": "💡",
+      "nome": "Lampe",
+      "prezzo": 25,
+      "cat": "luci"
+    },
+    {
+      "id": "tavolino",
+      "icona": "☕",
+      "nome": "Table basse",
+      "prezzo": 25,
+      "cat": "soggiorno"
+    },
+    {
+      "id": "poltrona",
+      "icona": "💺",
+      "nome": "Fauteuil",
+      "prezzo": 30,
+      "cat": "soggiorno"
+    },
+    {
+      "id": "orologio",
+      "icona": "🕰️",
+      "nome": "Horloge comtoise",
+      "prezzo": 30,
+      "cat": "lusso"
+    },
+    {
+      "id": "armadio",
+      "icona": "🚪",
+      "nome": "Armoire",
+      "prezzo": 40,
+      "cat": "camera"
+    },
+    {
+      "id": "libreria",
+      "icona": "📚",
+      "nome": "Bibliothèque",
+      "prezzo": 40,
+      "cat": "studio"
+    },
+    {
+      "id": "scrivania",
+      "icona": "🖥️",
+      "nome": "Bureau avec PC",
+      "prezzo": 60,
+      "cat": "studio"
+    },
+    {
+      "id": "tv",
+      "icona": "📺",
+      "nome": "Télé",
+      "prezzo": 60,
+      "cat": "soggiorno"
+    },
+    {
+      "id": "frigo",
+      "icona": "🧊",
+      "nome": "Réfrigérateur",
+      "prezzo": 50,
+      "cat": "cucina"
+    },
+    {
+      "id": "chitarra",
+      "icona": "🎸",
+      "nome": "Guitare",
+      "prezzo": 50,
+      "cat": "hobby"
+    },
+    {
+      "id": "doccia",
+      "icona": "🚿",
+      "nome": "Douche",
+      "prezzo": 50,
+      "cat": "bagno"
+    },
+    {
+      "id": "vasca",
+      "icona": "🛁",
+      "nome": "Baignoire",
+      "prezzo": 60,
+      "cat": "bagno"
+    },
+    {
+      "id": "cucina",
+      "icona": "🍳",
+      "nome": "Cuisine équipée",
+      "prezzo": 90,
+      "cat": "cucina"
+    },
+    {
+      "id": "camino",
+      "icona": "🔥",
+      "nome": "Cheminée",
+      "prezzo": 90,
+      "cat": "lusso"
+    },
+    {
+      "id": "acquario",
+      "icona": "🐠",
+      "nome": "Aquarium",
+      "prezzo": 120,
+      "cat": "lusso"
+    },
+    {
+      "id": "pianoforte",
+      "icona": "🎹",
+      "nome": "Piano",
+      "prezzo": 150,
+      "cat": "lusso"
+    },
+    {
+      "id": "divano_l",
+      "icona": "🛋️",
+      "nome": "Canapé d’angle",
+      "prezzo": 120,
+      "cat": "soggiorno",
+      "nuovo": true
+    },
+    {
+      "id": "poltrona_relax",
+      "icona": "💺",
+      "nome": "Fauteuil relax",
+      "prezzo": 60,
+      "cat": "soggiorno",
+      "nuovo": true
+    },
+    {
+      "id": "pouf",
+      "icona": "🟠",
+      "nome": "Pouf",
+      "prezzo": 15,
+      "cat": "soggiorno",
+      "nuovo": true
+    },
+    {
+      "id": "mobile_tv",
+      "icona": "📺",
+      "nome": "Meuble TV avec LED",
+      "prezzo": 140,
+      "cat": "soggiorno",
+      "nuovo": true
+    },
+    {
+      "id": "credenza",
+      "icona": "🗄️",
+      "nome": "Buffet",
+      "prezzo": 50,
+      "cat": "soggiorno",
+      "nuovo": true
+    },
+    {
+      "id": "tavolino_vetro",
+      "icona": "☕",
+      "nome": "Table basse en verre",
+      "prezzo": 45,
+      "cat": "soggiorno",
+      "nuovo": true
+    },
+    {
+      "id": "isola",
+      "icona": "🍳",
+      "nome": "Îlot de cuisine",
+      "prezzo": 110,
+      "cat": "cucina",
+      "nuovo": true
+    },
+    {
+      "id": "sgabello",
+      "icona": "🪑",
+      "nome": "Tabouret",
+      "prezzo": 15,
+      "cat": "cucina",
+      "nuovo": true
+    },
+    {
+      "id": "tavolo_tondo",
+      "icona": "🍽️",
+      "nome": "Table ronde avec chaises",
+      "prezzo": 60,
+      "cat": "cucina",
+      "nuovo": true
+    },
+    {
+      "id": "caffe",
+      "icona": "☕",
+      "nome": "Coin café",
+      "prezzo": 45,
+      "cat": "cucina",
+      "nuovo": true
+    },
+    {
+      "id": "forno_pizza",
+      "icona": "🍕",
+      "nome": "Four à pizza au feu de bois",
+      "prezzo": 190,
+      "cat": "cucina",
+      "nuovo": true
+    },
+    {
+      "id": "letto_singolo",
+      "icona": "🛏️",
+      "nome": "Lit simple",
+      "prezzo": 30,
+      "cat": "camera",
+      "nuovo": true
+    },
+    {
+      "id": "baldacchino",
+      "icona": "👑",
+      "nome": "Lit à baldaquin",
+      "prezzo": 290,
+      "cat": "camera",
+      "nuovo": true
+    },
+    {
+      "id": "cassettiera",
+      "icona": "🗄️",
+      "nome": "Commode",
+      "prezzo": 30,
+      "cat": "camera",
+      "nuovo": true
+    },
+    {
+      "id": "toeletta",
+      "icona": "💄",
+      "nome": "Coiffeuse avec miroir",
+      "prezzo": 70,
+      "cat": "camera",
+      "nuovo": true
+    },
+    {
+      "id": "postazione_gaming",
+      "icona": "🖥️",
+      "nome": "Setup gaming RVB",
+      "prezzo": 190,
+      "cat": "gaming",
+      "nuovo": true
+    },
+    {
+      "id": "sedia_gaming",
+      "icona": "🎮",
+      "nome": "Chaise gaming",
+      "prezzo": 70,
+      "cat": "gaming",
+      "nuovo": true
+    },
+    {
+      "id": "arcade",
+      "icona": "👾",
+      "nome": "Borne d’arcade",
+      "prezzo": 150,
+      "cat": "gaming",
+      "nuovo": true
+    },
+    {
+      "id": "lavatrice",
+      "icona": "🧺",
+      "nome": "Lave-linge",
+      "prezzo": 40,
+      "cat": "bagno",
+      "nuovo": true
+    },
+    {
+      "id": "mobile_bagno",
+      "icona": "🚰",
+      "nome": "Meuble double vasque",
+      "prezzo": 80,
+      "cat": "bagno",
+      "nuovo": true
+    },
+    {
+      "id": "jacuzzi",
+      "icona": "🫧",
+      "nome": "Baignoire balnéo",
+      "prezzo": 290,
+      "cat": "lusso",
+      "nuovo": true
+    },
+    {
+      "id": "lampada_arco",
+      "icona": "💡",
+      "nome": "Lampadaire arc",
+      "prezzo": 55,
+      "cat": "luci",
+      "nuovo": true
+    },
+    {
+      "id": "applique",
+      "icona": "💡",
+      "nome": "Applique murale",
+      "prezzo": 20,
+      "cat": "luci",
+      "nuovo": true
+    },
+    {
+      "id": "neon",
+      "icona": "💗",
+      "nome": "Néon AMOUR",
+      "prezzo": 60,
+      "cat": "luci",
+      "nuovo": true
+    },
+    {
+      "id": "palma",
+      "icona": "🌴",
+      "nome": "Palmier",
+      "prezzo": 30,
+      "cat": "piante",
+      "nuovo": true
+    },
+    {
+      "id": "limone",
+      "icona": "🍋",
+      "nome": "Citronnier",
+      "prezzo": 45,
+      "cat": "piante",
+      "nuovo": true
+    },
+    {
+      "id": "bonsai",
+      "icona": "🌳",
+      "nome": "Bonsaï",
+      "prezzo": 40,
+      "cat": "piante",
+      "nuovo": true
+    },
+    {
+      "id": "cactus",
+      "icona": "🌵",
+      "nome": "Cactus",
+      "prezzo": 15,
+      "cat": "piante",
+      "nuovo": true
+    },
+    {
+      "id": "fiori",
+      "icona": "💐",
+      "nome": "Vase de fleurs",
+      "prezzo": 20,
+      "cat": "piante",
+      "nuovo": true
+    },
+    {
+      "id": "tv_parete",
+      "icona": "📺",
+      "nome": "Télé murale",
+      "prezzo": 80,
+      "cat": "parete",
+      "nuovo": true
+    },
+    {
+      "id": "maglia",
+      "icona": "👕",
+      "nome": "Maillot de l’équipe encadré",
+      "prezzo": 50,
+      "cat": "parete",
+      "nuovo": true
+    },
+    {
+      "id": "bandiera",
+      "icona": "🇫🇷",
+      "nome": "Drapeau tricolore mural",
+      "prezzo": 20,
+      "cat": "parete",
+      "nuovo": true
+    },
+    {
+      "id": "poster",
+      "icona": "🖼️",
+      "nome": "Poster",
+      "prezzo": 15,
+      "cat": "parete",
+      "nuovo": true
+    },
+    {
+      "id": "orologio_parete",
+      "icona": "🕒",
+      "nome": "Horloge murale",
+      "prezzo": 20,
+      "cat": "parete",
+      "nuovo": true
+    },
+    {
+      "id": "calciobalilla",
+      "icona": "⚽",
+      "nome": "Baby-foot",
+      "prezzo": 120,
+      "cat": "hobby",
+      "nuovo": true
+    },
+    {
+      "id": "biliardo",
+      "icona": "🎱",
+      "nome": "Billard",
+      "prezzo": 390,
+      "cat": "hobby",
+      "nuovo": true
+    },
+    {
+      "id": "jukebox",
+      "icona": "🎵",
+      "nome": "Jukebox",
+      "prezzo": 150,
+      "cat": "hobby",
+      "nuovo": true
+    },
+    {
+      "id": "batteria",
+      "icona": "🥁",
+      "nome": "Batterie",
+      "prezzo": 90,
+      "cat": "hobby",
+      "nuovo": true
+    },
+    {
+      "id": "dj",
+      "icona": "🎧",
+      "nome": "Platines DJ",
+      "prezzo": 120,
+      "cat": "hobby",
+      "nuovo": true
+    },
+    {
+      "id": "tapis",
+      "icona": "🏃",
+      "nome": "Tapis de course",
+      "prezzo": 90,
+      "cat": "hobby",
+      "nuovo": true
+    },
+    {
+      "id": "cyclette",
+      "icona": "🚴",
+      "nome": "Vélo d’appartement",
+      "prezzo": 60,
+      "cat": "hobby",
+      "nuovo": true
+    },
+    {
+      "id": "albero_natale",
+      "icona": "🎄",
+      "nome": "Sapin de Noël",
+      "prezzo": 40,
+      "cat": "natale",
+      "nuovo": true
+    },
+    {
+      "id": "presepe",
+      "icona": "⭐",
+      "nome": "Crèche de Noël",
+      "prezzo": 60,
+      "cat": "natale",
+      "nuovo": true
+    },
+    {
+      "id": "regali",
+      "icona": "🎁",
+      "nome": "Cadeaux",
+      "prezzo": 15,
+      "cat": "natale",
+      "nuovo": true
+    },
+    {
+      "id": "statua",
+      "icona": "🏛️",
+      "nome": "Statue antique",
+      "prezzo": 190,
+      "cat": "lusso",
+      "nuovo": true
+    }
+  ],
+  "personaggio": [
+    {
+      "id": "cappello",
+      "icona": "🧢",
+      "nome": "Casquette",
+      "prezzo": 50,
+      "slot": "testa"
+    },
+    {
+      "id": "cappello_rovescio",
+      "icona": "🧢",
+      "nome": "Casquette à l’envers",
+      "prezzo": 50,
+      "slot": "testa",
+      "nuovo": true
+    },
+    {
+      "id": "berretto",
+      "icona": "🧶",
+      "nome": "Bonnet à pompon",
+      "prezzo": 50,
+      "slot": "testa",
+      "nuovo": true
+    },
+    {
+      "id": "borsalino",
+      "icona": "🎩",
+      "nome": "Chapeau élégant",
+      "prezzo": 90,
+      "slot": "testa"
+    },
+    {
+      "id": "cerchietto",
+      "icona": "🎀",
+      "nome": "Serre-tête à nœud",
+      "prezzo": 40,
+      "slot": "testa",
+      "nuovo": true
+    },
+    {
+      "id": "cuffie",
+      "icona": "🎧",
+      "nome": "Casque lumineux",
+      "prezzo": 90,
+      "slot": "testa",
+      "nuovo": true
+    },
+    {
+      "id": "corna",
+      "icona": "😈",
+      "nome": "Petites cornes",
+      "prezzo": 120,
+      "slot": "testa",
+      "nuovo": true
+    },
+    {
+      "id": "aureola",
+      "icona": "😇",
+      "nome": "Auréole",
+      "prezzo": 150,
+      "slot": "testa",
+      "nuovo": true
+    },
+    {
+      "id": "corona",
+      "icona": "👑",
+      "nome": "Couronne d’or",
+      "prezzo": 290,
+      "slot": "testa",
+      "nuovo": true
+    },
+    {
+      "id": "occhiali",
+      "icona": "🕶️",
+      "nome": "Lunettes de soleil",
+      "prezzo": 40,
+      "slot": "viso"
+    },
+    {
+      "id": "occhiali_cuore",
+      "icona": "💗",
+      "nome": "Lunettes cœur",
+      "prezzo": 60,
+      "slot": "viso",
+      "nuovo": true
+    },
+    {
+      "id": "visiera",
+      "icona": "🥽",
+      "nome": "Visière néon",
+      "prezzo": 120,
+      "slot": "viso",
+      "nuovo": true
+    },
+    {
+      "id": "occhi_stelle",
+      "icona": "🤩",
+      "nome": "Yeux étoilés",
+      "prezzo": 60,
+      "slot": "espressione",
+      "nuovo": true
+    },
+    {
+      "id": "occhi_cuore",
+      "icona": "😍",
+      "nome": "Yeux en cœur",
+      "prezzo": 60,
+      "slot": "espressione",
+      "nuovo": true
+    },
+    {
+      "id": "onde_lunghe",
+      "icona": "💁",
+      "nome": "Cheveux longs ondulés bicolores",
+      "prezzo": 150,
+      "slot": "capelli",
+      "nuovo": true
+    },
+    {
+      "id": "chignon_doppio",
+      "icona": "🍡",
+      "nome": "Double chignon",
+      "prezzo": 120,
+      "slot": "capelli",
+      "nuovo": true
+    },
+    {
+      "id": "cresta",
+      "icona": "🤘",
+      "nome": "Crête rock",
+      "prezzo": 120,
+      "slot": "capelli",
+      "nuovo": true
+    },
+    {
+      "id": "anime",
+      "icona": "⚡",
+      "nome": "Cheveux manga",
+      "prezzo": 150,
+      "slot": "capelli",
+      "nuovo": true
+    },
+    {
+      "id": "tifoso",
+      "icona": "⚽",
+      "nome": "Maillot aux couleurs de l’équipe",
+      "prezzo": 90,
+      "slot": "sopra"
+    },
+    {
+      "id": "felpa",
+      "icona": "🧥",
+      "nome": "Sweat à capuche",
+      "prezzo": 120,
+      "slot": "sopra",
+      "nuovo": true
+    },
+    {
+      "id": "giacca_college",
+      "icona": "🏫",
+      "nome": "Veste college",
+      "prezzo": 150,
+      "slot": "sopra",
+      "nuovo": true
+    },
+    {
+      "id": "piumino",
+      "icona": "🧊",
+      "nome": "Doudoune",
+      "prezzo": 150,
+      "slot": "sopra",
+      "nuovo": true
+    },
+    {
+      "id": "crop_top",
+      "icona": "👚",
+      "nome": "Crop top",
+      "prezzo": 90,
+      "slot": "sopra",
+      "nuovo": true
+    },
+    {
+      "id": "corsetto",
+      "icona": "🦋",
+      "nome": "Corset en jean",
+      "prezzo": 120,
+      "slot": "sopra",
+      "nuovo": true
+    },
+    {
+      "id": "tuta",
+      "icona": "🏃",
+      "nome": "Veste de survêtement",
+      "prezzo": 100,
+      "slot": "sopra",
+      "nuovo": true
+    },
+    {
+      "id": "hawaiana",
+      "icona": "🌺",
+      "nome": "Chemise hawaïenne",
+      "prezzo": 80,
+      "slot": "sopra",
+      "nuovo": true
+    },
+    {
+      "id": "cargo",
+      "icona": "👖",
+      "nome": "Pantalon cargo",
+      "prezzo": 90,
+      "slot": "sotto",
+      "nuovo": true
+    },
+    {
+      "id": "jeans_strappati",
+      "icona": "👖",
+      "nome": "Jean déchiré",
+      "prezzo": 90,
+      "slot": "sotto",
+      "nuovo": true
+    },
+    {
+      "id": "tuta_pant",
+      "icona": "🩳",
+      "nome": "Pantalon de survêtement",
+      "prezzo": 70,
+      "slot": "sotto",
+      "nuovo": true
+    },
+    {
+      "id": "shorts",
+      "icona": "🩳",
+      "nome": "Short",
+      "prezzo": 50,
+      "slot": "sotto",
+      "nuovo": true
+    },
+    {
+      "id": "tutu",
+      "icona": "🩰",
+      "nome": "Jupe en tulle",
+      "prezzo": 90,
+      "slot": "sotto",
+      "nuovo": true
+    },
+    {
+      "id": "sneakers",
+      "icona": "👟",
+      "nome": "Baskets blanches",
+      "prezzo": 70,
+      "slot": "scarpe",
+      "nuovo": true
+    },
+    {
+      "id": "stivali_pelosi",
+      "icona": "🥾",
+      "nome": "Bottes fourrées",
+      "prezzo": 120,
+      "slot": "scarpe",
+      "nuovo": true
+    },
+    {
+      "id": "anfibi",
+      "icona": "🥾",
+      "nome": "Rangers noires",
+      "prezzo": 90,
+      "slot": "scarpe",
+      "nuovo": true
+    },
+    {
+      "id": "catena",
+      "icona": "📿",
+      "nome": "Chaîne en or",
+      "prezzo": 60,
+      "slot": "collo",
+      "nuovo": true
+    },
+    {
+      "id": "sciarpa",
+      "icona": "🧣",
+      "nome": "Écharpe",
+      "prezzo": 50,
+      "slot": "collo",
+      "nuovo": true
+    },
+    {
+      "id": "zaino",
+      "icona": "🎒",
+      "nome": "Sac à dos",
+      "prezzo": 60,
+      "slot": "schiena",
+      "nuovo": true
+    },
+    {
+      "id": "mantello",
+      "icona": "🦸",
+      "nome": "Cape rouge",
+      "prezzo": 190,
+      "slot": "schiena",
+      "nuovo": true
+    },
+    {
+      "id": "ali_angelo",
+      "icona": "🪽",
+      "nome": "Ailes d’ange",
+      "prezzo": 290,
+      "slot": "schiena",
+      "nuovo": true
+    },
+    {
+      "id": "ali_demone",
+      "icona": "🦇",
+      "nome": "Ailes de démon",
+      "prezzo": 290,
+      "slot": "schiena",
+      "nuovo": true
+    },
+    {
+      "id": "elegante",
+      "icona": "🤵",
+      "nome": "Costume élégant",
+      "prezzo": 120,
+      "slot": "completo"
+    },
+    {
+      "id": "carnevale",
+      "icona": "🎭",
+      "nome": "Costume de carnaval",
+      "prezzo": 150,
+      "slot": "completo"
+    },
+    {
+      "id": "natale",
+      "icona": "🎅",
+      "nome": "Tenue de Noël",
+      "prezzo": 120,
+      "slot": "completo"
+    },
+    {
+      "id": "ninja",
+      "icona": "🥷",
+      "nome": "Ninja",
+      "prezzo": 190,
+      "slot": "completo",
+      "nuovo": true
+    },
+    {
+      "id": "supereroe",
+      "icona": "🦸",
+      "nome": "Super-héros avec cape",
+      "prezzo": 290,
+      "slot": "completo",
+      "nuovo": true
+    },
+    {
+      "id": "principessa",
+      "icona": "👸",
+      "nome": "Robe de princesse",
+      "prezzo": 290,
+      "slot": "completo",
+      "nuovo": true
+    },
+    {
+      "id": "astronauta",
+      "icona": "🧑‍🚀",
+      "nome": "Astronaute",
+      "prezzo": 390,
+      "slot": "completo",
+      "nuovo": true
+    },
+    {
+      "id": "cane",
+      "icona": "🐕",
+      "nome": "Petit chien qui te suit",
+      "prezzo": 290,
+      "slot": "pet"
+    },
+    {
+      "id": "gatto",
+      "icona": "🐈",
+      "nome": "Petit chat qui te suit",
+      "prezzo": 290,
+      "slot": "pet",
+      "nuovo": true
+    },
+    {
+      "id": "draghetto",
+      "icona": "🐉",
+      "nome": "Petit dragon volant",
+      "prezzo": 490,
+      "slot": "pet",
+      "nuovo": true
+    },
+    {
+      "id": "aura",
+      "icona": "✨",
+      "nome": "Traînée d’étoiles",
+      "prezzo": 190,
+      "slot": "effetto"
+    },
+    {
+      "id": "cuori",
+      "icona": "💞",
+      "nome": "Petits cœurs qui volent",
+      "prezzo": 190,
+      "slot": "effetto",
+      "nuovo": true
+    }
+  ],
+  "outfit": [
+    {
+      "id": "streetwear",
+      "icona": "🧢",
+      "nome": "Tenue Streetwear",
+      "items": [
+        "felpa",
+        "cargo",
+        "sneakers",
+        "cappello_rovescio",
+        "catena"
+      ],
+      "prezzo": 290
+    },
+    {
+      "id": "y2k",
+      "icona": "🦋",
+      "nome": "Tenue Y2K",
+      "items": [
+        "corsetto",
+        "tutu",
+        "stivali_pelosi",
+        "cerchietto",
+        "onde_lunghe"
+      ],
+      "prezzo": 390
+    },
+    {
+      "id": "gamer",
+      "icona": "🎮",
+      "nome": "Tenue Gamer",
+      "items": [
+        "tuta",
+        "tuta_pant",
+        "sneakers",
+        "cuffie",
+        "visiera"
+      ],
+      "prezzo": 329
+    },
+    {
+      "id": "inverno",
+      "icona": "❄️",
+      "nome": "Tenue Hiver",
+      "items": [
+        "piumino",
+        "berretto",
+        "sciarpa",
+        "stivali_pelosi"
+      ],
+      "prezzo": 279
+    },
+    {
+      "id": "campione",
+      "icona": "⚽",
+      "nome": "Tenue Champion",
+      "items": [
+        "tifoso",
+        "shorts",
+        "sneakers"
+      ],
+      "prezzo": 159
+    },
+    {
+      "id": "angelo",
+      "icona": "😇",
+      "nome": "Tenue Ange",
+      "items": [
+        "ali_angelo",
+        "aureola",
+        "cuori"
+      ],
+      "prezzo": 449
+    },
+    {
+      "id": "demone",
+      "icona": "😈",
+      "nome": "Tenue Démon",
+      "items": [
+        "ali_demone",
+        "corna",
+        "anfibi"
+      ],
+      "prezzo": 369
+    }
+  ],
+  "pacchetti": [
+    {
+      "id": "soggiorno",
+      "icona": "🛋️",
+      "nome": "Pack Salon",
+      "mobili": [
+        "tappeto",
+        "lampada",
+        "tavolino",
+        "poltrona",
+        "tv",
+        "quadro"
+      ],
+      "prezzo": 139
+    },
+    {
+      "id": "cucina",
+      "icona": "🍳",
+      "nome": "Pack Cuisine",
+      "mobili": [
+        "frigo",
+        "cucina",
+        "lampada"
+      ],
+      "prezzo": 129
+    },
+    {
+      "id": "camera",
+      "icona": "🛏️",
+      "nome": "Pack Chambre",
+      "mobili": [
+        "armadio",
+        "comodino",
+        "tappeto",
+        "lampada",
+        "quadro"
+      ],
+      "prezzo": 99
+    },
+    {
+      "id": "studio",
+      "icona": "🖥️",
+      "nome": "Pack Bureau",
+      "mobili": [
+        "scrivania",
+        "libreria",
+        "chitarra",
+        "lampada"
+      ],
+      "prezzo": 135
+    },
+    {
+      "id": "lusso",
+      "icona": "💎",
+      "nome": "Pack Luxe",
+      "mobili": [
+        "camino",
+        "acquario",
+        "pianoforte",
+        "orologio"
+      ],
+      "prezzo": 299
+    },
+    {
+      "id": "bagno",
+      "icona": "🛁",
+      "nome": "Pack Salle de bain",
+      "mobili": [
+        "vasca",
+        "doccia",
+        "specchio",
+        "mensola"
+      ],
+      "prezzo": 119
+    },
+    {
+      "id": "italia",
+      "icona": "🇫🇷",
+      "nome": "Pack France",
+      "mobili": [
+        "caffe",
+        "bandiera",
+        "maglia",
+        "fiori",
+        "credenza"
+      ],
+      "prezzo": 149
+    },
+    {
+      "id": "gaming",
+      "icona": "🎮",
+      "nome": "Pack Gaming",
+      "mobili": [
+        "postazione_gaming",
+        "sedia_gaming",
+        "arcade",
+        "neon",
+        "poster"
+      ],
+      "prezzo": 349
+    },
+    {
+      "id": "giochi",
+      "icona": "🎱",
+      "nome": "Pack Salle de jeux",
+      "mobili": [
+        "biliardo",
+        "calciobalilla",
+        "jukebox"
+      ],
+      "prezzo": 499
+    },
+    {
+      "id": "benessere",
+      "icona": "🧖",
+      "nome": "Pack Bien-être",
+      "mobili": [
+        "jacuzzi",
+        "tapis",
+        "cyclette",
+        "palma"
+      ],
+      "prezzo": 349
+    },
+    {
+      "id": "natale",
+      "icona": "🎄",
+      "nome": "Pack Noël",
+      "mobili": [
+        "albero_natale",
+        "presepe",
+        "regali"
+      ],
+      "prezzo": 89
+    }
+  ],
+  "catalogo": [
+    {
+      "id": "interni",
+      "icona": "🏠",
+      "nome": "Ta maison",
+      "prezzo": 990,
+      "nota": "5 pièces à meubler dedans et la façade dehors, pour toujours · 10 meubles offerts",
+      "vendita": true
+    },
+    {
+      "id": "villa",
+      "icona": "🏡",
+      "nome": "Villa",
+      "prezzo": 2990,
+      "nota": "ta maison devient une villa avec piscine, pour toujours",
+      "vendita": true
+    },
+    {
+      "id": "castello",
+      "icona": "🏰",
+      "nome": "Château",
+      "prezzo": 14990,
+      "nota": "un seul par région : premier arrivé, premier servi, pour toujours",
+      "vendita": true
+    },
+    {
+      "id": "bici",
+      "icona": "🚲",
+      "nome": "Vélo",
+      "prezzo": 190,
+      "nota": "2× plus rapide · prend la route vers les villes voisines",
+      "vendita": true,
+      "velocita": 2
+    },
+    {
+      "id": "vespa",
+      "icona": "🛵",
+      "nome": "Scooter",
+      "prezzo": 490,
+      "nota": "3× plus rapide · prend la route vers les villes voisines",
+      "vendita": true,
+      "velocita": 3
+    },
+    {
+      "id": "auto",
+      "icona": "🚗",
+      "nome": "Citadine",
+      "prezzo": 990,
+      "nota": "3,5× plus rapide · prend la route vers les villes voisines",
+      "vendita": true,
+      "velocita": 3.5
+    },
+    {
+      "id": "sportiva",
+      "icona": "🏎️",
+      "nome": "Sportive rouge",
+      "prezzo": 2990,
+      "nota": "4× plus rapide · prend la route vers les villes voisines",
+      "vendita": true,
+      "velocita": 4
+    },
+    {
+      "id": "yacht",
+      "icona": "🛥️",
+      "nome": "Yacht",
+      "prezzo": 4990,
+      "nota": "seulement dans les villes au bord de la mer"
+    },
+    {
+      "id": "elicottero",
+      "icona": "🚁",
+      "nome": "Hélicoptère",
+      "prezzo": 9990,
+      "nota": "vole vers n’importe quelle ville"
+    },
+    {
+      "id": "fuochi",
+      "icona": "🎆",
+      "nome": "Feu d’artifice sur la maison (24 h)",
+      "prezzo": 150
+    },
+    {
+      "id": "festa",
+      "icona": "🎉",
+      "nome": "Fête à la maison (24 h)",
+      "prezzo": 190
+    },
+    {
+      "id": "vetrina",
+      "icona": "⭐",
+      "nome": "Maison en vitrine (24 h)",
+      "prezzo": 290
+    }
+  ]
+}

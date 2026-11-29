@@ -1,0 +1,214 @@
+@@ DE
+// Giochi del sito (aba 🎮 Giochi). Fase 1: "Indovina del giorno": 3 indizi, uma tentativa por dia, o comune na lista.
+@@ PARA
+// Jeux du site (aba 🎮 Jeux). Fase 1: "Devine la ville" (na Itália "Indovina del giorno"): 3 indices, uma tentativa por dia.
+@@ FIM
+@@ DE
+const SITO = 'https://italiacasapercasa.com';
+@@ PARA
+const SITO = 'https://maisonparmaison.com';
+@@ FIM
+@@ DE
+    } catch { throw new Error('Connessione assente. Riprova tra un attimo.'); }
+    if (!j?.ok) throw new Error(j?.erro || 'Qualcosa è andato storto. Riprova.');
+@@ PARA
+    } catch { throw new Error('Pas de connexion. Réessaie dans un instant.'); }
+    if (!j?.ok) throw new Error(j?.erro || 'Quelque chose s’est mal passé. Réessaie.');
+@@ FIM
+@@ DE
+    this.ui.abrir(`<h2>🎮 Giochi</h2><div class="ms-avviso">${esc(e.message)}</div><div class="bottoni"><button data-ms="home">↩ Torna ai giochi</button></div>`, 'giochi');
+@@ PARA
+    this.ui.abrir(`<h2>🎮 Jeux</h2><div class="ms-avviso">${esc(e.message)}</div><div class="bottoni"><button data-ms="home">↩ Retour aux jeux</button></div>`, 'giochi');
+@@ FIM
+@@ DE
+`<span class="badge ms">🏆 Campione dei giochi · ${num(this.ms.campione.punti)} punti</span>`
+@@ PARA
+`<span class="badge ms">🏆 Champion des jeux · ${num(this.ms.campione.punti)} points</span>`
+@@ FIM
+@@ DE
+`<span class="badge ms">🎮 ${n} giorni di giochi di fila ${premi.map(p => p[2]).join('')}</span>`
+@@ PARA
+`<span class="badge ms">🎮 ${n} jours de jeux d’affilée ${premi.map(p => p[2]).join('')}</span>`
+@@ FIM
+@@ DE
+      this.ui.abrir('<h2>🎮 Giochi</h2><p class="nota">Caricamento…</p>', 'giochi');
+@@ PARA
+      this.ui.abrir('<h2>🎮 Jeux</h2><p class="nota">Chargement…</p>', 'giochi');
+@@ FIM
+@@ DE
+      quem = `<div class="ms-chi"><label for="ms-conta">Chi sei? Scrivi il tuo @ di Instagram</label>
+        <div class="ms-campo"><span>@</span><input id="ms-conta" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="il_tuo_account"></div>
+@@ PARA
+      quem = `<div class="ms-chi"><label for="ms-conta">Qui es-tu ? Écris ton @ Instagram</label>
+        <div class="ms-campo"><span>@</span><input id="ms-conta" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="ton_compte"></div>
+@@ FIM
+@@ DE
+    } else quem = `<div class="ms-io">Giochi come <b>@${esc(this.conta)}</b> · <button class="link" data-ms="cambia">cambia</button></div>`;
+@@ PARA
+    } else quem = `<div class="ms-io">Tu joues en tant que <b>@${esc(this.conta)}</b> · <button class="link" data-ms="cambia">changer</button></div>`;
+@@ FIM
+@@ DE
+        ? `<div class="ms-ok">✔ Telefono collegato: i punti arrivano sulla casa di @${esc(this.conta)}</div>`
+        : `<div class="ms-codice">⏳ <b>Per ricevere i punti</b> commenta <b class="cod">${esc(s.codice)}</b> sotto un post qualsiasi di @${PERFIL} (dal profilo di @${esc(this.conta)}). Basta una volta per telefono: anche le partite di oggi contano.
+          <button data-ms="copia" data-v="${esc(s.codice)}">📋 Copia il codice e apri Instagram</button></div>`;
+@@ PARA
+        ? `<div class="ms-ok">✔ Téléphone relié : les points arrivent sur la maison de @${esc(this.conta)}</div>`
+        : `<div class="ms-codice">⏳ <b>Pour recevoir les points</b>, commente <b class="cod">${esc(s.codice)}</b> sous n’importe quel post de @${PERFIL} (depuis le compte @${esc(this.conta)}). Une seule fois par téléphone suffit : les parties d’aujourd’hui comptent aussi.
+          <button data-ms="copia" data-v="${esc(s.codice)}">📋 Copier le code et ouvrir Instagram</button></div>`;
+@@ FIM
+@@ DE
+    const btn = !this.conta ? '<button disabled>Gioca</button>'
+      : p?.fine ? `<button class="sec" data-ms="esito">${p.ok ? '✅' : '❌'} Fatto · vedi</button>`
+      : p ? '<button data-ms="gioca">⏳ Continua</button>' : `<button data-ms="gioca"${s?.avviso ? ' disabled' : ''}>▶ Gioca</button>`;
+@@ PARA
+    const btn = !this.conta ? '<button disabled>Jouer</button>'
+      : p?.fine ? `<button class="sec" data-ms="esito">${p.ok ? '✅' : '❌'} Fait · voir</button>`
+      : p ? '<button data-ms="gioca">⏳ Continuer</button>' : `<button data-ms="gioca"${s?.avviso ? ' disabled' : ''}>▶ Jouer</button>`;
+@@ FIM
+@@ DE
+    const serie = this.conta ? `<div class="ms-serie">🔥 Serie: <b>${n} ${n === 1 ? 'giorno' : 'giorni'}</b> di fila${prox ? ` · a ${prox[0]}: ${prox[2]} ${esc(prox[3])} sulla tua casa` : ' · hai tutti i premi! 🏅'}</div>` : '';
+@@ PARA
+    const serie = this.conta ? `<div class="ms-serie">🔥 Série : <b>${n} ${n < 2 ? 'jour' : 'jours'}</b> d’affilée${prox ? ` · à ${prox[0]} : ${prox[2]} ${esc(prox[3])} sur ta maison` : ' · tu as tous les prix ! 🏅'}</div>` : '';
+@@ FIM
+@@ DE
+    return `<h2>🎮 Giochi</h2>
+      <div class="sub">Gioca ogni giorno e fai crescere la tua casa</div>
+      ${quem}
+      <div class="ms-card"><span class="ms-ic">🗺️</span><div class="ms-tx"><b>Indovina del giorno</b><small>${s?.numero ? `#${s.numero} · ` : ''}3 indizi · 1 tentativo al giorno · +${REGOLE.punti.missione} punti se indovini</small></div>${btn}</div>
+      <div class="ms-card"><span class="ms-ic">🏛️</span><div class="ms-tx"><b>Torre di Pisa <span class="ps-new">NUOVO</span></b><small>Impila i piani: supera i ${PISA_PIANI} della Torre vera e +${REGOLE.punti.missione} punti · la 1ª partita di oggi vale</small></div>${!this.conta ? '<button disabled>Gioca</button>'
+        : s?.pisa?.fine ? `<button class="sec" data-ms="pisa">${s.pisa.piani >= PISA_PIANI ? '🏆' : '🧱'} ${s.pisa.piani} piani</button>` : `<button data-ms="pisa"${s?.avviso ? ' disabled' : ''}>▶ Gioca</button>`}</div>
+      <div class="ms-card"><span class="ms-ic">🧭</span><div class="ms-tx"><b>Caccia al tesoro</b><small>Passeggia nelle città con il tuo personaggio: ogni giorno un tesoro per città e uno davanti a ogni negozio. Crediti 💰 in regalo!</small></div><button data-ms="tesoro">🚶 Vai</button></div>
+      ${stato}${serie}
+      <h3>🏆 Classifica della settimana</h3>
+      <p class="nota">Chiude ${ora(fim) === '21:00' ? 'domenica alle 21' : `il ${new Date(fim).toLocaleDateString('it-IT', { timeZone: 'Europe/Paris', day: 'numeric', month: 'long' })}`} · top 3: ${premi} punti alla casa, il 1° diventa <b>Campione dei giochi</b> per una settimana.</p>
+      ${lista ? `<ol class="ms-rank">${lista}</ol>` : '<p class="nota">Nessuno ancora questa settimana: sii il primo!</p>'}
+      ${mio >= 10 ? `<p class="nota">Tu sei <b>#${mio + 1}</b> con ${num(rk[mio].p)} punti.</p>` : ''}
+      ${camp ? `<p class="ms-camp" data-casa="${esc(camp.conta)}">🏆 Campione della settimana scorsa: <b>@${esc(camp.conta)}</b> (${num(camp.punti)} punti)</p>` : ''}
+      <h3>Come funziona</h3>
+      <ul class="ms-regole">
+        <li>Ogni giorno un comune misterioso: leggi l'indizio e scegli il comune. Un solo tentativo!</li>
+        <li>Meno indizi usi e più sei veloce, più punti fai in classifica (fino a 400).</li>
+        <li>Se indovini: <b>+${REGOLE.punti.missione} punti</b> alla tua casa. Per le elezioni contano al massimo ${c.tetto_mandato} punti al giorno dai giochi.</li>
+        <li>Gioca tutti i giorni: ${c.serie.map(([d, , em, nome]) => `${d} giorni = ${em} ${esc(nome)}`).join(', ')} sulla tua casa (finché non salti un giorno).</li>
+        <li>🏛️ Torre di Pisa: la prima partita di oggi vale. Superi i ${PISA_PIANI} piani della Torre vera: <b>+${REGOLE.punti.missione} punti</b>; ogni piano vale 12 punti in classifica.</li>
+        <li>I punti arrivano sulla mappa entro un'ora.</li>
+      </ul>`;
+@@ PARA
+    return `<h2>🎮 Jeux</h2>
+      <div class="sub">Joue chaque jour et fais grandir ta maison</div>
+      ${quem}
+      <div class="ms-card"><span class="ms-ic">🗺️</span><div class="ms-tx"><b>Devine la ville</b><small>${s?.numero ? `#${s.numero} · ` : ''}3 indices · 1 essai par jour · +${REGOLE.punti.missione} points si tu trouves</small></div>${btn}</div>
+      <div class="ms-card"><span class="ms-ic">🗼</span><div class="ms-tx"><b>Tour Eiffel <span class="ps-new">NOUVEAU</span></b><small>Empile les étages : dépasse les 324 m de la vraie tour et +${REGOLE.punti.missione} points · la 1ʳᵉ partie du jour compte</small></div>${!this.conta ? '<button disabled>Jouer</button>'
+        : s?.pisa?.fine ? `<button class="sec" data-ms="pisa">${s.pisa.piani >= PISA_PIANI ? '🏆' : '🧱'} ${s.pisa.piani} étages</button>` : `<button data-ms="pisa"${s?.avviso ? ' disabled' : ''}>▶ Jouer</button>`}</div>
+      <div class="ms-card"><span class="ms-ic">🧭</span><div class="ms-tx"><b>Chasse au trésor</b><small>Promène-toi dans les villes avec ton personnage : chaque jour, un trésor par ville et un devant chaque boutique. Des crédits 💰 à gagner !</small></div><button data-ms="tesoro">🚶 Y aller</button></div>
+      ${stato}${serie}
+      <h3>🏆 Classement de la semaine</h3>
+      <p class="nota">Se termine ${ora(fim) === '21:00' ? 'dimanche à 21 h' : `le ${new Date(fim).toLocaleDateString('fr-FR', { timeZone: 'Europe/Paris', day: 'numeric', month: 'long' })}`} · top 3 : ${premi} points pour la maison, le 1ᵉʳ devient <b>Champion des jeux</b> pendant une semaine.</p>
+      ${lista ? `<ol class="ms-rank">${lista}</ol>` : '<p class="nota">Personne encore cette semaine : sois le premier !</p>'}
+      ${mio >= 10 ? `<p class="nota">Tu es <b>#${mio + 1}</b> avec ${num(rk[mio].p)} points.</p>` : ''}
+      ${camp ? `<p class="ms-camp" data-casa="${esc(camp.conta)}">🏆 Champion de la semaine dernière : <b>@${esc(camp.conta)}</b> (${num(camp.punti)} points)</p>` : ''}
+      <h3>Comment ça marche</h3>
+      <ul class="ms-regole">
+        <li>Chaque jour, une commune mystère : lis l’indice et choisis la commune. Un seul essai !</li>
+        <li>Moins tu utilises d’indices et plus tu es rapide, plus tu marques de points au classement (jusqu’à 400).</li>
+        <li>Si tu trouves : <b>+${REGOLE.punti.missione} points</b> pour ta maison. Pour les élections, les jeux comptent au maximum ${c.tetto_mandato} points par jour.</li>
+        <li>Joue tous les jours : ${c.serie.map(([d, , em, nome]) => `${d} jours = ${em} ${esc(nome)}`).join(', ')} sur ta maison (tant que tu ne sautes pas un jour).</li>
+        <li>🗼 Tour Eiffel : la première partie du jour compte. Dépasse les ${PISA_PIANI} étages (324 m) : <b>+${REGOLE.punti.missione} points</b> ; chaque étage vaut 12 points au classement.</li>
+        <li>Les points arrivent sur la carte d’ici une heure.</li>
+      </ul>`;
+@@ FIM
+@@ DE
+        : '<div class="vuoto">Nessuna casa con questo @. Commenta la tua città sotto un post per averla!</div>';
+@@ PARA
+        : '<div class="vuoto">Aucune maison avec ce @. Commente ta ville sous un post pour en avoir une !</div>';
+@@ FIM
+@@ DE
+    this.ui.abrir(`<h2>🗺️ Indovina del giorno #${p.numero}</h2>
+      <div class="ms-tempo">⏱ <span id="ms-tempo">${tempo(p.trascorsi)}</span></div>
+      <ol class="ms-indizi">${p.indizi.map((t, i) => `<li><small>Indizio ${i + 1}</small>${esc(t)}</li>`).join('')}</ol>
+      ${p.n < 3 ? '<button class="sec ms-altro" data-ms="indizio">💡 Un altro indizio <small>(−100 punti)</small></button>' : ''}
+      <div class="ms-risp">
+        <div class="ms-campo"><span>📍</span><input id="ms-comune" type="text" autocomplete="off" spellcheck="false" placeholder="Scrivi il nome del comune…"></div>
+        <div id="ms-com-sug" class="ms-sug"></div>
+      </div>
+      <button id="ms-invia" class="ms-invia" data-ms="rispondi" disabled>Rispondi</button>
+      <p class="nota">Un solo tentativo: scegli bene! Il tempo conta per la classifica.</p>`, 'giochi');
+@@ PARA
+    this.ui.abrir(`<h2>🗺️ Devine la ville #${p.numero}</h2>
+      <div class="ms-tempo">⏱ <span id="ms-tempo">${tempo(p.trascorsi)}</span></div>
+      <ol class="ms-indizi">${p.indizi.map((t, i) => `<li><small>Indice ${i + 1}</small>${esc(t)}</li>`).join('')}</ol>
+      ${p.n < 3 ? '<button class="sec ms-altro" data-ms="indizio">💡 Un autre indice <small>(−100 points)</small></button>' : ''}
+      <div class="ms-risp">
+        <div class="ms-campo"><span>📍</span><input id="ms-comune" type="text" autocomplete="off" spellcheck="false" placeholder="Écris le nom de la commune…"></div>
+        <div id="ms-com-sug" class="ms-sug"></div>
+      </div>
+      <button id="ms-invia" class="ms-invia" data-ms="rispondi" disabled>Répondre</button>
+      <p class="nota">Un seul essai : choisis bien ! Le temps compte pour le classement.</p>`, 'giochi');
+@@ FIM
+@@ DE
+      this.scelto = null; invia.disabled = true; invia.textContent = 'Rispondi';
+@@ PARA
+      this.scelto = null; invia.disabled = true; invia.textContent = 'Répondre';
+@@ FIM
+@@ DE
+'<div class="vuoto">Nessun comune con questo nome.</div>'
+@@ PARA
+'<div class="vuoto">Aucune commune avec ce nom.</div>'
+@@ FIM
+@@ DE
+      ? `<div class="ms-ok">⭐ <b>+${REGOLE.punti.missione} punti</b> alla casa di @${esc(this.conta)}: arrivano sulla mappa entro un'ora.</div>`
+      : `<div class="ms-codice">⭐ <b>+${REGOLE.punti.missione} punti in attesa.</b> Per riceverli commenta <b class="cod">${esc(s?.codice ?? '')}</b> sotto un post di @${PERFIL}. Basta una volta per telefono.
+          <button data-ms="copia" data-v="${esc(s?.codice ?? '')}">📋 Copia il codice e apri Instagram</button></div>`;
+@@ PARA
+      ? `<div class="ms-ok">⭐ <b>+${REGOLE.punti.missione} points</b> pour la maison de @${esc(this.conta)} : ils arrivent sur la carte d’ici une heure.</div>`
+      : `<div class="ms-codice">⭐ <b>+${REGOLE.punti.missione} points en attente.</b> Pour les recevoir, commente <b class="cod">${esc(s?.codice ?? '')}</b> sous un post de @${PERFIL}. Une seule fois par téléphone suffit.
+          <button data-ms="copia" data-v="${esc(s?.codice ?? '')}">📋 Copier le code et ouvrir Instagram</button></div>`;
+@@ FIM
+@@ DE
+    this.ui.abrir(`<h2>${p.ok ? '✅ Esatto!' : '❌ Peccato!'}</h2>
+      <div class="ms-esito">Il comune era <b>${esc(c?.nome ?? '?')}</b>${c ? ` <small>(${esc(c.sigla)})</small>` : ''}${!p.ok && t ? `<br><small>Hai scelto ${esc(t.nome)}</small>` : ''}</div>
+      <div class="ms-quadri">${this.quadri(p)}</div>
+      <div class="ms-pt"><b>${num(p.punteggio)}</b> punti in classifica<small>⏱ ${tempo(p.ms)} · ${p.n} ${p.n === 1 ? 'indizio' : 'indizi'}</small></div>
+      ${punti}
+      <div class="bottoni">
+        ${c ? `<button class="sec" data-ms="vedi" data-v="${c.istat}">📍 Vedi sulla mappa</button>` : ''}
+        <button data-ms="condividi">📤 Sfida un amico</button>
+      </div>
+      <p class="nota">Domani un nuovo comune${n ? ` · 🔥 serie: ${n} ${n === 1 ? 'giorno' : 'giorni'}` : ''}. <button class="link" data-ms="home">Torna ai giochi</button></p>`, 'giochi');
+@@ PARA
+    this.ui.abrir(`<h2>${p.ok ? '✅ Bravo !' : '❌ Dommage !'}</h2>
+      <div class="ms-esito">La commune était <b>${esc(c?.nome ?? '?')}</b>${c ? ` <small>(${esc(c.sigla)})</small>` : ''}${!p.ok && t ? `<br><small>Tu as choisi ${esc(t.nome)}</small>` : ''}</div>
+      <div class="ms-quadri">${this.quadri(p)}</div>
+      <div class="ms-pt"><b>${num(p.punteggio)}</b> points au classement<small>⏱ ${tempo(p.ms)} · ${p.n} ${p.n === 1 ? 'indice' : 'indices'}</small></div>
+      ${punti}
+      <div class="bottoni">
+        ${c ? `<button class="sec" data-ms="vedi" data-v="${c.istat}">📍 Voir sur la carte</button>` : ''}
+        <button data-ms="condividi">📤 Défie un ami</button>
+      </div>
+      <p class="nota">Demain, une nouvelle commune${n ? ` · 🔥 série : ${n} ${n < 2 ? 'jour' : 'jours'}` : ''}. <button class="link" data-ms="home">Retour aux jeux</button></p>`, 'giochi');
+@@ FIM
+@@ DE
+    const txt = `🗺️ Indovina del giorno #${p.numero}\n${p.ok ? `✅ in ${tempo(p.ms)}` : '❌'} ${this.quadri(p)}\nRiesci a fare meglio? 👇`;
+@@ PARA
+    const txt = `🗺️ Devine la ville #${p.numero}\n${p.ok ? `✅ en ${tempo(p.ms)}` : '❌'} ${this.quadri(p)}\nTu peux faire mieux ? 👇`;
+@@ FIM
+@@ DE
+this.ui.aviso('Copiato! Incollalo dove vuoi.');
+@@ PARA
+this.ui.aviso('Copié ! Colle-le où tu veux.');
+@@ FIM
+@@ DE
+      const b = $('#ms-invia'); b.disabled = false; b.textContent = `Rispondi: ${c.nome}`;
+@@ PARA
+      const b = $('#ms-invia'); b.disabled = false; b.textContent = `Répondre : ${c.nome}`;
+@@ FIM
+@@ DE
+this.ui.aviso('🧭 Entra nel tuo account (è gratis) per la caccia al tesoro.');
+@@ PARA
+this.ui.aviso('🧭 Connecte-toi à ton compte (c’est gratuit) pour la chasse au trésor.');
+@@ FIM
+@@ DE
+      this.ui.aviso(`Copiato ${v}: incollalo in un commento`);
+@@ PARA
+      this.ui.aviso(`${v} copié : colle-le dans un commentaire`);
+@@ FIM

@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<base href="../">
+<title>Registra reel inaugurazione · Italia Casa per Casa</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900&display=block" rel="stylesheet">
+<script type="importmap">{ "imports": { "three": "./vendor/three.module.min.js", "three/addons/": "./vendor/addons/" } }</script>
+<style>
+  :root { --ink: #152033; --giallo: #FFC93C; --rosso: #E0473C; --verde: #2E9B55; --blu: #3FA9F5; --wa: #25D366; --rosa: #E85A9B; }
+  html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: #8EBFD2; font-family: 'Nunito', sans-serif; }
+  #mappa { position: absolute; inset: 0; width: 1080px; height: 1920px; display: block; }
+  #velo { position: absolute; inset: 0; background: #fff; opacity: 0; pointer-events: none; }
+  .forte { color: #fff; font-weight: 900; -webkit-text-stroke: 16px var(--ink); paint-order: stroke fill; text-transform: uppercase; letter-spacing: 1px; }
+  .forte .g, .g { color: var(--giallo); }
+  #sott { position: absolute; left: 40px; right: 40px; top: 1330px; text-align: center; font-size: 92px; line-height: 1.1; }
+  #fisso { position: absolute; left: 50%; top: 1588px; transform: translateX(-50%); white-space: nowrap; background: rgba(255, 255, 255, .94); color: var(--ink); font-size: 36px; font-weight: 900; border: 4px solid var(--ink); border-radius: 999px; padding: 6px 26px; box-shadow: 0 5px 0 rgba(21,32,51,.25); }
+  #onda { position: absolute; left: 50%; top: 60px; transform: translateX(-50%); white-space: nowrap; background: var(--rosa); color: #fff; font-size: 42px; font-weight: 900; border: 5px solid var(--ink); border-radius: 999px; padding: 6px 30px; box-shadow: 0 6px 0 rgba(21,32,51,.3); }
+  #titolo { position: absolute; left: 20px; right: 20px; top: 170px; text-align: center; opacity: 0; transform-origin: 50% 0; }
+  #titolo .t1 { font-size: 130px; -webkit-text-stroke-width: 24px; line-height: 1; }
+  #titolo .t2 { font-size: 80px; -webkit-text-stroke-width: 15px; margin-top: 6px; }
+  .stamp { position: absolute; left: 0; right: 0; text-align: center; opacity: 0; line-height: 1.04; }
+  .proj > div { position: absolute; left: 0; top: 0; opacity: 0; transform-origin: 50% 100%; }
+  #pins > div { font-size: 90px; margin: -80px 0 0 -45px; filter: drop-shadow(0 8px 0 rgba(21,32,51,.3)); }
+  #banner { position: absolute; left: 0; right: 0; top: 200px; text-align: center; opacity: 0; }
+  #banner span { display: inline-block; background: var(--rosso); color: #fff; font-size: 64px; font-weight: 900; border: 8px solid var(--ink); border-radius: 26px; padding: 8px 40px 12px; box-shadow: 0 12px 0 rgba(21,32,51,.3); }
+  #nastro { position: absolute; left: 0; right: 0; top: 520px; height: 120px; opacity: 0; }
+  #nastro .m { position: absolute; top: 20px; height: 80px; width: 560px; background: repeating-linear-gradient(90deg, #E0473C 0 70px, #F05A4E 70px 140px); border-top: 7px solid var(--ink); border-bottom: 7px solid var(--ink); box-sizing: border-box; }
+  #nastro .sx { left: -20px; transform-origin: 0 50%; }
+  #nastro .dx { right: -20px; transform-origin: 100% 50%; }
+  #nastro .fiocco { position: absolute; left: 50%; top: -30px; margin-left: -90px; font-size: 160px; line-height: 1; }
+  #forbici { position: absolute; left: 0; top: 0; font-size: 170px; line-height: 1; opacity: 0; margin: -85px 0 0 -85px; }
+  #etichetta { position: absolute; left: 0; top: 0; opacity: 0; transform-origin: 50% 100%; }
+  #etichetta .box { transform: translate(-50%, -100%); background: #fff; border: 7px solid var(--ink); border-radius: 28px; padding: 10px 30px 12px; text-align: center; box-shadow: 0 10px 0 rgba(21,32,51,.3); white-space: nowrap; }
+  #etichetta .box b { display: block; font-size: 56px; font-weight: 900; color: var(--ink); }
+  #etichetta .box small { display: block; font-size: 34px; font-weight: 900; color: #C7307A; letter-spacing: 2px; }
+  #etichetta .box::after { content: ''; position: absolute; left: 50%; bottom: -30px; margin-left: -18px; border: 18px solid transparent; border-top-color: var(--ink); }
+  #scheda { position: absolute; left: 90px; right: 90px; top: 200px; opacity: 0; background: #fff; border: 8px solid var(--ink); border-radius: 36px; box-shadow: 0 14px 0 rgba(21,32,51,.3); padding: 24px 30px 30px; text-align: center; }
+  #scheda img { width: 170px; height: 170px; border-radius: 50%; border: 6px solid var(--ink); object-fit: cover; }
+  #scheda .n { font-size: 64px; font-weight: 900; color: var(--ink); }
+  #scheda .c { font-size: 40px; font-weight: 900; color: #5B6475; margin-bottom: 14px; }
+  #scheda .bt { display: inline-block; font-size: 46px; font-weight: 900; color: #fff; border: 6px solid var(--ink); border-radius: 999px; padding: 8px 30px; margin: 8px; opacity: 0; }
+  #scheda .ig { background: #C13584; }
+  #scheda .wa { background: var(--wa); }
+  .conta { position: absolute; left: 0; right: 0; text-align: center; opacity: 0; }
+  .conta span { display: inline-block; background: #fff; border: 8px solid var(--ink); border-radius: 36px; padding: 6px 40px 14px; font-size: 110px; font-weight: 900; color: var(--ink); box-shadow: 0 12px 0 rgba(21,32,51,.3); font-variant-numeric: tabular-nums; line-height: 1.05; }
+  .conta small { display: block; font-size: 42px; }
+  #tel { position: absolute; left: 50%; top: 210px; width: 430px; height: 760px; margin-left: -215px; opacity: 0; background: var(--ink); border-radius: 64px; box-shadow: 0 16px 0 rgba(21,32,51,.3); }
+  #tel .sc { position: absolute; inset: 20px; border-radius: 48px; background: linear-gradient(#8EBFD2, #B9E3A8); overflow: hidden; text-align: center; }
+  #tel .play { position: absolute; left: 50%; top: 40%; width: 150px; height: 150px; margin: -75px 0 0 -75px; border-radius: 50%; background: rgba(255,255,255,.9); border: 6px solid var(--ink); font-size: 70px; line-height: 140px; color: var(--ink); }
+  #tel .r { position: absolute; left: 22px; right: 22px; background: #fff; border: 5px solid var(--ink); border-radius: 20px; font-size: 32px; font-weight: 900; color: var(--ink); padding: 6px 0; }
+  #tel .rec { position: absolute; left: 30px; top: 30px; font-size: 30px; font-weight: 900; color: #fff; background: var(--rosso); border: 4px solid var(--ink); border-radius: 999px; padding: 2px 16px; }
+  #prezzo { position: absolute; left: 0; right: 0; top: 260px; text-align: center; opacity: 0; }
+  #prezzo .tag { display: inline-block; position: relative; background: var(--giallo); border: 9px solid var(--ink); border-radius: 30px; padding: 18px 70px 24px 110px; box-shadow: 0 16px 0 rgba(21,32,51,.3); transform: rotate(-4deg); }
+  #prezzo .tag::before { content: ''; position: absolute; left: 34px; top: 50%; width: 40px; height: 40px; margin-top: -20px; border-radius: 50%; background: #fff; border: 7px solid var(--ink); box-sizing: border-box; }
+  #prezzo em { display: block; font-style: normal; font-size: 50px; font-weight: 900; color: var(--ink); text-align: left; }
+  #prezzo b { display: block; font-size: 170px; font-weight: 900; color: var(--ink); line-height: 1; }
+  #prezzo small { display: block; font-size: 52px; font-weight: 900; color: var(--ink); }
+  #browser { position: absolute; left: 60px; right: 60px; top: 220px; opacity: 0; background: #fff; border: 7px solid var(--ink); border-radius: 34px; overflow: hidden; box-shadow: 0 14px 0 rgba(21,32,51,.3); }
+  #browser .url { background: #EEF1F6; border-bottom: 5px solid var(--ink); padding: 18px 26px; font-size: 46px; font-weight: 900; color: var(--ink); }
+  #browser .url i, #browser .cerca i { font-style: normal; display: inline-block; width: 4px; height: 44px; background: var(--ink); vertical-align: -8px; margin-left: 4px; }
+  #browser .corpo { padding: 26px; text-align: center; }
+  #browser .bt { display: inline-block; font-size: 52px; font-weight: 900; color: #fff; background: var(--verde); border: 6px solid var(--ink); border-radius: 999px; padding: 8px 40px; opacity: 0; }
+  #browser .cerca { margin-top: 22px; font-size: 46px; font-weight: 900; color: var(--ink); background: #EEF1F6; border: 5px solid var(--ink); border-radius: 20px; padding: 12px 22px; text-align: left; opacity: 0; }
+  #comm { position: absolute; left: 60px; right: 60px; top: 820px; background: #fff; border: 6px solid var(--ink); border-radius: 36px; padding: 22px 28px; box-shadow: 0 10px 0 rgba(21,32,51,.25); opacity: 0; display: flex; align-items: center; gap: 20px; box-sizing: border-box; }
+  #comm .av { width: 96px; height: 96px; border-radius: 50%; border: 5px solid var(--ink); background: var(--blu); flex: none; display: flex; align-items: center; justify-content: center; font-size: 52px; }
+  #comm .tx { flex: 1; font-size: 52px; font-weight: 900; color: var(--ink); line-height: 1.2; }
+  #comm .tx small { display: block; font-size: 30px; color: #5B6475; }
+  #comm .cur { display: inline-block; width: 5px; height: 50px; background: var(--ink); vertical-align: -8px; margin-left: 4px; }
+  #like { position: absolute; left: 0; right: 0; top: 240px; text-align: center; opacity: 0; }
+  #like .cuore { display: inline-flex; width: 260px; height: 260px; border-radius: 50%; background: #fff; border: 10px solid var(--ink); align-items: center; justify-content: center; font-size: 150px; -webkit-text-stroke: 0; box-shadow: 0 14px 0 rgba(21,32,51,.3); }
+  #like .t { font-size: 84px; -webkit-text-stroke-width: 16px; margin-top: 20px; }
+  #tocco { position: absolute; width: 130px; height: 130px; margin: -65px 0 0 -65px; border-radius: 50%; background: rgba(255,255,255,.55); border: 6px solid #fff; opacity: 0; pointer-events: none; }
+  #cuori i, #coriandoli i { position: absolute; left: 0; top: 0; font-style: normal; font-size: 90px; opacity: 0; }
+  #coriandoli i { font-size: 70px; }
+</style>
+</head>
+<body>
+<canvas id="mappa"></canvas>
+<div id="velo"></div>
+<div id="pins" class="proj"></div>
+<div id="etichetta"><div class="box"><b></b><small></small></div></div>
+<div id="onda">🎀 INAUGURAZIONI SULLA MAPPA</div>
+<div id="titolo" class="forte"><div class="t1 g"></div><div class="t2"></div></div>
+<div id="banner"><span></span></div>
+<div id="nastro"><div class="m sx"></div><div class="m dx"></div><div class="fiocco">🎀</div></div>
+<div id="forbici">✂️</div>
+<div id="scheda"><img alt=""><div class="n"></div><div class="c"></div><span class="bt ig">📸 Instagram</span><span class="bt wa">💬 WhatsApp</span></div>
+<div id="cvis" class="conta" style="top:330px"><span></span></div>
+<div id="tel"><div class="sc"><div class="rec">● ORA</div><div class="play">▶</div><div class="r" style="top:470px">🎂 Pasticceria Fiorenza</div><div class="r" style="top:540px">🍩 Pasticceria Lulù</div></div></div>
+<div id="prezzo"><div class="tag"><em>DA</em><b>9,90 €</b><small>+ IVA · 30 GIORNI</small></div></div>
+<div id="browser"><div class="url">🔒 <span></span><i></i></div><div class="corpo"><span class="bt">🏪 Negozio</span><div class="cerca">🔍 <span></span><i></i></div></div></div>
+<div id="stampi"></div>
+<div id="comm"><div class="av">😎</div><div class="tx"><small>@tu</small><span class="txt"></span><span class="cur"></span></div></div>
+<div id="like" class="forte"><div class="cuore">🤍</div><div class="t">METTI <span class="g">LIKE</span></div></div>
+<div id="cuori"></div>
+<div id="coriandoli"></div>
+<div id="tocco"></div>
+<div id="sott" class="forte"></div>
+<div id="fisso">💬 Qual è la pasticceria più buona della tua città?</div>
+<script type="module" src="video/inaugurazione.js"></script>
+</body>
+</html>

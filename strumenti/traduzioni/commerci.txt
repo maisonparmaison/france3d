@@ -1,0 +1,50 @@
+@@ DE
+  ['pizzeria', '🍕', 'Pizzeria'],
+  ['ristorante', '🍝', 'Ristorante / trattoria'],
+  ['bar', '☕', 'Bar / caffetteria'],
+  ['gelateria', '🍦', 'Gelateria / pasticceria'],
+  ['alimentari', '🥖', 'Panificio / alimentari'],
+  ['abbigliamento', '👕', 'Abbigliamento / scarpe'],
+  ['parrucchiere', '💈', 'Parrucchiere / barbiere'],
+  ['estetica', '💅', 'Estetica / benessere'],
+  ['palestra', '🏋️', 'Palestra / sport'],
+  ['fiori', '💐', 'Fiorista / regali'],
+  ['servizi', '🧰', 'Servizi / professionisti'],
+  ['altro', '🏪', 'Altro'],
+@@ PARA
+  // ids internos ficaram iguais aos da Itália (modelos 3D e api usam o id); só o rótulo é francês
+  ['pizzeria', '🍕', 'Pizzeria'],
+  ['ristorante', '🍽️', 'Restaurant / brasserie'],
+  ['bar', '☕', 'Café / bar'],
+  ['gelateria', '🥐', 'Pâtisserie / glacier'],
+  ['alimentari', '🥖', 'Boulangerie / épicerie'],
+  ['abbigliamento', '👕', 'Vêtements / chaussures'],
+  ['parrucchiere', '💈', 'Coiffeur / barbier'],
+  ['estetica', '💅', 'Institut de beauté / bien-être'],
+  ['palestra', '🏋️', 'Salle de sport'],
+  ['fiori', '💐', 'Fleuriste / cadeaux'],
+  ['servizi', '🧰', 'Services / professions libérales'],
+  ['altro', '🏪', 'Autre'],
+@@ FIM
+@@ DE
+  negozio: { nome: 'Negozio in città', emoji: '🏪', descr: 'Un negozio 3D con il tuo nome, il tuo colore e il tuo logo, in città. Con un tocco i clienti ti scrivono su WhatsApp.' },
+  cartellone: { nome: 'Cartellone pubblicitario', emoji: '📣', descr: 'Un cartellone gigante con il tuo nome, il tuo messaggio e il tuo logo, in città. Con un tocco i clienti ti scrivono su WhatsApp.' },
+@@ PARA
+  negozio: { nome: 'Boutique en ville', emoji: '🏪', descr: 'Une boutique en 3D avec ton nom, ta couleur et ton logo, en ville. En un clic, tes clients t’écrivent sur WhatsApp.' },
+  cartellone: { nome: 'Panneau publicitaire', emoji: '📣', descr: 'Un panneau géant avec ton nom, ton message et ton logo, en ville. En un clic, tes clients t’écrivent sur WhatsApp.' },
+@@ FIM
+@@ DE
+export const euro = c => (c / 100).toLocaleString('it-IT', { style: 'currency', currency: 'EUR' });
+
+// WhatsApp: só dígitos; número italiano sem código ganha +39
+@@ PARA
+export const euro = c => (c / 100).toLocaleString('fr-FR', { style: 'currency', currency: 'EUR' });
+
+// WhatsApp: só dígitos; número francês sem código ganha +33 (06 12 34 56 78 -> 33612345678)
+@@ FIM
+@@ DE
+  else if (d.length <= 10) d = `39${d}`;   // 11+ dígitos: já vem com o código do país
+@@ PARA
+  else if (d.length === 10 && d.startsWith('0')) d = `33${d.slice(1)}`;
+  else if (d.length === 9) d = `33${d}`;   // 11+ dígitos: já vem com o código do país
+@@ FIM

@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<base href="../">
+<title>Registra reel caffe · Italia Casa per Casa</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900&display=block" rel="stylesheet">
+<script type="importmap">{ "imports": { "three": "./vendor/three.module.min.js", "three/addons/": "./vendor/addons/" } }</script>
+<style>
+  :root { --ink: #152033; --giallo: #FFC93C; --rosso: #E0473C; --verde: #2E9B55; --blu: #3FA9F5; --wa: #25D366; --caffe: #6B3E26; }
+  html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: #8EBFD2; font-family: 'Nunito', sans-serif; }
+  #mappa { position: absolute; inset: 0; width: 1080px; height: 1920px; display: block; }
+  #scuro { position: absolute; inset: 0; background: radial-gradient(circle at 50% 35%, rgba(255,240,220,.0), rgba(60,30,15,.55)); opacity: 0; pointer-events: none; }
+  #velo { position: absolute; inset: 0; background: #fff; opacity: 0; pointer-events: none; }
+  .forte { color: #fff; font-weight: 900; -webkit-text-stroke: 16px var(--ink); paint-order: stroke fill; text-transform: uppercase; letter-spacing: 1px; }
+  .forte .g, .g { color: var(--giallo); }
+  #sott { position: absolute; left: 40px; right: 40px; top: 1330px; text-align: center; font-size: 92px; line-height: 1.1; }
+  #fisso { position: absolute; left: 50%; top: 1588px; transform: translateX(-50%); white-space: nowrap; background: rgba(255, 255, 255, .94); color: var(--ink); font-size: 36px; font-weight: 900; border: 4px solid var(--ink); border-radius: 999px; padding: 6px 26px; box-shadow: 0 5px 0 rgba(21,32,51,.25); }
+  #onda { position: absolute; left: 50%; top: 60px; transform: translateX(-50%); white-space: nowrap; background: var(--caffe); color: #fff; font-size: 42px; font-weight: 900; border: 5px solid var(--ink); border-radius: 999px; padding: 6px 30px; box-shadow: 0 6px 0 rgba(21,32,51,.3); }
+  #tazza { position: absolute; left: 0; right: 0; top: 330px; text-align: center; opacity: 0; }
+  #tazza .c { font-size: 420px; line-height: 1; filter: drop-shadow(0 18px 0 rgba(21,32,51,.3)); display: inline-block; }
+  #tazza .fumo { position: absolute; left: 50%; top: -40px; width: 300px; margin-left: -150px; height: 200px; }
+  #tazza .fumo i { position: absolute; bottom: 0; width: 26px; height: 120px; border-radius: 20px; background: rgba(255,255,255,.85); filter: blur(6px); }
+  #tazza .tag { position: absolute; left: 640px; top: 40px; background: var(--giallo); border: 8px solid var(--ink); border-radius: 26px; padding: 6px 30px 10px; font-size: 100px; font-weight: 900; color: var(--ink); box-shadow: 0 12px 0 rgba(21,32,51,.3); opacity: 0; white-space: nowrap; }
+  #titolo { position: absolute; left: 20px; right: 20px; top: 170px; text-align: center; opacity: 0; }
+  #titolo .t1 { font-size: 110px; -webkit-text-stroke-width: 20px; line-height: 1; }
+  #confronto { position: absolute; left: 50px; right: 50px; top: 260px; display: flex; gap: 30px; opacity: 0; }
+  #confronto > div { flex: 1; background: #fff; border: 8px solid var(--ink); border-radius: 36px; box-shadow: 0 12px 0 rgba(21,32,51,.3); text-align: center; padding: 20px 10px 26px; position: relative; }
+  #confronto b { display: block; font-size: 190px; line-height: 1.1; }
+  #confronto .p { font-size: 92px; font-weight: 900; color: var(--ink); }
+  #confronto small { display: block; font-size: 40px; font-weight: 900; color: #5B6475; }
+  #confronto .x { position: absolute; left: 10px; right: 10px; top: 50%; height: 16px; background: var(--rosso); border-radius: 8px; transform: rotate(-18deg); opacity: 0; }
+  #confronto .oro { background: var(--giallo); }
+  #pin { position: absolute; left: 0; top: 0; font-size: 110px; margin: -110px 0 0 -55px; opacity: 0; filter: drop-shadow(0 8px 0 rgba(21,32,51,.3)); }
+  #etichetta { position: absolute; left: 0; top: 0; opacity: 0; transform-origin: 50% 100%; }
+  #etichetta .box { transform: translate(-50%, -100%); background: #fff; border: 7px solid var(--ink); border-radius: 28px; padding: 10px 30px 12px; text-align: center; box-shadow: 0 10px 0 rgba(21,32,51,.3); white-space: nowrap; }
+  #etichetta .box b { display: block; font-size: 56px; font-weight: 900; color: var(--ink); }
+  #etichetta .box small { display: block; font-size: 34px; font-weight: 900; color: var(--blu); letter-spacing: 2px; }
+  #etichetta .box::after { content: ''; position: absolute; left: 50%; bottom: -30px; margin-left: -18px; border: 18px solid transparent; border-top-color: var(--ink); }
+  .stamp { position: absolute; left: 0; right: 0; text-align: center; opacity: 0; line-height: 1.04; }
+  #scheda { position: absolute; left: 90px; right: 90px; top: 220px; opacity: 0; background: #fff; border: 8px solid var(--ink); border-radius: 36px; box-shadow: 0 14px 0 rgba(21,32,51,.3); padding: 24px 30px 30px; text-align: center; }
+  #scheda img { width: 170px; height: 170px; border-radius: 50%; border: 6px solid var(--ink); object-fit: cover; background: #fff; }
+  #scheda .n { font-size: 64px; font-weight: 900; color: var(--ink); }
+  #scheda .c { font-size: 40px; font-weight: 900; color: #5B6475; margin-bottom: 14px; }
+  #scheda .bt { display: inline-block; font-size: 46px; font-weight: 900; color: #fff; border: 6px solid var(--ink); border-radius: 999px; padding: 8px 30px; margin: 8px; opacity: 0; }
+  #scheda .ig { background: #C13584; }
+  #scheda .wa { background: var(--wa); }
+  #msg { position: absolute; left: 120px; right: 120px; top: 760px; opacity: 0; background: #DCF8C6; border: 6px solid var(--ink); border-radius: 30px 30px 6px 30px; padding: 18px 26px; font-size: 46px; font-weight: 900; color: var(--ink); box-shadow: 0 10px 0 rgba(21,32,51,.25); }
+  #msg small { display: block; font-size: 28px; color: #5B6475; text-align: right; }
+  .conta { position: absolute; left: 0; right: 0; text-align: center; opacity: 0; }
+  .conta span { display: inline-block; background: #fff; border: 8px solid var(--ink); border-radius: 36px; padding: 6px 40px 14px; font-size: 116px; font-weight: 900; color: var(--ink); box-shadow: 0 12px 0 rgba(21,32,51,.3); font-variant-numeric: tabular-nums; line-height: 1.05; }
+  .conta small { display: block; font-size: 42px; }
+  #prezzo { position: absolute; left: 0; right: 0; top: 260px; text-align: center; opacity: 0; }
+  #prezzo .tag { display: inline-block; position: relative; background: var(--giallo); border: 9px solid var(--ink); border-radius: 30px; padding: 18px 70px 24px 110px; box-shadow: 0 16px 0 rgba(21,32,51,.3); transform: rotate(-4deg); }
+  #prezzo .tag::before { content: ''; position: absolute; left: 34px; top: 50%; width: 40px; height: 40px; margin-top: -20px; border-radius: 50%; background: #fff; border: 7px solid var(--ink); box-sizing: border-box; }
+  #prezzo b { display: block; font-size: 170px; font-weight: 900; color: var(--ink); line-height: 1; }
+  #prezzo small { display: block; font-size: 52px; font-weight: 900; color: var(--ink); }
+  #prezzo .giorno { display: inline-block; margin-top: 30px; font-size: 56px; font-weight: 900; color: var(--ink); background: #fff; border: 7px solid var(--ink); border-radius: 999px; padding: 6px 34px; box-shadow: 0 10px 0 rgba(21,32,51,.3); opacity: 0; }
+  #contatti { position: absolute; left: 80px; right: 80px; top: 280px; opacity: 0; background: #fff; border: 8px solid var(--ink); border-radius: 36px; box-shadow: 0 14px 0 rgba(21,32,51,.3); padding: 20px 26px; }
+  #contatti .h { font-size: 44px; font-weight: 900; color: #5B6475; margin-bottom: 10px; text-align: center; }
+  #contatti .r { display: flex; align-items: center; gap: 22px; padding: 12px 0; opacity: 0; }
+  #contatti .r b { width: 120px; height: 120px; border-radius: 50%; border: 6px solid var(--ink); display: flex; align-items: center; justify-content: center; font-size: 70px; flex: none; }
+  #contatti .r span { font-size: 54px; font-weight: 900; color: var(--ink); flex: 1; }
+  #contatti .r em { font-style: normal; font-size: 40px; font-weight: 900; color: #fff; background: var(--blu); border: 5px solid var(--ink); border-radius: 999px; padding: 4px 22px; }
+  #aereo { position: absolute; left: 0; top: 0; font-size: 150px; opacity: 0; }
+  #tocco { position: absolute; width: 130px; height: 130px; margin: -65px 0 0 -65px; border-radius: 50%; background: rgba(255,255,255,.55); border: 6px solid #fff; opacity: 0; pointer-events: none; }
+  #monete i, #cuori i { position: absolute; left: 0; top: 0; font-style: normal; font-size: 80px; opacity: 0; }
+</style>
+</head>
+<body>
+<canvas id="mappa"></canvas>
+<div id="scuro"></div>
+<div id="velo"></div>
+<div id="pin">📍</div>
+<div id="etichetta"><div class="box"><b></b><small></small></div></div>
+<div id="onda">☕ MENO DI UN CAFFÈ</div>
+<div id="titolo" class="forte"><div class="t1"></div></div>
+<div id="tazza"><div class="fumo"><i style="left:80px"></i><i style="left:140px"></i><i style="left:200px"></i></div><div class="c">☕</div><div class="tag">1,20 €</div></div>
+<div id="confronto"><div><b>☕</b><div class="p">1,20 €</div><small>UN CAFFÈ</small><div class="x"></div></div><div class="oro"><b>🏪</b><div class="p">0,40 €</div><small>AL GIORNO SULLA MAPPA</small></div></div>
+<div id="scheda"><img alt=""><div class="n"></div><div class="c"></div><span class="bt ig">📸 Instagram</span><span class="bt wa">💬 WhatsApp</span></div>
+<div id="msg">Ciao! Avete un tavolo per stasera? 🍝<small>21:04 ✓✓</small></div>
+<div id="cvis" class="conta" style="top:300px"><span></span></div>
+<div id="cview" class="conta" style="top:300px"><span></span></div>
+<div id="prezzo"><div class="tag"><b>9,90 €</b><small>+ IVA · 30 GIORNI</small></div><br><div class="giorno">☕ = 40 CENT AL GIORNO</div></div>
+<div id="contatti"><div class="h">📤 Invia a…</div>
+  <div class="r"><b style="background:#F3E2D3">☕</b><span>Marco · ha un bar</span><em>INVIA</em></div>
+  <div class="r"><b style="background:#FFE3EF">🛍️</b><span>Giulia · ha un negozio</span><em>INVIA</em></div></div>
+<div id="aereo">✈️</div>
+<div id="monete"></div>
+<div id="stampi"></div>
+<div id="cuori"></div>
+<div id="tocco"></div>
+<div id="sott" class="forte"></div>
+<div id="fisso">📤 Mandalo a chi ha un bar o un negozio</div>
+<script type="module" src="video/caffe.js"></script>
+</body>
+</html>

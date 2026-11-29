@@ -1,0 +1,50 @@
+@@ DE
+<div class="ps-mappa-topo"><b>🗺️ Mappa</b><span>Tocca un punto per segnare dove vuoi andare</span><button type="button" data-a="chiudi" aria-label="Chiudi la mappa">✕</button></div>
+@@ PARA
+<div class="ps-mappa-topo"><b>🗺️ Carte</b><span>Touche un point pour marquer où tu veux aller</span><button type="button" data-a="chiudi" aria-label="Fermer la carte">✕</button></div>
+@@ FIM
+@@ DE
+this.ps.ui.aviso('🌊 Lì c’è il mare: scegli un punto sulla terra.');
+@@ PARA
+this.ps.ui.aviso('🌊 Là, c’est la mer : choisis un point sur la terre ferme.');
+@@ FIM
+@@ DE
+${m.rota ? ` · ${m.rota.length - 1} ${m.rota.length === 2 ? 'strada' : 'strade'}` : ''}${m.mare ? ' · c’è il mare in mezzo' : ''}
+@@ PARA
+${m.rota ? ` · ${m.rota.length - 1} ${m.rota.length === 2 ? 'route' : 'routes'}` : ''}${m.mare ? ' · la mer est au milieu' : ''}
+@@ FIM
+@@ DE
+ Portami lì</button>
+@@ PARA
+ Emmène-moi là-bas</button>
+@@ FIM
+@@ DE
+this.ps.dica('🧭 Collega il tuo Instagram nel tuo account per raccogliere i tesori!', 4000);
+@@ PARA
+this.ps.dica('🧭 Relie ton Instagram dans ton compte pour ramasser les trésors !', 4000);
+@@ FIM
+@@ DE
+this.ps.dica(`🧭 Hai già trovato ${r.max} tesori oggi: torna domani!`, 4000);
+@@ PARA
+this.ps.dica(`🧭 Tu as déjà trouvé ${r.max} trésors aujourd’hui : reviens demain !`, 4000);
+@@ FIM
+@@ DE
+    if (r.crediti) this.ps.ui.aviso(`${r.avvento ? '🎁 Tesoro dell’Avvento' : '🧭 Tesoro trovato'}! +${r.crediti} 💰 · ${r.n}/${r.max} oggi${t.tipo === 'negozio' ? ` · offerto da ${t.nome}` : ''}`);
+@@ PARA
+    if (r.crediti) this.ps.ui.aviso(`${r.avvento ? '🎁 Trésor de l’Avent' : '🧭 Trésor trouvé'} ! +${r.crediti} 💰 · ${r.n}/${r.max} aujourd’hui${t.tipo === 'negozio' ? ` · offert par ${t.nome}` : ''}`);
+@@ FIM
+@@ DE
+sp.innerHTML = `🧭 <b>${n}/${max}</b> tesori oggi · torna domani`;
+@@ PARA
+sp.innerHTML = `🧭 <b>${n}/${max}</b> trésors aujourd’hui · reviens demain`;
+@@ FIM
+@@ DE
+sp.innerHTML = `🧭 <b>${n}/${max}</b> · qui li hai presi tutti: prova un'altra città`;
+@@ PARA
+sp.innerHTML = `🧭 <b>${n}/${max}</b> · ici, tu les as tous pris : essaie une autre ville`;
+@@ FIM
+@@ DE
+    sp.innerHTML = `🧭 Tesoro${best.tipo === 'negozio' ? ` da ${esc(best.nome)}` : ''} a <b>
+@@ PARA
+    sp.innerHTML = `🧭 Trésor${best.tipo === 'negozio' ? ` chez ${esc(best.nome)}` : ''} à <b>
+@@ FIM

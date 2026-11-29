@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<meta name="versione" content="dev-0001">
+<title>France Maison par Maison</title>
+<meta name="description" content="Une France en 3D construite par les commentaires : commente ta ville et reçois une maison avec ton @, et ceux qui font le plus de points gouvernent. Trouve ta maison et ton mandat.">
+<meta name="theme-color" content="#8EBFD2">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="estilo.css">
+<!-- import maps só existem no Safari 16.4+: em iPhone mais antigo o polyfill carrega os módulos (nos outros não faz nada) -->
+<script async src="vendor/es-module-shims.js"></script>
+<script type="importmap">{ "imports": { "three": "./vendor/three.module.min.js", "three/addons/": "./vendor/addons/" } }</script>
+<script>
+  // se a mapa não carrega: avisa a pessoa (em vez de girar para sempre) e manda o erro para api/errore.php
+  (function () {
+    window.__t0 = Date.now(); window.__fase = 'html';
+    var enviados = 0;
+    function relata(msg) {
+      if (enviados++ > 3 || !navigator.sendBeacon) return;
+      try { navigator.sendBeacon('api/errore.php', JSON.stringify({ msg: String(msg).slice(0, 300), ua: navigator.userAgent, url: location.href })); } catch (e) {}
+    }
+    window.__relata = relata;
+    // contador anônimo (sem cookies): uma visita por carregamento; main.js manda 'ok' quando a mapa abre
+    // ?da=bio (link da bio), ?da=gioco (botões de compartilhar)...: conta o canal e tira as etiquetas do endereço
+    var da = '';
+    try {
+      var u = new URL(location.href);
+      da = (u.searchParams.get('da') || '').toLowerCase().slice(0, 20);
+      var sujo = false;
+      ['da', 'fbclid', 'igshid', 'utm_source', 'utm_medium', 'utm_campaign', 'utm_content'].forEach(function (k) { if (u.searchParams.has(k)) { u.searchParams.delete(k); sujo = true; } });
+      if (sujo) history.replaceState(null, '', u.pathname + u.search + u.hash);
+    } catch (e) {}
+    window.__conta = function (t) { try { navigator.sendBeacon && navigator.sendBeacon('api/visita.php', JSON.stringify({ t: t, p: 'mappa', ref: document.referrer, da: da })); } catch (e) {} };
+    window.__conta('v');
+    window.addEventListener('error', function (e) {
+      // ruído do navegador do app do Instagram (scripts dele, iabjs://) e erros opacos: não são nossos
+      if (/^iabjs:/.test(e.filename || '') || e.message === 'Script error.') return;
+      relata((e.message || 'erro') + ' @ ' + (e.filename || '') + ':' + (e.lineno || '')); });
+    window.addEventListener('unhandledrejection', function (e) { relata('promise: ' + (e.reason && (e.reason.message || e.reason))); });
+    setTimeout(function () {
+      var c = document.getElementById('caricamento');
+      if (!c || c.classList.contains('fora') || window.__fase === 'pronto') return;   // pronto = esperando o "Entra"
+      // fase em que parou + o que já baixou + tipo de rede: separa "lento" de "travado"
+      var net = navigator.connection ? ' rete=' + navigator.connection.effectiveType : '';
+      window.__lento = true;
+      relata('timeout 25 s · fase=' + window.__fase + ' · scaricati=' + Object.keys(window.__fasi || {}).join(',') + net);
+      var p = c.querySelector('p');
+      if (p) p.innerHTML = 'Ça prend plus de temps que d’habitude… 🐢<br><small>Si tu es dans Instagram, touche ⋯ en haut et choisis « Ouvrir dans le navigateur ».</small>';
+    }, 25000);
+  })();
+</script>
+</head>
+<body>
+<canvas id="mappa"></canvas>
+<div id="etichette"></div>
+
+<div id="avviso-demo" hidden>DÉMO · données fictives de test</div>
+
+<header id="testa">
+  <div class="marchio">France <b>Maison par Maison</b></div>
+  <h1 class="titolo">Trouve <b>ta maison</b></h1>
+  <button id="aiuto" type="button" aria-label="Comment ça marche ?">?</button>
+  <button id="mio-conto" type="button" aria-label="Connecte-toi à ton compte">👤 <b>Connexion</b></button>
+  <form id="cerca" autocomplete="off">
+    <span class="chiocciola" aria-hidden="true">@</span>
+    <input id="q" type="search" placeholder="ton_compte, ville ou région" aria-label="Rechercher" enterkeyhint="search">
+    <button type="submit">chercher</button>
+  </form>
+  <div id="risultati" hidden></div>
+  <div id="chips"><button id="chip-fiamme" type="button" class="chip" hidden></button></div>
+  <button id="evento" type="button" hidden></button>
+</header>
+
+<div id="controlli">
+  <button id="zoom-piu" type="button" aria-label="Zoomer">+</button>
+  <button id="zoom-meno" type="button" aria-label="Dézoomer">−</button>
+  <button id="vedi-paese" type="button" aria-label="Voir toute la France">⤢</button>
+  <button id="ruota-sx" class="solo-pc" type="button" aria-label="Tourner à gauche (Q)" title="Tourner à gauche (Q) · ou clic droit et glisser">⟲</button>
+  <button id="ruota-dx" class="solo-pc" type="button" aria-label="Tourner à droite (E)" title="Tourner à droite (E) · ou clic droit et glisser">⟳</button>
+  <button id="vai-casa" type="button" aria-label="Aller à ma maison" hidden>🏠</button>
+  <button id="musica" type="button" aria-label="Musique" hidden>🎵</button>
+</div>
+
+<section id="pannello" hidden>
+  <button class="maniglia" type="button" aria-label="Réduire"></button>
+  <button class="chiudi" type="button" aria-label="Fermer">×</button>
+  <div id="pannello-contenuto"></div>
+</section>
+
+<div id="pillole">
+  <button id="fai-video" type="button">🎬 Crée une vidéo comme ça</button>
+  <button id="decora" type="button" hidden><span class="novita">NOUVEAU</span><span class="testo">✨ Décore ta maison</span></button>
+  <a id="tuo-negozio" href="negozio.html">＋ ton commerce sur la carte</a>
+</div>
+
+<nav id="schede">
+  <button data-aba="mappa" class="attiva" type="button">carte</button>
+  <button data-aba="giochi" type="button"><i>🎮 </i>Jeux</button>
+  <button data-aba="palazzo" type="button"><i>🏛 </i>Élysée</button>
+  <button data-aba="classifica" type="button"><i>🏆 </i>Classement</button>
+  <button data-aba="negozi" type="button"><i>🛍️ </i>Vitrine</button>
+  <button data-aba="tabellone" type="button"><i>📊 </i>Tableau</button>
+  <button data-aba="senzapadrone" type="button">à prendre</button>
+</nav>
+
+<footer id="piede"><span id="versione">chargement…</span> · <a href="privacy.html">confidentialité</a> · <a href="termini.html">crédits</a></footer>
+
+<!-- abertura: as casinhas sobem conforme carrega; no fim "Entra" (o toque liga a música: js/intro.js + js/musica.js) -->
+<div id="caricamento">
+  <div class="ap-sole"></div><div class="ap-nuvola n1"></div><div class="ap-nuvola n2"></div>
+  <div class="ap-logo"><span class="ap-it">France</span><span class="ap-cpc">Maison par Maison</span><span class="ap-tri"><i></i><i></i><i></i></span></div>
+  <div class="ap-case"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="ap-barra"><b id="intro-barra"></b></div>
+  <p id="intro-msg">On construit la France…</p>
+  <div id="intro-dati" hidden></div>
+  <button id="intro-entra" type="button" hidden>▶ Entrer</button>
+  <button id="intro-audio" type="button" hidden></button>
+</div>
+<script>
+  // progresso da abertura: segue window.__fase (main.js) e window.__fasi (dati.js); frases mudam sozinhas
+  (function () {
+    var frasi = ['On sort les baguettes du four…', 'On ouvre les volets…', 'On installe les terrasses…', 'On allume les réverbères…',
+      'On sonne les cloches…', 'On prépare le café…', 'On balaie la place du village…', 'On construit maison par maison…'];
+    var P = { html: 0.06, modulo: 0.16, dati: 0.74, mappa: 0.88, pronto: 1 };
+    var barra = document.getElementById('intro-barra'), msg = document.getElementById('intro-msg');
+    var casas = [].slice.call(document.querySelectorAll('.ap-case i')), visto = 0, k = 0, parou = false;
+    function alvo() {
+      var f = window.__fase, a = P[f] || 0.06;
+      if (f === 'modulo') a += Object.keys(window.__fasi || {}).length * 0.11;   // geo, comuni, snapshot, rilievo, terreno
+      return Math.min(a, 1);
+    }
+    var t = setInterval(function () {
+      if (parou) return clearInterval(t);
+      var a = alvo();
+      visto += (a - visto) * 0.12;
+      if (a < 1 && visto > a - 0.02) visto = Math.min(visto + 0.0012, a + 0.07);   // nunca parece parado
+      barra.style.width = (visto * 100).toFixed(1) + '%';
+      var n = Math.min(casas.length, Math.floor(visto * casas.length + 0.4));
+      for (var i = 0; i < n; i++) casas[i].className = 'su';
+    }, 50);
+    var tf = setInterval(function () {
+      if (parou || window.__fase === 'pronto') return clearInterval(tf);
+      if (!window.__lento) msg.textContent = frasi[k++ % frasi.length];
+    }, 1500);
+    window.__intro = {
+      pronto: function (dati) {
+        visto = 1; barra.style.width = '100%';
+        casas.forEach(function (c) { c.className = 'su'; });
+        setTimeout(function () {
+          parou = true;
+          document.getElementById('caricamento').classList.add('pronto');
+          msg.textContent = 'Bienvenue en France !';
+          var d = document.getElementById('intro-dati'); d.textContent = dati; d.hidden = false;
+          document.getElementById('intro-entra').hidden = false;
+          document.getElementById('intro-audio').hidden = false;
+          document.getElementById('intro-entra').focus({ preventScroll: true });
+        }, 350);
+      },
+      fim: function () { parou = true; },
+    };
+  })();
+</script>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

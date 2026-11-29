@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<base href="../">
+<title>Registra reel ventipunti · Italia Casa per Casa</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900&display=block" rel="stylesheet">
+<script type="importmap">{ "imports": { "three": "./vendor/three.module.min.js", "three/addons/": "./vendor/addons/" } }</script>
+<style>
+  :root { --ink: #152033; --giallo: #FFC93C; --rosso: #CE2B37; --verde: #009246; --blu: #2F6FB3; --az: #3FA9F5; }
+  html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: #8EBFD2; font-family: 'Nunito', sans-serif; }
+  #mappa, #punti { position: absolute; inset: 0; width: 1080px; height: 1920px; display: block; }
+  #tinta { position: absolute; inset: 0; opacity: 0; pointer-events: none; background: rgba(90,150,230,.35); }
+  #velo { position: absolute; inset: 0; background: #fff; opacity: 0; pointer-events: none; }
+  .forte { color: #fff; font-weight: 900; -webkit-text-stroke: 16px var(--ink); paint-order: stroke fill; text-transform: uppercase; letter-spacing: 1px; }
+  .forte .g, .g { color: var(--giallo); }
+  #sott { position: absolute; left: 40px; right: 40px; top: 1330px; text-align: center; font-size: 92px; line-height: 1.1; }
+  #fisso { position: absolute; left: 50%; top: 1588px; transform: translateX(-50%); white-space: nowrap; background: rgba(255, 255, 255, .94); color: var(--ink); font-size: 36px; font-weight: 900; border: 4px solid var(--ink); border-radius: 999px; padding: 6px 26px; box-shadow: 0 5px 0 rgba(21,32,51,.25); }
+  #onda { position: absolute; left: 50%; top: 60px; transform: translateX(-50%); white-space: nowrap; background: var(--giallo); color: var(--ink); font-size: 42px; font-weight: 900; border: 5px solid var(--ink); border-radius: 999px; padding: 6px 30px; box-shadow: 0 6px 0 rgba(21,32,51,.3); }
+  #venti { position: absolute; left: 0; right: 0; top: 230px; text-align: center; opacity: 0; line-height: .9; }
+  #venti b { display: block; font-size: 520px; -webkit-text-stroke-width: 60px; color: var(--giallo); }
+  #venti span { display: block; font-size: 150px; -webkit-text-stroke-width: 26px; }
+  #titolo { position: absolute; left: 20px; right: 20px; top: 170px; text-align: center; opacity: 0; }
+  #titolo .t1 { font-size: 96px; -webkit-text-stroke-width: 18px; line-height: 1.05; }
+  #duello { position: absolute; left: 40px; right: 40px; top: 330px; display: flex; gap: 20px; align-items: stretch; opacity: 0; }
+  #duello .p { flex: 1; background: #fff; border: 8px solid var(--ink); border-radius: 36px; box-shadow: 0 12px 0 rgba(21,32,51,.3); text-align: center; padding: 18px 8px 22px; opacity: 0; }
+  #duello .p b { display: block; font-size: 150px; line-height: 1.1; }
+  #duello .p .n { font-size: 58px; font-weight: 900; color: var(--ink); }
+  #duello .p small { display: block; font-size: 36px; font-weight: 900; color: #5B6475; }
+  #duello .p .v { display: inline-block; margin-top: 10px; font-size: 76px; font-weight: 900; color: #fff; border: 6px solid var(--ink); border-radius: 22px; padding: 0 22px; font-variant-numeric: tabular-nums; }
+  #duello .g1 .v { background: var(--blu); } #duello .g2 .v { background: var(--rosso); }
+  #duello .vs { align-self: center; font-size: 90px; }
+  #gap { position: absolute; left: 0; right: 0; top: 860px; text-align: center; opacity: 0; }
+  #gap span { display: inline-block; background: var(--giallo); border: 8px solid var(--ink); border-radius: 999px; padding: 6px 44px; font-size: 76px; font-weight: 900; color: var(--ink); box-shadow: 0 10px 0 rgba(21,32,51,.3); }
+  .conta { position: absolute; left: 0; right: 0; text-align: center; opacity: 0; }
+  .conta span { display: inline-block; background: #fff; border: 8px solid var(--ink); border-radius: 36px; padding: 6px 40px 14px; font-size: 120px; font-weight: 900; color: var(--ink); box-shadow: 0 12px 0 rgba(21,32,51,.3); font-variant-numeric: tabular-nums; line-height: 1.05; }
+  .conta small { display: block; font-size: 44px; }
+  .stamp { position: absolute; left: 0; right: 0; text-align: center; opacity: 0; line-height: 1.04; }
+  #calendario { position: absolute; left: 50%; top: 280px; width: 520px; margin-left: -260px; opacity: 0; background: #fff; border: 9px solid var(--ink); border-radius: 40px; box-shadow: 0 14px 0 rgba(21,32,51,.3); overflow: hidden; text-align: center; }
+  #calendario .h { background: var(--rosso); color: #fff; font-size: 64px; font-weight: 900; padding: 10px 0; border-bottom: 8px solid var(--ink); }
+  #calendario .d { font-size: 200px; font-weight: 900; color: var(--ink); line-height: 1.05; }
+  #calendario .o { font-size: 60px; font-weight: 900; color: var(--ink); padding-bottom: 20px; }
+  #placar { position: absolute; left: 60px; right: 60px; top: 230px; opacity: 0; background: #fff; border: 8px solid var(--ink); border-radius: 36px; box-shadow: 0 14px 0 rgba(21,32,51,.3); padding: 22px 26px 10px; }
+  #placar .h { text-align: center; font-size: 40px; font-weight: 900; color: #5B6475; letter-spacing: 2px; margin-bottom: 10px; }
+  #placar .riga { position: relative; height: 120px; margin-bottom: 16px; opacity: 0; }
+  #placar .bar { position: absolute; left: 0; top: 0; bottom: 0; border: 6px solid var(--ink); border-radius: 24px; box-sizing: border-box; width: 0; }
+  #placar .lab { position: absolute; left: 22px; top: 50%; transform: translateY(-50%); font-size: 50px; font-weight: 900; color: #fff; -webkit-text-stroke: 9px var(--ink); paint-order: stroke fill; white-space: nowrap; }
+  #placar .pts { position: absolute; right: 16px; top: 50%; transform: translateY(-50%); font-size: 58px; font-weight: 900; color: var(--ink); font-variant-numeric: tabular-nums; background: rgba(255,255,255,.92); border-radius: 18px; padding: 0 14px; }
+  #placar .crown { position: absolute; left: -34px; top: -46px; font-size: 80px; opacity: 0; }
+  #placar .n .bar { background: var(--verde); } #placar .c .bar { background: #F4F4F4; } #placar .s .bar { background: var(--rosso); }
+  .comm { position: absolute; left: 60px; right: 60px; background: #fff; border: 6px solid var(--ink); border-radius: 36px; padding: 18px 26px; box-shadow: 0 10px 0 rgba(21,32,51,.25); opacity: 0; display: flex; align-items: center; gap: 20px; box-sizing: border-box; }
+  .comm .av { width: 90px; height: 90px; border-radius: 50%; border: 5px solid var(--ink); flex: none; display: flex; align-items: center; justify-content: center; font-size: 50px; }
+  .comm .tx { flex: 1; font-size: 46px; font-weight: 900; color: var(--ink); line-height: 1.2; }
+  .comm .tx small { display: block; font-size: 30px; color: #5B6475; }
+  .comm .tx .tag { color: var(--blu); }
+  .comm .cur { display: inline-block; width: 5px; height: 46px; background: var(--ink); vertical-align: -8px; margin-left: 4px; }
+  .comm .piu { position: absolute; right: -20px; top: -36px; font-size: 54px; font-weight: 900; color: var(--ink); background: var(--giallo); border: 6px solid var(--ink); border-radius: 999px; padding: 0 22px; opacity: 0; }
+  #contatti { position: absolute; left: 70px; right: 70px; top: 300px; opacity: 0; background: #fff; border: 8px solid var(--ink); border-radius: 36px; box-shadow: 0 14px 0 rgba(21,32,51,.3); padding: 20px 26px; }
+  #contatti .h { font-size: 44px; font-weight: 900; color: #5B6475; margin-bottom: 10px; text-align: center; }
+  #contatti .r { display: flex; align-items: center; gap: 22px; padding: 12px 0; opacity: 0; }
+  #contatti .r b { width: 120px; height: 120px; border-radius: 50%; border: 6px solid var(--ink); display: flex; align-items: center; justify-content: center; font-size: 70px; flex: none; }
+  #contatti .r span { font-size: 52px; font-weight: 900; color: var(--ink); flex: 1; }
+  #contatti .r em { font-style: normal; font-size: 40px; font-weight: 900; color: #fff; background: var(--az); border: 5px solid var(--ink); border-radius: 999px; padding: 4px 22px; }
+  #aereo { position: absolute; left: 0; top: 0; font-size: 150px; opacity: 0; }
+  #neve i, #razzi i { position: absolute; left: 0; top: 0; font-style: normal; font-size: 70px; opacity: 0; }
+  #tocco { position: absolute; width: 130px; height: 130px; margin: -65px 0 0 -65px; border-radius: 50%; background: rgba(255,255,255,.55); border: 6px solid #fff; opacity: 0; pointer-events: none; }
+</style>
+</head>
+<body>
+<canvas id="mappa"></canvas>
+<canvas id="punti" width="1080" height="1920"></canvas>
+<div id="tinta"></div>
+<div id="velo"></div>
+<div id="neve"></div>
+<div id="onda">👑 CORSA AL PRESIDENTE · DOMENICA ORE 21</div>
+<div id="venti" class="forte"><b>20</b><span>PUNTI</span></div>
+<div id="titolo" class="forte"><div class="t1"></div></div>
+<div id="duello"><div class="p g1"><b>🧑</b><div class="n">GIUSEPPE</div><small>📍 CATANZARO</small><div class="v">2.001</div></div><div class="vs">⚔️</div><div class="p g2"><b>🧔</b><div class="n">ANDREA</div><small>📍 CAGLIARI</small><div class="v">1.981</div></div></div>
+<div id="gap"><span>😱 SOLO 20 PUNTI</span></div>
+<div id="cg" class="conta" style="top:330px"><span></span></div>
+<div id="ca" class="conta" style="top:330px"><span></span></div>
+<div id="razzi"></div>
+<div id="calendario"><div class="h">DOMENICA</div><div class="d">15</div><div class="o">🗳️ ORE 21:00</div></div>
+<div id="placar"><div class="h">⚔️ PUNTI FATTI IERI</div>
+  <div class="riga n"><div class="bar"></div><div class="lab">🟢 NORD</div><div class="pts">0</div><div class="crown">👑</div></div>
+  <div class="riga s"><div class="bar"></div><div class="lab">🔴 SUD E ISOLE</div><div class="pts">0</div></div>
+  <div class="riga c"><div class="bar"></div><div class="lab">⚪ CENTRO</div><div class="pts">0</div></div></div>
+<div id="comm1" class="comm" style="top:360px"><div class="av" style="background:#DCE9FA">🙂</div><div class="tx"><small>@tu</small><span class="txt"></span><span class="cur"></span></div><div class="piu">+5 ⭐</div></div>
+<div id="comm2" class="comm" style="top:580px"><div class="av" style="background:#FFD9DB">😎</div><div class="tx"><small>@tu</small><span class="txt"></span><span class="cur"></span></div><div class="piu">+5 ⭐</div></div>
+<div id="contatti"><div class="h">📤 Invia a…</div>
+  <div class="r"><b style="background:#DCE9FA">🌶️</b><span>Amico calabrese</span><em>INVIA</em></div>
+  <div class="r"><b style="background:#FFD9DB">🏝️</b><span>Amico sardo</span><em>INVIA</em></div></div>
+<div id="aereo">✈️</div>
+<div id="stampi"></div>
+<div id="tocco"></div>
+<div id="sott" class="forte"></div>
+<div id="fisso">📤 Mandalo a un amico calabrese o sardo</div>
+<script type="module" src="video/ventipunti.js"></script>
+</body>
+</html>

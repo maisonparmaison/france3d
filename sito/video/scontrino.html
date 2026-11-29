@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<base href="../">
+<title>Registra reel scontrino · Italia Casa per Casa</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900&family=Courier+Prime:wght@700&display=block" rel="stylesheet">
+<script type="importmap">{ "imports": { "three": "./vendor/three.module.min.js", "three/addons/": "./vendor/addons/" } }</script>
+<style>
+  :root { --ink: #152033; --giallo: #FFC93C; --rosso: #E0473C; --verde: #2E9B55; --blu: #3FA9F5; }
+  html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: #8EBFD2; font-family: 'Nunito', sans-serif; }
+  #mappa { position: absolute; inset: 0; width: 1080px; height: 1920px; display: block; }
+  #velo { position: absolute; inset: 0; background: #fff; opacity: 0; pointer-events: none; }
+  .forte { color: #fff; font-weight: 900; -webkit-text-stroke: 16px var(--ink); paint-order: stroke fill; text-transform: uppercase; letter-spacing: 1px; }
+  .forte .g, .g { color: var(--giallo); }
+  #sott { position: absolute; left: 40px; right: 40px; top: 1330px; text-align: center; font-size: 92px; line-height: 1.1; }
+  #fisso { position: absolute; left: 50%; top: 1588px; transform: translateX(-50%); white-space: nowrap; background: rgba(255, 255, 255, .94); color: var(--ink); font-size: 36px; font-weight: 900; border: 4px solid var(--ink); border-radius: 999px; padding: 6px 26px; box-shadow: 0 5px 0 rgba(21,32,51,.25); }
+  #onda { position: absolute; left: 50%; top: 60px; transform: translateX(-50%); white-space: nowrap; background: var(--verde); color: #fff; font-size: 42px; font-weight: 900; border: 5px solid var(--ink); border-radius: 999px; padding: 6px 30px; box-shadow: 0 6px 0 rgba(21,32,51,.3); }
+  .stamp { position: absolute; left: 0; right: 0; text-align: center; opacity: 0; line-height: 1.04; }
+  /* scontrino */
+  #stampante { position: absolute; left: 100px; right: 100px; top: 150px; height: 44px; background: #2B3447; border: 6px solid var(--ink); border-radius: 16px; opacity: 0; box-shadow: 0 8px 0 rgba(21,32,51,.3); }
+  #stampante::after { content: ''; position: absolute; left: 40px; right: 40px; bottom: 6px; height: 8px; background: #0B0F18; border-radius: 4px; }
+  #scontrino { position: absolute; left: 140px; right: 140px; top: 184px; opacity: 0; transform-origin: 50% 0; filter: drop-shadow(0 14px 0 rgba(21,32,51,.28)); }
+  #scontrino .carta { background: #FFFDF5; padding: 22px 34px 30px; font-family: 'Courier Prime', 'Courier New', monospace; color: #1C1C1C; font-weight: 700; border-left: 5px solid #E8E2CF; border-right: 5px solid #E8E2CF; }
+  #scontrino .zig { height: 26px; background: linear-gradient(-45deg, transparent 13px, #FFFDF5 0) 0 0 / 26px 26px repeat-x, linear-gradient(45deg, transparent 13px, #FFFDF5 0) 0 0 / 26px 26px repeat-x; }
+  .testa { text-align: center; font-size: 38px; line-height: 1.2; border-bottom: 4px dashed #888; padding-bottom: 12px; margin-bottom: 8px; }
+  .testa b { display: block; font-size: 46px; }
+  .r { display: none; justify-content: space-between; align-items: center; font-size: 43px; padding: 10px 0; border-bottom: 2px dotted #BBB; white-space: nowrap; }
+  .r span:last-child { color: var(--verde); font-size: 40px; }
+  .tot { display: none; justify-content: space-between; align-items: baseline; font-size: 54px; padding: 14px 0 4px; border-top: 5px double #1C1C1C; margin-top: 10px; }
+  .tot b { font-size: 64px; color: var(--rosso); font-variant-numeric: tabular-nums; }
+  .sub { display: none; text-align: right; font-size: 32px; color: #555; }
+  .giorno { display: none; text-align: center; font-size: 40px; margin-top: 14px; background: #FFF0B8; border: 3px dashed #C79A00; padding: 6px 0; }
+  .barre { height: 70px; margin-top: 16px; background: repeating-linear-gradient(90deg, #1C1C1C 0 4px, transparent 4px 7px, #1C1C1C 7px 9px, transparent 9px 14px, #1C1C1C 14px 20px, transparent 20px 23px); display: none; }
+  /* posti */
+  #posti { position: absolute; left: 0; right: 0; top: 520px; text-align: center; opacity: 0; }
+  #posti i { display: inline-flex; width: 130px; height: 130px; margin: 0 8px; border: 7px solid var(--ink); border-radius: 26px; background: #fff; font-style: normal; font-size: 74px; align-items: center; justify-content: center; box-shadow: 0 9px 0 rgba(21,32,51,.28); opacity: 0; box-sizing: border-box; }
+  #posti i.vuoto { background: rgba(255,255,255,.55); border-style: dashed; }
+  /* browser */
+  #browser { position: absolute; left: 60px; right: 60px; top: 220px; opacity: 0; background: #fff; border: 7px solid var(--ink); border-radius: 34px; overflow: hidden; box-shadow: 0 14px 0 rgba(21,32,51,.3); }
+  #browser .url { background: #EEF1F6; border-bottom: 5px solid var(--ink); padding: 18px 26px; font-size: 44px; font-weight: 900; color: var(--ink); }
+  #browser .url i { font-style: normal; display: inline-block; width: 4px; height: 44px; background: var(--ink); vertical-align: -8px; margin-left: 4px; }
+  #browser .corpo { padding: 26px; display: flex; gap: 18px; justify-content: center; }
+  #browser .bt { font-size: 46px; font-weight: 900; color: #fff; background: var(--blu); border: 6px solid var(--ink); border-radius: 999px; padding: 8px 34px; opacity: 0; }
+  #browser .bt.n { background: var(--verde); }
+  #browser .bt.c { background: var(--rosso); }
+  #like { position: absolute; left: 0; right: 0; top: 260px; text-align: center; opacity: 0; }
+  #like .cuore { display: inline-flex; width: 280px; height: 280px; border-radius: 50%; background: #fff; border: 10px solid var(--ink); align-items: center; justify-content: center; font-size: 160px; -webkit-text-stroke: 0; box-shadow: 0 14px 0 rgba(21,32,51,.3); }
+  #like .t { font-size: 84px; -webkit-text-stroke-width: 16px; margin-top: 24px; }
+  #comm { position: absolute; left: 60px; right: 60px; top: 820px; background: #fff; border: 6px solid var(--ink); border-radius: 36px; padding: 22px 28px; box-shadow: 0 10px 0 rgba(21,32,51,.25); opacity: 0; display: flex; align-items: center; gap: 20px; box-sizing: border-box; }
+  #comm .av { width: 96px; height: 96px; border-radius: 50%; border: 5px solid var(--ink); background: var(--blu); flex: none; display: flex; align-items: center; justify-content: center; font-size: 52px; }
+  #comm .tx { flex: 1; font-size: 52px; font-weight: 900; color: var(--ink); line-height: 1.2; }
+  #comm .tx small { display: block; font-size: 30px; color: #5B6475; }
+  #comm .cur { display: inline-block; width: 5px; height: 48px; background: var(--ink); vertical-align: -8px; margin-left: 4px; }
+  #loja { position: absolute; left: 0; top: 0; opacity: 0; transform-origin: 50% 100%; }
+  #loja .box { transform: translate(-50%, -100%); background: #fff; border: 6px solid var(--ink); border-radius: 26px; padding: 8px 26px 10px; text-align: center; box-shadow: 0 8px 0 rgba(21,32,51,.3); white-space: nowrap; }
+  #loja b { display: block; font-size: 44px; font-weight: 900; color: var(--ink); }
+  #loja small { display: block; font-size: 30px; font-weight: 900; color: var(--verde); }
+  #tocco { position: absolute; width: 130px; height: 130px; margin: -65px 0 0 -65px; border-radius: 50%; background: rgba(255,255,255,.55); border: 6px solid #fff; opacity: 0; pointer-events: none; }
+  #cuori i { position: absolute; left: 0; top: 0; font-style: normal; font-size: 90px; opacity: 0; }
+</style>
+</head>
+<body>
+<canvas id="mappa"></canvas>
+<div id="velo"></div>
+<div id="onda">🧾 LO SCONTRINO</div>
+<div id="stampante"></div>
+<div id="scontrino"><div class="carta">
+  <div class="testa"><b>ITALIA CASA PER CASA</b>*** SCONTRINO ***<br>09/11/2026</div>
+  <div class="r"><span>🏪 Vetrina 3D in città</span><span>✓</span></div>
+  <div class="r"><span>💬 Tasto WhatsApp</span><span>✓</span></div>
+  <div class="r"><span>🎬 Nei nostri reel</span><span>✓</span></div>
+  <div class="r"><span>👀 2 mln+ visualizz.</span><span>✓</span></div>
+  <div class="r"><span>🗺️ 6.434 visite/sera</span><span>✓</span></div>
+  <div class="r"><span>🛍️ 600+ pag. Negozi</span><span>✓</span></div>
+  <div class="tot"><span>TOTALE</span><b></b></div>
+  <div class="sub">+ IVA · 30 GIORNI</div>
+  <div class="giorno">&lt; 0,35 € AL GIORNO ☕</div>
+  <div class="barre"></div>
+</div><div class="zig"></div></div>
+<div id="loja"><div class="box"><b></b><small></small></div></div>
+<div id="posti"></div>
+<div id="browser"><div class="url">🌐 <span></span><i></i></div><div class="corpo"><div class="bt n">🛍️ Negozio</div><div class="bt c">📍 La tua città</div></div></div>
+<div id="stampi"></div>
+<div id="like" class="forte"><div class="cuore">🤍</div><div class="t">METTI <span class="g">LIKE</span></div></div>
+<div id="cuori"></div>
+<div id="comm"><div class="av">😎</div><div class="tx"><small>@tu</small><span class="txt"></span><span class="cur"></span></div></div>
+<div id="tocco"></div>
+<div id="sott" class="forte"></div>
+<div id="fisso">🛍️ Il tuo negozio sulla mappa · da 9,90 € + IVA</div>
+<script type="module" src="video/scontrino.js"></script>
+</body>
+</html>

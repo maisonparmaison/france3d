@@ -1,0 +1,26 @@
+@@ DE
+  tenda: [['righe', 'A righe'], ['liscia', 'Liscia'], ['nessuna', 'Senza tenda']],
+@@ PARA
+  tenda: [['righe', 'À rayures'], ['liscia', 'Unie'], ['nessuna', 'Sans store']],
+@@ FIM
+@@ DE
+  piani: [[1, '1 piano'], [2, '2 piani']],
+  vetrina: [['normale', 'Normale'], ['larga', 'Larga'], ['finestre', 'Finestre']],
+  serranda: [[false, 'No'], [true, 'Sì']],
+  insegna: [['facciata', 'Sulla facciata'], ['cassonetto', 'Cassonetto'], ['neon', 'Neon'], ['bandiera', 'A bandiera']],
+  tetto: [[false, 'No'], [true, 'Sì']],
+  oggetto: [['pizza', '🍕 Pizza'], ['gelato', '🍦 Gelato'], ['caffe', '☕ Caffè'], ['cornetto', '🥐 Cornetto'], ['pane', '🥖 Pane'], ['torta', '🎂 Torta'],
+    ['ciambella', '🍩 Ciambella'], ['maglietta', '👕 Maglietta'], ['scarpa', '👟 Scarpa'], ['barbiere', '💈 Barbiere'], ['fiore', '🌸 Fiore'],
+    ['manubrio', '🏋️ Manubrio'], ['smartphone', '📱 Smartphone'], ['chiave', '🔧 Chiave inglese'], ['libro', '📚 Libro'], ['zampa', '🐾 Zampa'], ['nessuno', 'Nessuno']],
+  ornamenti: [['vasi', '🪴 Vasi'], ['dehors', '⛱️ Tavolini'], ['luci', '💡 Luci'], ['bandierine', '🇮🇹 Bandierine']],
+@@ PARA
+  piani: [[1, '1 étage'], [2, '2 étages']],
+  vetrina: [['normale', 'Normale'], ['larga', 'Large'], ['finestre', 'Fenêtres']],
+  serranda: [[false, 'Non'], [true, 'Oui']],
+  insegna: [['facciata', 'Sur la façade'], ['cassonetto', 'Caisson lumineux'], ['neon', 'Néon'], ['bandiera', 'En drapeau']],
+  tetto: [[false, 'Non'], [true, 'Oui']],
+  oggetto: [['pizza', '🍕 Pizza'], ['gelato', '🍦 Glace'], ['caffe', '☕ Café'], ['cornetto', '🥐 Croissant'], ['pane', '🥖 Baguette'], ['torta', '🎂 Gâteau'],
+    ['ciambella', '🍩 Donut'], ['maglietta', '👕 T-shirt'], ['scarpa', '👟 Chaussure'], ['barbiere', '💈 Barbier'], ['fiore', '🌸 Fleur'],
+    ['manubrio', '🏋️ Haltère'], ['smartphone', '📱 Smartphone'], ['chiave', '🔧 Clé à molette'], ['libro', '📚 Livre'], ['zampa', '🐾 Patte'], ['nessuno', 'Aucun']],
+  ornamenti: [['vasi', '🪴 Pots de fleurs'], ['dehors', '⛱️ Terrasse'], ['luci', '💡 Guirlandes'], ['bandierine', '🇫🇷 Fanions']],
+@@ FIM
