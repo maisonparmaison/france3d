@@ -37,7 +37,7 @@
       "crediti": 500,
       "bonus": 0,
       "offerta": "",
-      "checkout": "https://buy.stripe.com/test_4gM3cv8xo51L8T1gqW63K00"
+      "checkout": "https://buy.stripe.com/bJe28t74T903bFw86edQQ00"
     },
     {
       "id": "p10",
@@ -46,7 +46,7 @@
       "bonus": 10,
       "etichetta": "le plus choisi",
       "offerta": "",
-      "checkout": "https://buy.stripe.com/test_3cI6oHaFweClb19b6C63K01"
+      "checkout": "https://buy.stripe.com/fZubJ39d1b8b4d49aidQQ01"
     },
     {
       "id": "p20",
@@ -54,7 +54,7 @@
       "crediti": 2400,
       "bonus": 20,
       "offerta": "",
-      "checkout": "https://buy.stripe.com/test_14AdR9bJA51L4CL7Uq63K02"
+      "checkout": "https://buy.stripe.com/3cI14pfBpdgj10S5Y6dQQ02"
     },
     {
       "id": "p30",
@@ -62,7 +62,7 @@
       "crediti": 3750,
       "bonus": 25,
       "offerta": "",
-      "checkout": "https://buy.stripe.com/test_7sY5kDbJA3XHd9h5Mi63K03"
+      "checkout": "https://buy.stripe.com/7sY5kFbl9gsvdNE3PYdQQ03"
     },
     {
       "id": "p60",
@@ -70,7 +70,7 @@
       "crediti": 7800,
       "bonus": 30,
       "offerta": "",
-      "checkout": "https://buy.stripe.com/test_eVqeVdcNE9i1b19caG63K04"
+      "checkout": "https://buy.stripe.com/6oUdRb60P4JNdNEeuCdQQ04"
     },
     {
       "id": "p100",
@@ -79,7 +79,7 @@
       "bonus": 50,
       "etichetta": "meilleure offre",
       "offerta": "",
-      "checkout": "https://buy.stripe.com/test_8x2bJ1eVMam51qza2y63K05"
+      "checkout": "https://buy.stripe.com/14A28tbl97VZ6lcfyGdQQ05"
     }
   ],
   "interni": {
