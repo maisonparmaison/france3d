@@ -10,8 +10,12 @@ if (process.argv[2] === '--capa') {
   const [, , , ent, sai] = process.argv;
   const V = JSON.parse(fs.readFileSync(ent, 'utf8'));
   // mapa com as perguntas acesas; cena descida para caber o título (o perfil recorta a capa em 3:4)
-  V.copertina = { t: +(V.eventi.punti + 1.6).toFixed(2), testa_top: 250, titolo_top: 500, giu: 330,
-    linee: [['COMMENTE TA VILLE', false, 80], ['= UNE MAISON', true, 116]] };
+  // 29/11 capa chamativa (modelo fixo): gancho em cima, título gigante com destaque, adesivo "JOUR 1", bordas escuras;
+  // tudo entre y 240 e 1680 (o perfil mostra o recorte 3:4 do meio)
+  V.copertina = { t: +(V.eventi.punti + 1.6).toFixed(2), testa_top: -900, titolo_top: 470, giu: 330, ruota: -2, vignetta: true,
+    adesivo: { testo: 'Jour 1', top: 255, left: 70, ruota: -7, size: 60 },
+    sopra: { testo: 'La France est *vide*… 😱', top: 375, size: 66 },
+    linee: [['Commente', false, 124], ['ta ville', true, 156], ['= une maison 🏠', false, 92]] };
   fs.writeFileSync(sai, JSON.stringify(V));
   console.log(`capa em ${V.copertina.t} s → ${sai}`);
   process.exit(0);

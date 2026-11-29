@@ -476,8 +476,30 @@ async function preparar(roteiro) {
     const el = document.createElement('div');
     el.id = 'copertina'; el.className = 'forte';
     el.style.cssText = `position:absolute;left:30px;right:30px;top:${cp.titolo_top}px;text-align:center;line-height:1.05;`;
-    el.innerHTML = cp.linee.map(([txt, giallo, size]) => `<div style="font-size:${size}px;-webkit-text-stroke-width:${Math.round(size * 0.19)}px"${giallo ? ' class="g"' : ''}>${esc(txt)}</div>`).join('');
+    // *palavra* = destaque amarelo dentro da linha; giallo=true pinta a linha inteira
+    const marca = s => esc(s).replace(/\*([^*]+)\*/g, '<span class="g">$1</span>');
+    el.innerHTML = cp.linee.map(([txt, giallo, size]) => `<div style="font-size:${size}px;-webkit-text-stroke-width:${Math.round(size * 0.19)}px"${giallo ? ' class="g"' : ''}>${marca(txt)}</div>`).join('');
+    if (cp.ruota) el.style.transform = `rotate(${cp.ruota}deg)`;
+    el.style.filter = 'drop-shadow(0 14px 0 rgba(20,28,45,.35))';
     document.body.appendChild(el);
+    // 29/11 capa chamativa (modelo fixo da França): escurece as bordas, frase-gancho em cima, adesivo inclinado
+    if (cp.vignetta) {
+      const v = document.createElement('div');
+      v.style.cssText = 'position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 75% 60% at 50% 55%, rgba(0,0,0,0) 45%, rgba(8,14,30,.55) 100%);';
+      document.body.insertBefore(v, el);
+    }
+    if (cp.sopra) {
+      const s = document.createElement('div'); s.className = 'forte';
+      s.style.cssText = `position:absolute;left:20px;right:20px;top:${cp.sopra.top}px;text-align:center;white-space:nowrap;font-size:${cp.sopra.size ?? 70}px;-webkit-text-stroke-width:${Math.round((cp.sopra.size ?? 70) * 0.2)}px;filter:drop-shadow(0 10px 0 rgba(20,28,45,.35));`;
+      s.innerHTML = marca(cp.sopra.testo);
+      document.body.appendChild(s);
+    }
+    if (cp.adesivo) {
+      const a = cp.adesivo, s = document.createElement('div');
+      s.style.cssText = `position:absolute;top:${a.top}px;${a.destra != null ? `right:${a.destra}px` : `left:${a.left ?? 60}px`};transform:rotate(${a.ruota ?? -8}deg);background:${a.colore ?? '#EF4135'};color:#fff;font:900 ${a.size ?? 64}px Nunito, sans-serif;letter-spacing:2px;padding:10px 34px 14px;border:8px solid #1b2235;border-radius:22px;box-shadow:0 12px 0 #1b2235;text-transform:uppercase;`;
+      s.textContent = a.testo;
+      document.body.appendChild(s);
+    }
   }
   quadro(0);
   return { durata: R.durata, fps: 30 };
