@@ -37,7 +37,7 @@ const links = (id, dd) => {
   const L = JSON.parse(fs.readFileSync(path.join(RAIZ, 'locale', 'natale', 'links.json'), 'utf8'));
   let email = '';
   try { email = JSON.parse(fs.readFileSync(path.join(RAIZ, 'locale', 'natale', 'destinatari.json'), 'utf8')).find(d => d.id === id)?.email ?? ''; } catch { /* sem lista */ }
-  const u = (base, sck) => `${base}&sck=${sck}${email ? `&email=${encodeURIComponent(email)}` : ''}`;
+  const u = (base, ref) => `${base}${base.includes('?') ? '&' : '?'}client_reference_id=${ref}${email ? `&prefilled_email=${encodeURIComponent(email)}` : ''}`;
   const livre = DIAS.find(d => !nat.avvento[d] && d >= new Date().toISOString().slice(0, 10));
   const dia = dd ? `2026-12-${String(dd).padStart(2, '0')}` : livre;
   if (dd && !DIAS.includes(dia)) { console.error('ERRO: DD do Avvento é de 01 a 24'); process.exit(1); }

@@ -17,7 +17,7 @@ const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 const km = d => (d < 10 ? d.toFixed(1).replace('.', ',') : String(Math.round(d)));
-const tecla = e => ({ KeyW: 'w', KeyA: 'a', KeyS: 's', KeyD: 'd', KeyQ: 'q', KeyE: 'e', KeyM: 'm' })[e.code] ?? e.key.toLowerCase();
+const tecla = e => ({ KeyW: 'w', KeyA: 'a', KeyS: 's', KeyD: 'd', KeyQ: 'q', KeyE: 'e', KeyM: 'm' })[e.code] ?? String(e.key ?? '').toLowerCase();   // Android (preenchimento automático) manda tecla sem e.key
 const norm = s => String(s).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
 const CALCADA = 0.006;
 const H = LOTE * 0.3;                 // altura do bonequinho

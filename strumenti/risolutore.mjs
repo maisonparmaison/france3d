@@ -31,6 +31,8 @@ const COMUNI_PAROLE = new Set(('y eu us bu oo ri gy ay by vic mer vers sens oran
 const ALIAS = {
   paname: 'Paris', 'paris city': 'Paris', marseilles: 'Marseille', lyons: 'Lyon', dunkirk: 'Dunkerque', strasburg: 'Strasbourg',
   strassburg: 'Strasbourg', aix: 'Aix-en-Provence', clermont: 'Clermont-Ferrand', charleville: 'Charleville-Mézières',
+  // 30/11: nomes curtos usados no 1º reel (a commune oficial tem nome composto)
+  chamonix: 'Chamonix-Mont-Blanc', cherbourg: 'Cherbourg-en-Cotentin', brive: 'Brive-la-Gaillarde', ballancourt: 'Ballancourt-sur-Essonne',
   'la reunion': null, reunion: null, guadeloupe: null, martinique: null, guyane: null, mayotte: null, tahiti: null,
   monaco: null, belgique: null, suisse: null, luxembourg: null, quebec: null,
 };
@@ -117,7 +119,8 @@ export class Risolutore {
   }
 
   _risolvere(testo) {
-    const limpo = testo.replace(/https?:\/\/\S+/g, ' ').replace(/@[\w.]+/g, ' ').replace(/#[\w]+/g, ' ');
+    const limpo = testo.replace(/https?:\/\/\S+/g, ' ').replace(/@[\w.]+/g, ' ').replace(/#[\w]+/g, ' ')
+      .replace(/(\p{L}{3,})(\d{5}|\d{2})(?!\d)/gu, '$1 $2');   // número colado no nome: "brest29" = "brest 29"
     // códigos postais (5 dígitos) e números de département ("69", "(69)", "2A", "13e"? não: só 2 dígitos ou 2A/2B isolados)
     const ceps = new Set(), cepIds = new Set(), siglas = new Set();
     for (const m of limpo.matchAll(/(?:^|[^\d])(\d{5})(?!\d)/g)) if (this.cep[m[1]]) { ceps.add(m[1]); this.cep[m[1]].forEach(id => cepIds.add(id)); siglas.add(depDoCep(m[1])); }
