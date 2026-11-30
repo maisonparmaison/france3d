@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Jour 2 · France Maison par Maison</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900&display=block" rel="stylesheet">
+<script type="importmap">{ "imports": { "three": "../vendor/three.module.min.js", "three/addons/": "../vendor/addons/" } }</script>
+<style>
+  :root { --ink: #152033; --giallo: #FFC93C; --rosso: #EF4135; }
+  html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: #8EBFD2; font-family: 'Nunito', sans-serif; }
+  #cena { position: absolute; inset: 0; width: 1080px; height: 1920px; display: block; transform-origin: 50% 50%; }
+  .forte { color: #fff; font-weight: 900; -webkit-text-stroke: 16px var(--ink); paint-order: stroke fill; text-transform: uppercase; letter-spacing: 1px; }
+  .forte .g { color: var(--giallo); }
+  .forte .r { color: #FF6A5C; }
+  #vinheta { position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 48%, transparent 55%, rgba(21, 32, 51, 0.3) 100%); }
+  #testa { position: absolute; top: 130px; left: 0; right: 0; text-align: center; }
+  #giorno { font-size: 104px; line-height: 1; }
+  #cont { margin-top: 10px; font-size: 92px; line-height: 1.05; transform-origin: 50% 50%; }
+  #cont2 { font-size: 66px; line-height: 1.1; -webkit-text-stroke-width: 12px; transform: scale(0); }
+  #sott { position: absolute; left: 40px; right: 40px; top: 1290px; text-align: center; white-space: nowrap; font-size: 82px; line-height: 1.12; }
+  #sott .w { display: inline-block; transform-origin: 50% 80%; margin: 0 0.06em; }
+  #timbro { position: absolute; left: 0; right: 0; top: 820px; text-align: center; opacity: 0; }
+  #timbro span { display: inline-block; font: 900 230px Nunito; color: var(--rosso); border: 22px solid var(--rosso); border-radius: 40px; padding: 0 60px; letter-spacing: 8px; background: rgba(255,255,255,.82); }
+  .pin { position: absolute; left: 0; top: 0; text-align: center; opacity: 0; transform-origin: 50% 100%; }
+  .pin div { background: #fff; border: 6px solid var(--ink); border-radius: 24px; padding: 6px 30px 10px; font-weight: 900; color: var(--ink); font-size: 60px; line-height: 1.1; white-space: nowrap; }
+  .pin b { display: block; color: var(--rosso); font-size: 84px; line-height: 1; }
+  .pin i { display: block; width: 0; margin: 0 auto; border: 18px solid transparent; border-top: 24px solid var(--ink); border-bottom: 0; }
+  #aereo { position: absolute; left: 0; top: 0; width: 230px; opacity: 0; filter: drop-shadow(0 12px 0 rgba(21,32,51,.3)); }
+  #commento { position: absolute; left: 150px; width: 780px; top: 560px; background: #fff; border: 5px solid var(--ink); border-radius: 30px; padding: 22px 26px; display: flex; align-items: center; gap: 22px; box-shadow: 0 8px 0 rgba(21,32,51,.25); box-sizing: border-box; opacity: 0; }
+  #commento img { width: 84px; height: 84px; border-radius: 50%; border: 4px solid var(--ink); }
+  #commento .chi { font-size: 30px; font-weight: 900; color: var(--ink); }
+  #commento .chi span { color: #8A93A3; font-weight: 700; }
+  #commento .testo { font-size: 50px; font-weight: 800; color: var(--ink); white-space: nowrap; min-height: 66px; }
+  #esempio { position: absolute; background: #4A5568; color: #fff; font-weight: 900; font-size: 30px; letter-spacing: 2px; padding: 4px 16px; border-radius: 8px; border: 4px solid var(--ink); opacity: 0; left: 0; top: 0; }
+  #flash { position: absolute; inset: 0; background: #fff; opacity: 0; }
+</style>
+</head>
+<body>
+<canvas id="cena"></canvas>
+<div id="vinheta"></div>
+<div id="timbro"><span>VIDE</span></div>
+<div id="pins"></div>
+<div id="esempio">EXEMPLE</div>
+<div id="commento"><img src="../img/logo.png" alt=""><div><div class="chi"></div><div class="testo"></div></div></div>
+<svg id="aereo" viewBox="0 0 100 90"><path d="M4 42 L96 4 L66 86 L46 56 Z" fill="#fff" stroke="#152033" stroke-width="6" stroke-linejoin="round"/><path d="M96 4 L46 56 L44 80 L56 69" fill="#CFE3EC" stroke="#152033" stroke-width="5" stroke-linejoin="round"/></svg>
+<div id="testa" class="forte"><div id="giorno"></div><div id="cont"></div><div id="cont2"></div></div>
+<div id="sott" class="forte"></div>
+<div id="flash"></div>
+<script type="module" src="jour2.js"></script>
+</body>
+</html>
