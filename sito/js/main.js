@@ -53,7 +53,7 @@ async function iniciar() {
   decori.iniciar();
   ui.missioni = new Missioni(D, ui);
   if (location.hash === '#giochi') ui.missioni.home();   // link da bio / do "Sfida un amico"
-  if (!DEMO) ui.conto = new Conto(D, ui);                // conta + crediti (abre sozinha com #conto)
+  if (!DEMO) ui.conto = new Conto(D, ui);                // conta + pass (abre sozinha com #conto)
   if (!DEMO) ui.passeggio = new Passeggio(D, mappa, citta, ui);   // andar a pé pela cidade (grátis com conta)
   if (!DEMO) ui.interni = new Interni(D, ui);                     // casa con interni (loja de créditos)
   else document.getElementById('mio-conto').hidden = true;

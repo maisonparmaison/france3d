@@ -5,8 +5,8 @@
 //   ref         client_reference_id do link: c<id da conta> (recarga), <id pedido loja/decoração>, <id loja>[-DD] (Noël)
 //   transazione id do pagamento (payment_intent da Stripe)
 //   valore      em euros · valuta · email do comprador
-//   prodotto    metadata "prodotto" do Payment Link: crediti | negozio | negozio_misura | cartellone | decora | natale
-//   offerta     metadata "offerta": id do pacote (p5, p10…) nas recargas; negozio/avvento/sponsor no Noël
+//   prodotto    metadata "prodotto" do Payment Link: pass | crediti | negozio | negozio_misura | cartellone | decora | natale
+//   offerta     metadata "offerta": p30/p90 no pass; id do pacote (p5, p10…) nas recargas; negozio/avvento/sponsor no Noël
 declare(strict_types=1);
 
 function pagamento_processa(array $r): void {
@@ -18,7 +18,20 @@ function pagamento_processa(array $r): void {
     file_put_contents("$pasta/pagamenti.jsonl", json_encode($registro, JSON_UNESCAPED_UNICODE) . "\n", FILE_APPEND | LOCK_EX);
     $email = (string)$r['email'];
 
-    // recarga de créditos 💰 (ref = c<id da conta>; sem ref, acha a conta pelo e-mail do comprador)
+    // PASS (04/12, igual Itália 03/12): ref = c<id da conta>, senão pelo e-mail; offerta = p30/p90 (crediti.json pass.offerte)
+    if ($prod === 'pass') {
+        require_once __DIR__ . '/_conti.php';
+        $st = in_array($evento, ['pagato', 'rimborsato'], true) ? $evento : '';
+        $esito = ($st !== '' && $registro['transazione'] !== '')
+            ? conti_pass_pagamento($email, $ref, $registro['offerta'], $registro['transazione'], $st, $registro['valore'])
+            : (string)$registro['valore'];   // carrinho abandonado etc.: só registra (funil)
+        file_put_contents(conti_dir() . '/pass.log', gmdate('c') . " $evento {$registro['transazione']} {$registro['offerta']} $esito\n", FILE_APPEND | LOCK_EX);
+        if ($st !== '' && defined('EMAIL_AVVISI') && EMAIL_AVVISI) @mail(EMAIL_AVVISI, ($st === 'pagato' ? 'PAGO Pass' : 'REEMBOLSO Pass') . ": {$registro['valore']} {$registro['valuta']}", "Pass France: $evento {$registro['offerta']}\nResultado: $esito", 'From: ' . EMAIL_AVVISI);
+        return;
+    }
+
+    // recarga de créditos 💰 (ref = c<id da conta>; sem ref, acha a conta pelo e-mail do comprador). 04/12: recargas fechadas
+    // (ricarica_aperta=false, links desativados na Stripe); fica para reembolso de recarga antiga
     if ($prod === 'crediti') {
         require_once __DIR__ . '/_conti.php';
         if (in_array($evento, ['pagato', 'rimborsato'], true) && $registro['transazione'] !== '') {
@@ -177,7 +190,7 @@ function rigeneraDecori(string $pasta, string $destino): void {
         $c = (string)$p['conta'];
         if (!isset($por[$c]) || strcmp((string)$p['attivo_da'], (string)$por[$c]['attivo_da']) > 0) $por[$c] = $p;
     }
-    $lista = array_values(array_map(fn($p) => ['id' => $p['id'], 'conta' => $p['conta'], 'da' => $p['da'] ?? '', 'squadra' => $p['squadra'] ?? '', 'extra' => $p['extra'] ?? [], 'attivo_da' => $p['attivo_da'] ?? '', 'scade' => $p['scade']], $por));
+    $lista = array_values(array_map(fn($p) => ['id' => $p['id'], 'conta' => $p['conta'], 'da' => $p['da'] ?? '', 'squadra' => $p['squadra'] ?? '', 'extra' => $p['extra'] ?? [], 'attivo_da' => $p['attivo_da'] ?? '', 'scade' => $p['scade']] + (!empty($p['sp']) ? ['sp' => true] : []), $por));
     $tmp = "$destino.tmp";
     file_put_contents($tmp, json_encode(['agg' => gmdate('c'), 'decori' => $lista], JSON_UNESCAPED_UNICODE), LOCK_EX);
     rename($tmp, $destino);

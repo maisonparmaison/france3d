@@ -335,38 +335,34 @@ export class UI {
     this.selez = c;
     this.botaoCasa();
   }
-  // cartão da casa con interni (interni.js): o dono entra/compra, os outros visitam se já estiver arredata
-  // cartão "La tua casa" (um só, limpo): a própria casa = 🎨 Fuori + 🛋️ Dentro (990 💰 uma vez, para sempre) e, discreto,
-  // villa/castelo; casa de outra pessoa = 👀 Guarda dentro (se arredata) + 🎁 Regala una decorazione (490/990 💰)
+  // cartão "La tua casa" (03/12: com o pass). Própria casa com pass = 🎨 Fuori + 🛋️ Dentro e, discreto, villa/castelo;
+  // sem pass = 🎨 Prova fuori + ⭐ Pass; casa de outra pessoa = 👀 Guarda dentro (se arredata e com pass ativo)
   cartaCasa(c) {
-    const it = this.interni, ct = this.conto, dec = this.decori; if (!it) return '';
-    const p = ct?.p, cfg = ct?.cfg, mio = p?.conta === c.conta, haCasa = (p?.oggetti ?? []).includes('interni');
+    const it = this.interni, ct = this.conto; if (!it) return '';
+    const p = ct?.p, cfg = ct?.cfg, mio = p?.conta === c.conta, pass = !!ct?.passAttivo();
     const k = esc(c.conta);
     if (p?.proprietario && !mio) return `<div class="ms-card in-card nuova"><span class="ms-ic">🛠️</span><div class="ms-tx"><b>Essaie cette maison</b><small>Réservé au propriétaire : intérieur, extérieur, villa et château d’essai. La maison de @${k} ne change pas.</small></div><button data-ct="prova" data-v="${k}">Essayer</button></div>`;
-    if (mio || (!p && this.minha === c.conta)) {
-      const prezzo = num(cfg?.interni?.prezzo ?? 990);
-      const corpo = !p ? `<small>Décore-la dedans et dehors · ${prezzo} 💰 · pour toujours</small><div class="casa-duo"><button data-ct="accedi">👤 Connexion</button></div>`
-        : haCasa ? `<small>Elle est à toi pour toujours : change-la quand tu veux.</small><div class="casa-duo"><button data-dp="fuori" data-v="${k}">🎨 Dehors</button><button data-interni="entra:${k}">🛋️ Dedans</button></div>`
-        : `<small>5 pièces à meubler + la façade, pour toujours · 10 meubles offerts</small><div class="casa-duo"><button data-dp="fuori" data-v="${k}">🎨 Essayer dehors</button><button data-interni="compra:${k}">🔑 ${prezzo} 💰</button></div>`;
+    if (mio || (!p?.conta && this.minha === c.conta)) {
+      const min = Math.min(...(cfg?.pass?.offerte ?? [{ prezzo: 4.99 }]).map(o => o.prezzo)), da = `${min.toFixed(2).replace('.', ',')} €`;
+      let corpo;
+      if (pass && mio) corpo = `<small>Avec ton pass ⭐ : change-la quand tu veux.</small><div class="casa-duo"><button data-dp="fuori" data-v="${k}">🎨 Dehors</button><button data-interni="entra:${k}">🛋️ Dedans</button></div>`;
+      else if (pass) corpo = `<small>Tu as le pass ⭐ : relie ton Instagram pour la meubler.</small><div class="casa-duo"><button data-ct="accedi">📸 Relier @${k}</button></div>`;
+      else corpo = `<small>Meuble-la dedans (5 pièces) et décore-la dehors · avec le ⭐ pass dès ${da}</small><div class="casa-duo"><button data-dp="fuori" data-v="${k}">🎨 Essayer dehors</button><button data-interni="compra:${k}">⭐ Pass</button></div>`;
       let extra = '';
-      if (p && cfg) {
+      if (pass && mio && cfg) {
         const own = new Set(p.oggetti ?? []), cat = id => cfg.catalogo?.find(x => x.id === id && x.vendita), cm = ct.castelloMio(), chip = [];
-        if (cat('villa') && !own.has('villa') && !own.has('castello')) chip.push(`<button class="sec" data-ct="compra" data-item="villa">🏡 Villa · ${num(cat('villa').prezzo)}</button>`);
+        if (cat('villa') && !own.has('villa') && !own.has('castello')) chip.push(`<button class="sec" data-ct="compra" data-item="villa">🏡 Villa</button>`);
         if (cat('castello') && !own.has('castello') && cm && !cm.chi) chip.push(`<button class="sec" data-ct="compra" data-item="castello">🏰 Château · libre !</button>`);
         if (chip.length) extra = `<div class="casa-duo piu">${chip.join('')}</div>`;
       }
       return `<div class="ms-card in-card casa-card"><span class="ms-ic">🏠</span><div class="ms-tx"><b>Ta maison</b>${corpo}${extra}</div></div>`;
     }
-    let out = '';
-    if (it.ha(c.conta)) out += `<div class="ms-card in-card"><span class="ms-ic">👀</span><div class="ms-tx"><b>Regarde dedans</b><small>La maison de @${k} est meublée</small></div><button data-interni="vedi:${k}">Entrer</button></div>`;
-    if (dec && !dec.prop.case.has(c.conta)) out += `<button class="regalo-btn" data-decora="${k}">🎁 Offre une décoration · ${num(dec.prezzoRegalo())} 💰</button>`;
-    return out;
+    return it.ha(c.conta) ? `<div class="ms-card in-card"><span class="ms-ic">👀</span><div class="ms-tx"><b>Regarde dedans</b><small>La maison de @${k} est meublée</small></div><button data-interni="vedi:${k}">Entrer</button></div>` : '';
   }
-  // cartão "🚶 Passeggia" (passeggio.js); grátis com conta
+  // cartão "🚶 Passeggia" (passeggio.js); grátis, sem conta
   cartaPasseggia(alvo, txt) {
     if (!this.passeggio) return '';
-    const dentro = !!this.conto?.p;
-    return `<div class="ms-card ps-card"><span class="ms-ic">🚶</span><div class="ms-tx"><b>Balade <span class="ps-new">NOUVEAU</span></b><small>${esc(txt)}${dentro ? '' : ' · il faut un compte (gratuit)'}</small></div><button data-passeggia="${esc(alvo)}">${this.passeggio.ativo ? 'Aller ici' : 'Commencer'}</button></div>`;
+    return `<div class="ms-card ps-card"><span class="ms-ic">🚶</span><div class="ms-tx"><b>Balade <span class="ps-new">GRATUIT</span></b><small>${esc(txt)}</small></div><button data-passeggia="${esc(alvo)}">${this.passeggio.ativo ? 'Aller ici' : 'Commencer'}</button></div>`;
   }
   definirMinha(conta) {
     this.minha = conta || null;
@@ -756,9 +752,10 @@ export class UI {
     const s = this.eventoAmico;
     if (!s) return;
     const iniziato = Date.now() >= Date.parse(s.da), cl = s.classifica ?? [];
+    const fine = ora(Date.parse(s.a)) === '00:00' ? 'minuit' : `${ora(Date.parse(s.a))} ${new Date(s.a).toLocaleDateString('fr-FR', { weekday: 'long', timeZone: 'Europe/Paris' })}`;
     this.abrir(`
       <h2>${esc(s.titolo ?? s.nome)}</h2>
-      <div class="sub">${iniziato ? 'jusqu’à minuit (heure de Paris)' : `de ${ora(Date.parse(s.da))} à minuit (heure de Paris)`}</div>
+      <div class="sub">${iniziato ? 'jusqu’à ' : `de ${ora(Date.parse(s.da))} à `}${fine} (heure de Paris)</div>
       <div class="carta meta"><b>Identifie dans les commentaires un ami qui n’a pas encore de maison : +${s.tag_nuovo} points.</b><small>S’il commente sa ville et reçoit sa maison : <b>+${s.recluta}</b> pour toi et <b>+${s.benvenuto}</b> pour lui. Seul le premier qui l’identifie compte, jusqu’à ${s.tag_giorno_max} amis chacun ; ceux qui ont déjà une maison ne comptent pas. Les points comptent aussi pour les élections de dimanche.</small></div>
       ${s.premio ? `<p class="intro">🏆 ${esc(s.premio)}</p>` : ''}
       <h3>🤝 Qui a amené le plus d’amis aujourd’hui${s.entrati ? ` · ${num(s.entrati)} arrivés` : ''}</h3>

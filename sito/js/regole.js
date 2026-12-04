@@ -140,7 +140,6 @@ export const COME_GUADAGNARE = p => [
   ['storia', 'Story avec notre @', `+${p.storia} (1 par jour) et maison en feu pendant 24 h`],
   ['post', 'Post dans le feed avec notre @', `+${p.post} (1 par jour) : identifie @francemaisonparmaison sur la photo`],
   ['mecenate', 'Mets ton commerce sur la carte', `+${p.mecenate} (+${p.misura} sur mesure) et badge Mécène : ta maison grandit, mais ça ne compte pas pour les élections`],
-  ['decoro', 'Décore ta maison', `+${p.decoro} tant qu’elle est décorée : ta maison grandit, mais ça ne compte pas pour les élections`],
   ['missione', 'Missions : Devine la ville', `+${p.missione} si tu trouves (1 par jour) · touche 🎮 Jeux`],
   ['missione_top', 'Classement des jeux', `top 3 de la semaine : +${REGOLE.missioni.premi.join('/+')} et titre de Champion`],
   ['casa', 'Avoir une maison', `+${p.casa}, une fois`],

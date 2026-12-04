@@ -109,7 +109,7 @@ export class Missioni {
       <div class="ms-card"><span class="ms-ic">🗺️</span><div class="ms-tx"><b>Devine la ville</b><small>${s?.numero ? `#${s.numero} · ` : ''}3 indices · 1 essai par jour · +${REGOLE.punti.missione} points si tu trouves</small></div>${btn}</div>
       <div class="ms-card"><span class="ms-ic">${EIFFEL}</span><div class="ms-tx"><b>Tour Eiffel <span class="ps-new">NOUVEAU</span></b><small>Empile les étages : dépasse les 324 m de la vraie tour et +${REGOLE.punti.missione} points · la 1ʳᵉ partie du jour compte</small></div>${!this.conta ? '<button disabled>Jouer</button>'
         : s?.pisa?.fine ? `<button class="sec" data-ms="pisa">${s.pisa.piani >= PISA_PIANI ? '🏆' : '🧱'} ${s.pisa.piani} étages</button>` : `<button data-ms="pisa"${s?.avviso ? ' disabled' : ''}>▶ Jouer</button>`}</div>
-      <div class="ms-card"><span class="ms-ic">🧭</span><div class="ms-tx"><b>Chasse au trésor</b><small>Promène-toi dans les villes avec ton personnage : chaque jour, un trésor par ville et un devant chaque boutique. Des crédits 💰 à gagner !</small></div><button data-ms="tesoro">🚶 Y aller</button></div>
+      <div class="ms-card"><span class="ms-ic">🚶</span><div class="ms-tx"><b>Promène-toi en France</b><small>Crée ton personnage et marche dans les rues de n’importe quelle ville. Gratuit, sans compte !</small></div><button data-ms="tesoro">🚶 Y aller</button></div>
       ${stato}${serie}
       <h3>🏆 Classement de la semaine</h3>
       <p class="nota">Se termine ${ora(fim) === '21:00' ? 'dimanche à 21 h' : `le ${new Date(fim).toLocaleDateString('fr-FR', { timeZone: 'Europe/Paris', day: 'numeric', month: 'long' })}`} · top 3 : ${premi} points pour la maison, le 1ᵉʳ devient <b>Champion des jeux</b> pendant une semaine.</p>
@@ -263,8 +263,7 @@ export class Missioni {
     if (d.ms === 'pisa_treno') return this.pisa.apri(true);
     if (d.ms === 'pisa_condividi') return this.pisa.condividi();
     if (d.ms === 'tesoro') {
-      const conto = this.ui.conto, mia = this.D.porConta.get(conto?.p?.conta) ?? this.D.porConta.get(this.conta);
-      if (!conto?.p) { this.ui.aviso('🧭 Connecte-toi à ton compte (c’est gratuit) pour la chasse au trésor.'); return conto?.apri(); }
+      const mia = this.D.porConta.get(this.ui.conto?.miaConta) ?? this.D.porConta.get(this.conta);   // passeggiata grátis, sem conta
       return this.ui.passeggio?.avvia(mia ? `casa:${mia.conta}` : `luogo:0`);
     }
     if (d.ms === 'copia') {

@@ -304,11 +304,10 @@ export class Interni {
   possiede(item) { return (this.ui.conto?.p?.oggetti ?? []).includes(item); }
   libero(t) { const m = (this.cfg.mobili ?? []).find(x => x.id === t); return m && (m.prezzo === 0 || this.possiede(`mob_${t}`)); }
 
-  // ---------- comprar a casa con interni (cartão da casa em ui.js) ----------
+  // ---------- casa con interni (cartão da casa em ui.js): vem com o pass ----------
   async compraCasa(conta) {
-    const conto = this.ui.conto, prezzo = this.cfg.interni?.prezzo ?? 990;
-    if (!conto?.p) { conto?.apri(); return; }
-    if (await conto.compra('interni', 'ta maison (dedans et dehors)', prezzo, 'Cinq pièces à meubler à l’intérieur et la façade à décorer dehors, pour toujours. Tout le monde pourra la visiter.')) this.apri(conta);
+    const conto = this.ui.conto; if (!conto) return;
+    if (await conto.compra('interni', 'ta maison dedans et dehors')) this.apri(conta);
   }
 
   // ---------- abrir / fechar ----------
@@ -906,7 +905,7 @@ export class Interni {
     b.classList.toggle('visita', !this.edita);
     if (!this.edita) {
       const tem = this.possiede('interni');
-      b.innerHTML = `<div class="in-visita">👀 Tu visites la maison de <b>@${esc(this.conta)}</b>${tem ? '' : `<button type="button" data-in="miacasa">🔑 Meuble la tienne · ${n(cfg.interni?.prezzo ?? 990)} 💰</button>`}</div>`;
+      b.innerHTML = `<div class="in-visita">👀 Tu visites la maison de <b>@${esc(this.conta)}</b>${tem ? '' : `<button type="button" data-in="miacasa">⭐ Meuble la tienne</button>`}</div>`;
       return;
     }
     const tab = this.tab ?? 'mobili', dove = this.stanza ? STANZA[this.stanza] : null;
@@ -926,7 +925,7 @@ export class Interni {
     const doveTx = `<small class="in-dove">${dove ? `${dove.ic} Va dans : <b>${dove.nome}</b>` : '🏠 Choisis une pièce en haut, sinon il va à la première place libre'}</small>`;
     const colTx = this.stanza ? `${STANZA[sid].ic} ${STANZA[sid].nome}` : '🏠 Toutes les pièces';
     b.classList.toggle('ridotta', !!this.ridotta);
-    b.innerHTML = `<div class="in-tabs"><button type="button" data-tab="mobili" class="${tab === 'mobili' ? 'on' : ''}">🛋️ Meubles</button><button type="button" data-tab="pacchetti" class="${tab === 'pacchetti' ? 'on' : ''}">📦 Packs</button><button type="button" data-tab="colori" class="${tab === 'colori' ? 'on' : ''}">🎨 Sols et murs</button><span class="in-saldo">💰 ${n(this.ui.conto?.p?.saldo ?? 0)}</span><button type="button" class="in-riduci" data-in="riduci" title="${this.ridotta ? 'Ouvrir le catalogue' : 'Réduire'}">${this.ridotta ? '▴' : '▾'}</button></div>
+    b.innerHTML = `<div class="in-tabs"><button type="button" data-tab="mobili" class="${tab === 'mobili' ? 'on' : ''}">🛋️ Meubles</button><button type="button" data-tab="colori" class="${tab === 'colori' ? 'on' : ''}">🎨 Sols et murs</button><button type="button" class="in-riduci" data-in="riduci" title="${this.ridotta ? 'Ouvrir le catalogue' : 'Réduire'}">${this.ridotta ? '▴' : '▾'}</button></div>
       <div class="in-corpo">${tab === 'mobili' ? `${doveTx}${mob}` : tab === 'pacchetti' ? `<div class="in-lista">${pac}</div>` : `<div class="in-col"><small>Sol · ${colTx}</small><div>${pav}</div><small>Murs · ${colTx}</small><div>${par}</div></div>`}</div>`;
     if (tab === 'mobili') this.desenharGriglia();
   }
@@ -937,7 +936,7 @@ export class Interni {
     const lista = (this.cfg.mobili ?? []).filter(m => PEG[m.id] && (q ? m.nome.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').includes(q) : this.cat === 'tutti' || (this.cat === 'nuovi' ? m.nuovo : m.cat === this.cat)));
     g.innerHTML = lista.map(m => {
       const ok = this.libero(m.id), parete = PEG[m.id]?.[2] === 'muro', varianti = VAR[m.id]?.length;
-      const prezzo = ok ? (m.prezzo === 0 ? 'Gratuit' : '✅ À toi') : `🔒 ${n(m.prezzo)} 💰`;
+      const prezzo = ok ? (m.prezzo === 0 ? 'Gratuit' : '✅ Pass') : '🔒 ⭐ Pass';
       return `<button type="button" class="in-art${ok ? '' : ' lock'}" data-mob="${m.id}"><img alt="" data-mini="${m.id}" src="${_mini.get(`${m.id}|0`) ?? ''}"><b>${esc(m.nome)}</b><em>${prezzo}</em>${m.nuovo ? '<i class="in-nuovo">NOUVEAU</i>' : ''}${parete || varianti ? `<small>${parete ? '🧱' : ''}${varianti ? ` 🎨${varianti}` : ''}</small>` : ''}</button>`;
     }).join('') || '<p class="in-vuoto">Aucun objet trouvé.</p>';
     cancelAnimationFrame(this._miniRaf);
@@ -949,7 +948,7 @@ export class Interni {
     const t = e.target.closest('button'); if (!t) return;
     const d = t.dataset;
     if (d.tab) { this.tab = d.tab; this.desenharBarra(); return; }
-    if (d.in === 'miacasa') { const mia = this.ui.conto?.p?.conta; this.chiudi(true); if (mia) this.ui.casa(this.D.porConta.get(mia)); else this.ui.conto?.apri(); return; }
+    if (d.in === 'miacasa') { const mia = this.ui.conto?.miaConta; this.chiudi(true); if (mia && this.D.porConta.get(mia)) this.ui.casa(this.D.porConta.get(mia)); else this.ui.conto?.apriPass('🛋️ Meuble ta maison : inclus dans le pass ⭐'); return; }
     if (d.pac) return this.compraPacchetto(d.pac);
     if (d.cat) { this.cat = d.cat; this.cerca = ''; this.desenharBarra(); return; }
     if (d.in === 'riduci') { this.ridotta = !this.ridotta; this.desenharBarra(); return; }

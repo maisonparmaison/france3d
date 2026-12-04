@@ -23,7 +23,28 @@
     "max": 5,
     "negozi": "tutti"
   },
-  "ricarica_aperta": true,
+  "pass": {
+    "aperto": true,
+    "offerte": [
+      {
+        "id": "p30",
+        "giorni": 30,
+        "prezzo": 4.99,
+        "offerta": "p30",
+        "checkout": "https://buy.stripe.com/7sY28tbl94JN9xo5Y6dQQ0k",
+        "etichetta": "le plus choisi"
+      },
+      {
+        "id": "p90",
+        "giorni": 90,
+        "prezzo": 9.99,
+        "offerta": "p90",
+        "checkout": "https://buy.stripe.com/eVqbJ31Kzccf3902LUdQQ0l",
+        "etichetta": "meilleur prix"
+      }
+    ]
+  },
+  "ricarica_aperta": false,
   "prima_ricarica": {
     "bonus": 100,
     "max": 1100

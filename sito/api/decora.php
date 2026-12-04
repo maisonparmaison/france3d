@@ -9,6 +9,9 @@ header('Cache-Control: no-store');
 function resposta(int $codigo, array $dados): void { http_response_code($codigo); echo json_encode($dados, JSON_UNESCAPED_UNICODE); exit; }
 function erro(string $msg): void { resposta(400, ['ok' => false, 'erro' => $msg]); }
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') resposta(405, ['ok' => false]);
+// 01/12 (Itália; FR 04/12): venda direta só com decora.diretta ligado, só para a própria casa e sem pontos ("sp")
+$neg = json_decode((string)@file_get_contents(__DIR__ . '/../data/negozio.json'), true) ?: [];
+if (empty($neg['decora']['diretta'])) erro('La vente directe est fermée pour le moment.');
 
 $pasta = CARTELLA . '/decori';
 if (!is_dir($pasta)) mkdir($pasta, 0750, true);
@@ -35,6 +38,7 @@ $SQUADRE = ['bianconero', 'nerazzurro', 'rossonero', 'azzurro', 'giallorosso', '
 $EFFETTI = $modo === 'regalo' ? ['oro', 'neon', 'corona', 'fuochi', 'campione', 'palloncini', 'cornice'] : ['oro', 'neon', 'corona', 'fuochi', 'campione', 'tricolore', 'cornice'];
 if ($squadra !== '' && ($modo === 'regalo' || !in_array($squadra, $SQUADRE, true))) erro('Couleurs non valides.');
 if (array_diff($extra, $EFFETTI)) erro('Effet non valide.');
+if ($modo === 'regalo') erro('Les cadeaux ne sont plus disponibles.');
 if ($squadra === '' && !$extra) erro('Choisis au moins un effet.');
 if (in_array('oro', $extra, true) && $squadra !== '') erro('Choisis la maison en or ou les couleurs de l’équipe, pas les deux.');
 
@@ -48,6 +52,6 @@ if (!isset($conte[$conta])) erro("@$conta n’a pas encore de maison sur la cart
 if ($modo === 'regalo' && !isset($conte[$da])) erro("@$da n’a pas encore de maison sur la carte.");
 
 $id = date('ymd') . '-' . bin2hex(random_bytes(4));
-$pedido = ['id' => $id, 'creato' => gmdate('c'), 'stato' => 'nuovo', 'modo' => $modo, 'conta' => $conta, 'da' => $modo === 'regalo' ? $da : '', 'squadra' => $squadra, 'extra' => $extra];
+$pedido = ['id' => $id, 'creato' => gmdate('c'), 'stato' => 'nuovo', 'modo' => $modo, 'conta' => $conta, 'da' => $modo === 'regalo' ? $da : '', 'squadra' => $squadra, 'extra' => $extra, 'sp' => true];
 file_put_contents("$pasta/$id.json", json_encode($pedido, JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT), LOCK_EX);
 resposta(200, ['ok' => true, 'id' => $id]);

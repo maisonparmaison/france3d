@@ -3,6 +3,7 @@
   "durata_giorni": 30,
   "decora": {
     "attivo": true,
+    "diretta": false,
     "prezzo": 499,
     "giorni": 30,
     "checkout": "https://buy.stripe.com/00wdRbfBp2BF9xo4U2dQQ0f"

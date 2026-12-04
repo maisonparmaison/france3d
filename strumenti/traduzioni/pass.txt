@@ -1,0 +1,613 @@
+Pares do PASS (04/12/2026: porta da Itália 03/12, crediti saíram). Uso: node strumenti/traduci.mjs <arquivo> strumenti/traduzioni/pass.txt
+@@ DE
+'Puoi decorare solo la tua casa.'
+@@ PARA
+'Tu ne peux décorer que ta maison.'
+@@ FIM
+@@ DE
+'Serve il pass per decorare la tua casa.'
+@@ PARA
+'Il faut le pass pour décorer ta maison.'
+@@ FIM
+@@ DE
+'È già incluso nel pass.' : 'Non serve comprarlo: è gratis.'
+@@ PARA
+'C’est déjà inclus dans le pass.' : 'Pas besoin de l’acheter : c’est gratuit.'
+@@ FIM
+@@ DE
+'Serve il pass attivo.'
+@@ PARA
+'Il faut un pass actif.'
+@@ FIM
+@@ DE
+"Il castello della regione {$regione['nome']} è già di @{$c['conta']}. Solo 1 per regione!"
+@@ PARA
+"Le château de la région {$regione['nome']} appartient déjà à @{$c['conta']}. Un seul par région !"
+@@ FIM
+@@ DE
+            ? "Ciao!\n\nGrazie! Il tuo pass è attivo fino al $fino. 🎉\n\nCon il pass hai: 🚲 bici, 🛵 Vespa e 🚗 auto, la tua casa da arredare dentro (5 stanze, tutti i mobili) e da decorare fuori, villa e castello.\n\n"
+              . (!empty($u['conta']) ? "La tua casa: @{$u['conta']}\n\n" : "Entra nel tuo account con questa email e collega il tuo Instagram per arredare la tua casa.\n\n")
+              . "Entra qui: https://maisonparmaison.com/#conto\n\nQuando il pass finisce, la tua casa torna normale sulla mappa ma tutto quello che hai arredato resta salvato: torna appena rinnovi.\n\nMaison par Maison\nhttps://maisonparmaison.com"
+            : "Ciao!\n\nIl pagamento del pass è stato rimborsato: abbiamo tolto $giorni giorni dal tuo pass.\n\nMaison par Maison\nhttps://maisonparmaison.com";
+        conti_smtp((string)$u['email'], $ric === 'pagato' ? "Pass attivo fino al $fino" : 'Rimborso del pass', $corpo);
+@@ PARA
+            ? "Bonjour !\n\nMerci ! Ton pass est actif jusqu’au $fino. 🎉\n\nAvec le pass, tu as : 🚲 vélo, 🛵 scooter et 🚗 voiture, ta maison à meubler dedans (5 pièces, tous les meubles) et à décorer dehors, villa et château.\n\n"
+              . (!empty($u['conta']) ? "Ta maison : @{$u['conta']}\n\n" : "Connecte-toi à ton compte avec cet e-mail et relie ton Instagram pour meubler ta maison.\n\n")
+              . "C’est ici : https://maisonparmaison.com/#conto\n\nQuand le pass se termine, ta maison redevient normale sur la carte, mais tout ce que tu as meublé reste enregistré : ça revient dès que tu renouvelles.\n\nFrance Maison par Maison\nhttps://maisonparmaison.com"
+            : "Bonjour !\n\nLe paiement du pass a été remboursé : nous avons retiré $giorni jours de ton pass.\n\nFrance Maison par Maison\nhttps://maisonparmaison.com";
+        conti_smtp((string)$u['email'], $ric === 'pagato' ? "Pass actif jusqu’au $fino" : 'Remboursement du pass', $corpo);
+@@ FIM
+@@ DE
+// ---------- pagamento do pass (chamado por hotmart.php) ----------
+@@ PARA
+// ---------- pagamento do pass (chamado por _pagamenti.php, webhook da Stripe) ----------
+@@ FIM
+@@ DE
+// O jogo é aberto (andar, personagem, roupas: grátis, sem conta). O pass (pagamento único na Hotmart, 30/90 dias,
+@@ PARA
+// O jogo é aberto (andar, personagem, roupas: grátis, sem conta). O pass (pagamento único na Stripe, 30/90 dias,
+@@ FIM
+@@ DE
+erro('I crediti non ci sono più: il gioco ora è gratis e per la casa e i veicoli c’è il pass.');
+@@ PARA
+erro('Les crédits n’existent plus : le jeu est maintenant gratuit, et pour la maison et les véhicules, il y a le pass.');
+@@ FIM
+@@ DE
+erro('Il pass arriva a breve!');
+@@ PARA
+erro('Le pass arrive bientôt !');
+@@ FIM
+@@ DE
+erro('Offerta non disponibile.');
+@@ PARA
+erro('Offre non disponible.');
+@@ FIM
+@@ DE
+erro('Account del proprietario: il pass è già attivo per le prove.');
+@@ PARA
+erro('Compte du propriétaire : le pass est déjà actif pour les tests.');
+@@ FIM
+@@ DE
+erro('Spunta la casella per avere il pass subito.');
+@@ PARA
+erro('Coche la case pour avoir le pass tout de suite.');
+@@ FIM
+@@ DE
+erro("@$conta non ha ancora una casa sulla mappa. Commenta la tua città sotto un nostro post per averla.");
+@@ PARA
+erro("@$conta n’a pas encore de maison sur la carte. Commente ta ville sous un de nos posts pour en avoir une.");
+@@ FIM
+@@ DE
+// se ninguém confirmou esse @ com o código CASA. Consenso à execução imediata (art. 59 Codice del Consumo): quadradinho.
+@@ PARA
+// se ninguém confirmou esse @ com o código MAISON. Consenso à execução imediata (art. L221-28, 13°, Code de la consommation): quadradinho.
+@@ FIM
+@@ DE
+'sck=c' . $id . '&email=' . rawurlencode((string)$u['email']);
+@@ PARA
+'client_reference_id=c' . $id . '&prefilled_email=' . rawurlencode((string)$u['email']);
+@@ FIM
+@@ DE
+// 01/12: venda direta só com decora.diretta ligado (produto ativo na Hotmart), só para a própria casa e sem pontos ("sp")
+@@ PARA
+// 01/12 (Itália; FR 04/12): venda direta só com decora.diretta ligado, só para a própria casa e sem pontos ("sp")
+@@ FIM
+@@ DE
+erro('La vendita diretta è chiusa in questo momento.');
+@@ PARA
+erro('La vente directe est fermée pour le moment.');
+@@ FIM
+@@ DE
+erro('I regali si fanno con i crediti, dal tuo account.');
+@@ PARA
+erro('Les cadeaux ne sont plus disponibles.');
+@@ FIM
+@@ DE
+erro('Questa casa per ora è chiusa.', 404);
+@@ PARA
+erro('Cette maison est fermée pour le moment.', 404);
+@@ FIM
+@@ DE
+erro('Serve il pass per arredare la tua casa. Quello che hai già arredato resta salvato.');
+@@ PARA
+erro('Il faut le pass pour meubler ta maison. Ce que tu as déjà meublé reste enregistré.');
+@@ FIM
+@@ DE
+// O pass (pagamento único na Hotmart: 30/90 dias, data/crediti.json "pass") libera veículos, a casa por dentro e por fora,
+@@ PARA
+// O pass (pagamento único na Stripe: 30/90 dias, data/crediti.json "pass") libera veículos, a casa por dentro e por fora,
+@@ FIM
+@@ DE
+toLocaleDateString('it-IT', { day: 'numeric', month: 'long' });
+@@ PARA
+toLocaleDateString('fr-FR', { day: 'numeric', month: 'long' });
+@@ FIM
+@@ DE
+`${g} ${g === 1 ? 'giorno' : 'giorni'}`
+@@ PARA
+`${g} ${g === 1 ? 'jour' : 'jours'}`
+@@ FIM
+@@ DE
+this.passAttivo() ? 'Il tuo pass' : 'Pass: casa e veicoli');
+@@ PARA
+this.passAttivo() ? 'Ton pass' : 'Pass : maison et véhicules');
+@@ FIM
+@@ DE
+      <div>🆓 <b>Gratis per tutti:</b> passeggia, crea il tuo personaggio e cambia vestiti quando vuoi</div>
+      <div>⭐ <b>Con il pass:</b></div>
+      <div>🚲 Bici, 🛵 Vespa, 🚗 auto e 🏎️ sportiva: viaggi da una città all’altra</div>
+      <div>🛋️ <b>La tua casa dentro:</b> 5 stanze e ${(this.cfg?.mobili ?? []).length || 70} mobili</div>
+      <div>🎨 <b>La tua casa fuori:</b> d’oro, neon, colori della squadra</div>
+      <div>🏡 Villa con piscina e 🏰 il castello della tua regione</div></div>`;
+@@ PARA
+      <div>🆓 <b>Gratuit pour tous :</b> promène-toi, crée ton personnage et change de vêtements quand tu veux</div>
+      <div>⭐ <b>Avec le pass :</b></div>
+      <div>🚲 Vélo, 🛵 scooter, 🚗 voiture et 🏎️ sportive : voyage d’une ville à l’autre</div>
+      <div>🛋️ <b>Ta maison dedans :</b> 5 pièces et ${(this.cfg?.mobili ?? []).length || 70} meubles</div>
+      <div>🎨 <b>Ta maison dehors :</b> en or, néon, couleurs de l’équipe</div>
+      <div>🏡 Villa avec piscine et 🏰 le château de ta région</div></div>`;
+@@ FIM
+@@ DE
+  // os botões do pass (30/90 dias; Hotmart: mínimo 3,90 € sem IVA)
+@@ PARA
+  // os botões do pass (30/90 dias, Payment Links da Stripe)
+@@ FIM
+@@ DE
+`<div class="ct-prima">⭐ <b>Il pass arriva a breve!</b><small>Intanto passeggia e crea il tuo personaggio: è tutto gratis.</small></div>`
+@@ PARA
+`<div class="ct-prima">⭐ <b>Le pass arrive bientôt !</b><small>En attendant, promène-toi et crée ton personnage : tout est gratuit.</small></div>`
+@@ FIM
+@@ DE
+<b>${o.giorni} giorni</b><span>${euro(o.prezzo)}</span><u>${euro(o.prezzo / o.giorni).replace(' €', '')} € al giorno</u>
+@@ PARA
+<b>${o.giorni} jours</b><span>${euro(o.prezzo)}</span><u>${euro(o.prezzo / o.giorni).replace(' €', '')} € par jour</u>
+@@ FIM
+@@ DE
+      <div class="ct-fiducia">🔒 Pagamento sicuro con Hotmart · 💳 Carta, PayPal, Klarna, SEPA<br>⚡ Si attiva subito · 🧾 Ricevuta via email · 🔁 Nessun rinnovo automatico</div>
+      <p class="ct-mini">Pagamento unico: finiti i giorni, la tua casa torna normale sulla mappa ma tutto quello che hai arredato resta salvato e torna quando rinnovi. Minorenne? Chiedi prima a un genitore. Il pass non dà punti, voti o cariche.</p>`;
+@@ PARA
+      <div class="ct-fiducia">🔒 Paiement sécurisé avec Stripe · 💳 Carte bancaire, Apple Pay, Google Pay<br>⚡ Actif tout de suite · 🧾 Reçu par e-mail · 🔁 Aucun renouvellement automatique</div>
+      <p class="ct-mini">Paiement unique : à la fin des jours, ta maison redevient normale sur la carte, mais tout ce que tu as meublé reste enregistré et revient quand tu renouvelles. Mineur ? Demande d’abord à un parent. Le pass ne donne ni points, ni votes, ni mandats.</p>`;
+@@ FIM
+@@ DE
+    return `<h2>⭐ Pass · casa e veicoli</h2>
+      <div class="sub">${this._motivo ? esc(this._motivo) : 'Il gioco è gratis. Il pass sblocca la tua casa e i veicoli.'}</div>
+@@ PARA
+    return `<h2>⭐ Pass · maison et véhicules</h2>
+      <div class="sub">${this._motivo ? esc(this._motivo) : 'Le jeu est gratuit. Le pass débloque ta maison et les véhicules.'}</div>
+@@ FIM
+@@ DE
+<div class="ms-tx"><b>Il tuo personaggio</b><small>Gratis, senza account</small></div><button data-ct="personaggio">${this.pg ? 'Modifica' : 'Crea'}</button>
+@@ PARA
+<div class="ms-tx"><b>Ton personnage</b><small>Gratuit, sans compte</small></div><button data-ct="personaggio">${this.pg ? 'Modifier' : 'Créer'}</button>
+@@ FIM
+@@ DE
+<h3 class="ct-h" id="ct-pass">⭐ Scegli il tuo pass</h3>
+@@ PARA
+<h3 class="ct-h" id="ct-pass">⭐ Choisis ton pass</h3>
+@@ FIM
+@@ DE
+<p class="nota">Hai già il pass? <button class="ct-link" data-ct="login">Entra con la tua email</button> · <a href="termini.html" class="link">Regole del pass</a></p>
+@@ PARA
+<p class="nota">Tu as déjà le pass ? <button class="ct-link" data-ct="login">Connecte-toi avec ton e-mail</button> · <a href="termini.html" class="link">Règles du pass</a></p>
+@@ FIM
+@@ DE
+`<div class="ct-prima">⭐ <b>Pass ${o.giorni} giorni · ${euro(o.prezzo)}</b><small>Entra con la tua email: è dove arriva la ricevuta e serve per arredare la tua casa.</small></div>`
+@@ PARA
+`<div class="ct-prima">⭐ <b>Pass ${o.giorni} jours · ${euro(o.prezzo)}</b><small>Connecte-toi avec ton e-mail : c’est là qu’arrive le reçu, et il sert pour meubler ta maison.</small></div>`
+@@ FIM
+@@ DE
+    if (this.passo === 'codice') return `<h2>📩 Controlla l’email</h2>
+      <div class="sub">Abbiamo mandato un codice di 6 cifre a <b>${esc(this.email)}</b></div>
+      <div class="ms-campo ct-cod"><input id="ct-cod" inputmode="numeric" autocomplete="one-time-code" maxlength="7" placeholder="123456" aria-label="Codice"></div>
+      <div class="bottoni"><button data-ct="entra">✅ Entra</button><button class="sec" data-ct="indietro">✏️ Cambia email</button></div>
+      <div class="ct-sicuro">⏳ Può arrivare dopo <b>1–2 minuti</b>. Guarda anche in <b>Spam</b> e <b>Promozioni</b>. Il codice vale 30 minuti: se ne arrivano due, funzionano tutti e due.</div>
+      <p class="nota">Non arriva ancora? <button class="ct-link" data-ct="codice" id="ct-rimanda">Mandamelo di nuovo</button></p>`;
+    return `<h2>👤 Entra con la tua email</h2>
+      <div class="sub">Ti mandiamo un codice. Niente password da ricordare.</div>
+@@ PARA
+    if (this.passo === 'codice') return `<h2>📩 Regarde tes e-mails</h2>
+      <div class="sub">On a envoyé un code à 6 chiffres à <b>${esc(this.email)}</b></div>
+      <div class="ms-campo ct-cod"><input id="ct-cod" inputmode="numeric" autocomplete="one-time-code" maxlength="7" placeholder="123456" aria-label="Code"></div>
+      <div class="bottoni"><button data-ct="entra">✅ Valider</button><button class="sec" data-ct="indietro">✏️ Changer d’e-mail</button></div>
+      <div class="ct-sicuro">⏳ Il peut arriver au bout de <b>1–2 minutes</b>. Regarde aussi dans les <b>Spams</b> et les <b>Promotions</b>. Le code est valable 30 minutes : si tu en reçois deux, les deux fonctionnent.</div>
+      <p class="nota">Toujours rien ? <button class="ct-link" data-ct="codice" id="ct-rimanda">Renvoie-le-moi</button></p>`;
+    return `<h2>👤 Connecte-toi avec ton e-mail</h2>
+      <div class="sub">On t’envoie un code. Pas de mot de passe à retenir.</div>
+@@ FIM
+@@ DE
+placeholder="la.tua@email.it" value="${esc(this.email)}" aria-label="Email"></div>
+      <div class="bottoni"><button data-ct="codice">📩 Mandami il codice</button><button class="sec" data-ct="annulla">Indietro</button></div>
+      <div class="ct-sicuro">🔒 <b>Accesso sicuro senza password:</b> nessuno può entrare senza il codice che arriva sulla tua email.</div>
+      <p class="nota">Usiamo l’email solo per farti entrare e per le ricevute. <a href="privacy.html#account" class="link">Privacy</a> · <a href="termini.html" class="link">Regole del pass</a></p>`;
+@@ PARA
+placeholder="ton.adresse@email.fr" value="${esc(this.email)}" aria-label="E-mail"></div>
+      <div class="bottoni"><button data-ct="codice">📩 Envoie-moi le code</button><button class="sec" data-ct="annulla">Retour</button></div>
+      <div class="ct-sicuro">🔒 <b>Connexion sécurisée sans mot de passe :</b> personne ne peut entrer sans le code qui arrive sur ton e-mail.</div>
+      <p class="nota">On utilise ton e-mail uniquement pour te connecter et pour les reçus. <a href="privacy.html#account" class="link">Confidentialité</a> · <a href="termini.html" class="link">Règles du pass</a></p>`;
+@@ FIM
+@@ DE
+    if (p.proprietario) stato = `<div class="ms-codice">🛠️ <b>Account del proprietario</b> (prova): pass sempre attivo, niente email.
+        Villa, castello e casa con interni restano solo tuoi: non toccano la casa del giocatore.
+        <br>Casa in prova: <b>${p.conta ? `@${esc(p.conta)}` : 'nessuna'}</b></div>`;
+    else if (this.passAttivo()) stato = `<div class="ct-saldo"><b>⭐ ${g}</b><span>${g === 1 ? 'giorno' : 'giorni'} di pass · fino al ${dataIt(p.pass.fino)}</span></div>`;
+    else stato = `<div class="ct-prima">⭐ <b>${p.pass?.fino ? `Il tuo pass è finito il ${dataIt(p.pass.fino)}` : 'Non hai ancora il pass'}</b><small>${p.pass?.fino ? 'La tua casa arredata è salvata: torna appena rinnovi.' : 'Sblocca la tua casa dentro e fuori e i veicoli.'}</small></div>`;
+@@ PARA
+    if (p.proprietario) stato = `<div class="ms-codice">🛠️ <b>Compte du propriétaire</b> (test) : pass toujours actif, pas d’e-mail.
+        Villa, château et maison avec intérieur restent à toi seul : ils ne touchent pas la maison du joueur.
+        <br>Maison en test : <b>${p.conta ? `@${esc(p.conta)}` : 'aucune'}</b></div>`;
+    else if (this.passAttivo()) stato = `<div class="ct-saldo"><b>⭐ ${g}</b><span>${g === 1 ? 'jour' : 'jours'} de pass · jusqu’au ${dataIt(p.pass.fino)}</span></div>`;
+    else stato = `<div class="ct-prima">⭐ <b>${p.pass?.fino ? `Ton pass s’est terminé le ${dataIt(p.pass.fino)}` : 'Tu n’as pas encore le pass'}</b><small>${p.pass?.fino ? 'Ta maison meublée est enregistrée : elle revient dès que tu renouvelles.' : 'Débloque ta maison dedans et dehors, et les véhicules.'}</small></div>`;
+@@ FIM
+@@ DE
+    if (p.proprietario) ig = `<div class="ms-chi"><label for="ct-conta">Prova con la casa di qualsiasi @ (il giocatore non perde niente)</label>
+        <div class="ms-campo"><span>@</span><input id="ct-conta" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="nome_instagram" value=""></div>
+        <div class="bottoni"><button data-ct="collega">Usa questa casa</button></div></div>`;
+    else if (p.conta) ig = `<div class="ms-ok">📸 La tua casa: <b>@${esc(p.conta)}</b>${this.passAttivo() ? ' <button class="ct-link" data-ct="miacasa">🔑 Entra</button>' : ''}</div>`;
+    else if (p.attesa) ig = `<div class="ms-codice">📸 Per collegare <b>@${esc(p.attesa.conta)}</b> commenta questo codice sotto un nostro post su Instagram:<br>
+        <span class="cod">${esc(p.attesa.codice)}</span><br><small>Il robot legge i commenti a turni: di solito ci vuole <b>qualche ora</b>. Poi il tuo account si collega da solo.</small>
+        <button data-ct="copia">📋 Copia il codice e apri Instagram</button></div>
+        <div class="bottoni"><button class="sec" data-ct="io">🔄 Controlla</button><button class="sec" data-ct="scollega">✏️ Cambia @</button></div>`;
+    else if (this.passAttivo()) ig = `<div class="ms-chi"><label for="ct-conta">📸 Collega il tuo Instagram per arredare la tua casa</label>
+        <div class="ms-campo"><span>@</span><input id="ct-conta" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="il_tuo_nome" value="${esc(p.pass?.conta ?? this.ui.minha ?? '')}"></div>
+        <div class="bottoni"><button data-ct="collega">Collega</button></div><small class="ct-mini">Serve una casa sulla mappa con quel nome.</small></div>`;
+@@ PARA
+    if (p.proprietario) ig = `<div class="ms-chi"><label for="ct-conta">Teste avec la maison de n’importe quel @ (le joueur ne perd rien)</label>
+        <div class="ms-campo"><span>@</span><input id="ct-conta" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="nom_instagram" value=""></div>
+        <div class="bottoni"><button data-ct="collega">Utiliser cette maison</button></div></div>`;
+    else if (p.conta) ig = `<div class="ms-ok">📸 Ta maison : <b>@${esc(p.conta)}</b>${this.passAttivo() ? ' <button class="ct-link" data-ct="miacasa">🔑 Entrer</button>' : ''}</div>`;
+    else if (p.attesa) ig = `<div class="ms-codice">📸 Pour relier <b>@${esc(p.attesa.conta)}</b>, commente ce code sous un de nos posts Instagram :<br>
+        <span class="cod">${esc(p.attesa.codice)}</span><br><small>Le robot lit les commentaires par tours : en général, ça prend <b>quelques heures</b>. Ensuite, ton compte se relie tout seul.</small>
+        <button data-ct="copia">📋 Copier le code et ouvrir Instagram</button></div>
+        <div class="bottoni"><button class="sec" data-ct="io">🔄 Vérifier</button><button class="sec" data-ct="scollega">✏️ Changer de @</button></div>`;
+    else if (this.passAttivo()) ig = `<div class="ms-chi"><label for="ct-conta">📸 Relie ton Instagram pour meubler ta maison</label>
+        <div class="ms-campo"><span>@</span><input id="ct-conta" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="ton_nom" value="${esc(p.pass?.conta ?? this.ui.minha ?? '')}"></div>
+        <div class="bottoni"><button data-ct="collega">Relier</button></div><small class="ct-mini">Il faut une maison sur la carte avec ce nom.</small></div>`;
+@@ FIM
+@@ DE
+<label for="ct-pass-conta">🏠 La tua casa sulla mappa (il tuo @ Instagram)</label>
+        <div class="ms-campo"><span>@</span><input id="ct-pass-conta" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="il_tuo_nome"
+@@ PARA
+<label for="ct-pass-conta">🏠 Ta maison sur la carte (ton @ Instagram)</label>
+        <div class="ms-campo"><span>@</span><input id="ct-pass-conta" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="ton_nom"
+@@ FIM
+@@ DE
+<small class="ct-mini">Così la tua casa si sblocca appena paghi. Puoi lasciarlo vuoto e collegarlo dopo.</small></div>`}
+      <label class="ct-subito"><input type="checkbox" id="ct-subito"> ⚡ Voglio il pass subito. So che, una volta attivato, perdo il diritto di recesso (in caso di rimborso il pass viene tolto).</label>
+@@ PARA
+<small class="ct-mini">Comme ça, ta maison se débloque dès que tu paies. Tu peux le laisser vide et la relier plus tard.</small></div>`}
+      <label class="ct-subito"><input type="checkbox" id="ct-subito"> ⚡ Je veux le pass tout de suite. Je reconnais qu’une fois activé, je renonce à mon droit de rétractation (en cas de remboursement, le pass est retiré).</label>
+@@ FIM
+@@ DE
+    return `<h2>⭐ Il tuo pass</h2><div class="sub">${esc(p.email)}</div>
+@@ PARA
+    return `<h2>⭐ Ton pass</h2><div class="sub">${esc(p.email)}</div>
+@@ FIM
+@@ DE
+<div class="ms-tx"><b>Il tuo personaggio</b><small>Vestiti e accessori: tutto gratis</small></div><button data-ct="personaggio">${this.pg ? 'Modifica' : 'Crea'}</button>
+@@ PARA
+<div class="ms-tx"><b>Ton personnage</b><small>Vêtements et accessoires : tout est gratuit</small></div><button data-ct="personaggio">${this.pg ? 'Modifier' : 'Créer'}</button>
+@@ FIM
+@@ DE
+${this.passAttivo() ? 'Aggiungi giorni' : 'Scegli il tuo pass'}</h3>
+@@ PARA
+${this.passAttivo() ? 'Ajouter des jours' : 'Choisis ton pass'}</h3>
+@@ FIM
+@@ DE
+      <div class="bottoni"><button class="sec" data-ct="esci">Esci</button><button class="sec" data-ct="esci_tutti">🔒 Esci da tutti i dispositivi</button></div>
+      <p class="nota"><a href="termini.html" class="link">Regole del pass</a></p>`;
+@@ PARA
+      <div class="bottoni"><button class="sec" data-ct="esci">Se déconnecter</button><button class="sec" data-ct="esci_tutti">🔒 Se déconnecter de tous les appareils</button></div>
+      <p class="nota"><a href="termini.html" class="link">Règles du pass</a></p>`;
+@@ FIM
+@@ DE
+`⭐ <b>Pass ${o.giorni} giorni</b> · <b>${euro(o.prezzo)}</b>${this.passAttivo() ? `<small>si aggiunge ai tuoi ${this.giorniPass()} giorni</small>` : ''}`;
+    box.querySelector('.ct-paga-btn').textContent = `🔒 Paga ${euro(o.prezzo)} con Hotmart`;
+@@ PARA
+`⭐ <b>Pass ${o.giorni} jours</b> · <b>${euro(o.prezzo)}</b>${this.passAttivo() ? `<small>s’ajoute à tes ${this.giorniPass()} jours</small>` : ''}`;
+    box.querySelector('.ct-paga-btn').textContent = `🔒 Payer ${euro(o.prezzo)} avec Stripe`;
+@@ FIM
+@@ DE
+: incluso nel pass ⭐`
+@@ PARA
+ : inclus dans le pass ⭐`
+@@ FIM
+@@ DE
+if (!confirm(`Vuoi ${nome}?${dopo ? `\n${dopo}` : ''}\n\nÈ incluso nel tuo pass.`)) return false;
+@@ PARA
+if (!confirm(`Tu veux ${nome} ?${dopo ? `\n${dopo}` : ''}\n\nC’est inclus dans ton pass.`)) return false;
+@@ FIM
+@@ DE
+console.log('codice di prova', j.dev_codice); }
+        else this.ui.aviso(j.gia ? '📩 Ti abbiamo appena mandato il codice: aspetta un minuto e guarda anche nello spam.' : '📩 Codice inviato! Guarda anche nello spam.');
+@@ PARA
+console.log('code de test', j.dev_codice); }
+        else this.ui.aviso(j.gia ? '📩 On vient de t’envoyer le code : attends une minute et regarde aussi dans les spams.' : '📩 Code envoyé ! Regarde aussi dans les spams.');
+@@ FIM
+@@ DE
+this.ui.aviso(this.passAttivo() ? '⭐ Bentornato! Il tuo pass è attivo.' : 'Benvenuto! 🎉');
+@@ PARA
+this.ui.aviso(this.passAttivo() ? '⭐ Content de te revoir ! Ton pass est actif.' : 'Bienvenue ! 🎉');
+@@ FIM
+@@ DE
+this.ui.aviso('Non ancora: il robot legge i commenti a turni, può volerci qualche ora.');
+@@ PARA
+this.ui.aviso('Pas encore : le robot lit les commentaires par tours, ça peut prendre quelques heures.');
+@@ FIM
+@@ DE
+const DOPO = { villa: 'La tua casa sulla mappa diventa una villa con piscina.', castello: 'La tua casa diventa il castello della tua regione. Solo 1 per regione!' };
+        const nome = id === 'castello' && this.castelloMio() ? `il Castello della regione ${this.castelloMio().regione}` : x.nome;
+@@ PARA
+const DOPO = { villa: 'Ta maison sur la carte devient une villa avec piscine.', castello: 'Ta maison devient le château de ta région. Un seul par région !' };
+        const nome = id === 'castello' && this.castelloMio() ? `le Château de la région ${this.castelloMio().regione}` : x.nome;
+@@ FIM
+@@ DE
+return this.ui.aviso('☝️ Spunta la casella per avere il pass subito.');
+@@ PARA
+return this.ui.aviso('☝️ Coche la case pour avoir le pass tout de suite.');
+@@ FIM
+@@ DE
+'<span class="badge regalo">🎁 Regalo da @${esc(d.da)} · per sempre</span>` : '<span class="badge regalo">✨ Decorata · per sempre</span>';
+@@ PARA
+'<span class="badge regalo">🎁 Cadeau de @${esc(d.da)} · pour toujours</span>` : '<span class="badge regalo">✨ Décorée · pour toujours</span>';
+@@ FIM
+@@ DE
+`<span class="badge regalo">🎁 Regalo da @${esc(d.da)} · per sempre</span>` : '<span class="badge regalo">✨ Decorata · per sempre</span>';
+@@ PARA
+`<span class="badge regalo">🎁 Cadeau de @${esc(d.da)} · pour toujours</span>` : '<span class="badge regalo">✨ Décorée · pour toujours</span>';
+@@ FIM
+@@ DE
+    if (p.sp) return `<span class="badge regalo">✨ Casa speciale · fino al ${dataCurta(p.scade)}</span>`;   // diretta 01/12: sem pontos
+    const pts = `+${this.punti} punti`;
+    return p.da ? `<span class="badge regalo">🎁 Regalo da @${esc(p.da)} · ${pts} · fino al ${dataCurta(p.scade)}</span>` : `<span class="badge regalo">✨ Casa speciale · ${pts} · fino al ${dataCurta(p.scade)}</span>`;
+@@ PARA
+    if (p.sp) return `<span class="badge regalo">✨ Maison spéciale · jusqu’au ${dataCurta(p.scade)}</span>`;   // diretta 01/12: sem pontos
+    const pts = `+${this.punti} points`;
+    return p.da ? `<span class="badge regalo">🎁 Cadeau de @${esc(p.da)} · ${pts} · jusqu’au ${dataCurta(p.scade)}</span>` : `<span class="badge regalo">✨ Maison spéciale · ${pts} · jusqu’au ${dataCurta(p.scade)}</span>`;
+@@ FIM
+@@ DE
+✨ Decora fuori · ${eur(this.cfg.prezzo)}<small>${this.cfg.giorni} giorni · senza account · solo estetica</small></button>`;
+  }
+  // venda direta ligada? (negozio.json decora.diretta: só com o produto ATIVO na Hotmart)
+@@ PARA
+✨ Décore dehors · ${eur(this.cfg.prezzo)}<small>${this.cfg.giorni} jours · sans compte · purement esthétique</small></button>`;
+  }
+  // venda direta ligada? (negozio.json decora.diretta; FR: desligada desde 04/12, o pass cobre a decoração)
+@@ FIM
+@@ DE
+      const nota = r.attiva ? (g <= 1 ? '⏳ Scade domani!' : `Scade tra ${g} giorni`) : '⌛ Scaduta';
+      return `<button class="decora-btn rinnova${r.attiva && g > 5 ? '' : ' urgente'}" data-dp="rinnova" data-v="${esc(casa.conta)}">🔄 Rinnova · +${this.cfg.giorni} giorni · ${eur(this.cfg.prezzo)}<small>${nota}</small></button>
+        <button class="decora-btn sec" data-decora="${esc(casa.conta)}" data-modo="mia">✨ Cambia decorazione</button>`;
+@@ PARA
+      const nota = r.attiva ? (g <= 1 ? '⏳ Expire demain !' : `Expire dans ${g} jours`) : '⌛ Expirée';
+      return `<button class="decora-btn rinnova${r.attiva && g > 5 ? '' : ' urgente'}" data-dp="rinnova" data-v="${esc(casa.conta)}">🔄 Renouveler · +${this.cfg.giorni} jours · ${eur(this.cfg.prezzo)}<small>${nota}</small></button>
+        <button class="decora-btn sec" data-decora="${esc(casa.conta)}" data-modo="mia">✨ Changer la décoration</button>`;
+@@ FIM
+@@ DE
+    return eMinha ? `<button class="decora-btn" data-decora="${esc(casa.conta)}" data-modo="mia">✨ Decora la tua casa<small>+${this.punti} punti finché è decorata</small></button>`
+      : `<button class="decora-btn" data-decora="${esc(casa.conta)}">🎁 Fai un regalo a @${esc(casa.conta)}<small>+${this.punti} punti alla sua casa</small></button>`;
+@@ PARA
+    return eMinha ? `<button class="decora-btn" data-decora="${esc(casa.conta)}" data-modo="mia">✨ Décore ta maison<small>+${this.punti} points tant qu’elle est décorée</small></button>`
+      : `<button class="decora-btn" data-decora="${esc(casa.conta)}">🎁 Fais un cadeau à @${esc(casa.conta)}<small>+${this.punti} points pour sa maison</small></button>`;
+@@ FIM
+@@ DE
+testo.textContent = '⭐ Pass casa e veicoli';
+@@ PARA
+testo.textContent = '⭐ Pass maison et véhicules';
+@@ FIM
+@@ DE
+      const base = this.ui?.conto?.passAttivo() ? ['⭐ Il tuo pass', '🛋️ Arreda la tua casa', '🛵 Bici, Vespa e auto'] : ['⭐ Pass casa e veicoli', `⭐ Pass da ${da()}`, '🛋️ Arreda la tua casa', '🛵 Bici, Vespa e auto', '🏰 Villa e castello'];
+      return r && (!r.attiva || this.giorniA(r.scade) <= 5) ? ['🔄 Rinnova la casa', ...base] : base;
+@@ PARA
+      const base = this.ui?.conto?.passAttivo() ? ['⭐ Ton pass', '🛋️ Meuble ta maison', '🛵 Vélo, scooter et voiture'] : ['⭐ Pass maison et véhicules', `⭐ Pass dès ${da()}`, '🛋️ Meuble ta maison', '🛵 Vélo, scooter et voiture', '🏰 Villa et château'];
+      return r && (!r.attiva || this.giorniA(r.scade) <= 5) ? ['🔄 Renouvelle ta maison', ...base] : base;
+@@ FIM
+@@ DE
+const seli = ['NOVITÀ', 'GIOCO GRATIS', '30 O 90 GIORNI'];
+@@ PARA
+const seli = ['NOUVEAU', 'JEU GRATUIT', '30 OU 90 JOURS'];
+@@ FIM
+@@ DE
+      <h2>Rendi speciale la tua casa ✨</h2>
+      <div class="sub">Provala <b>gratis</b> qui sulla mappa. Con il ⭐ pass resta sulla tua casa e la arredi anche dentro.</div>
+@@ PARA
+      <h2>Rends ta maison spéciale ✨</h2>
+      <div class="sub">Essaie <b>gratuitement</b> ici sur la carte. Avec le ⭐ pass, ça reste sur ta maison et tu la meubles aussi dedans.</div>
+@@ FIM
+@@ DE
+<span><b>La mia casa</b><small>Colori della tua squadra, casa d’oro, neon, corona…</small></span>
+@@ PARA
+<span><b>Ma maison</b><small>Couleurs de ton équipe, maison en or, néon, couronne…</small></span>
+@@ FIM
+@@ DE
+<div class="regola">✅ Solo estetica: le decorazioni non danno punti. Presidente e Sindaci li sceglie sempre chi gioca.</div>
+@@ PARA
+<div class="regola">✅ Purement esthétique : les décorations ne donnent pas de points. Le Président et les maires, ce sont toujours les joueurs qui les choisissent.</div>
+@@ FIM
+@@ DE
+await conto.compra('interni', 'la tua casa decorata dentro e fuori');
+@@ PARA
+await conto.compra('interni', 'ta maison décorée dedans et dehors');
+@@ FIM
+@@ DE
+this.ui.aviso(`📸 Collega @${ed.casa.conta} al tuo account per salvarla.`);
+@@ PARA
+this.ui.aviso(`📸 Relie @${ed.casa.conta} à ton compte pour l’enregistrer.`);
+@@ FIM
+@@ DE
+this.ui.aviso(mia ? '✨ La tua casa è decorata!' : `🎁 Regalo consegnato a @${casa.conta}!`);
+@@ PARA
+this.ui.aviso(mia ? '✨ Ta maison est décorée !' : `🎁 Cadeau livré à @${casa.conta} !`);
+@@ FIM
+@@ DE
+    const tit = pass ? '✅ Salva' : '⭐ Salva con il pass', sub = pass ? 'puoi cambiarla quando vuoi' : 'dentro e fuori, veicoli, villa e castello · 30 o 90 giorni';
+    $('#dec-conto').innerHTML = `<button class="paga-dec" data-dp="salva" ${n || pass ? '' : 'disabled'}>${n || pass ? tit : 'Scegli almeno un effetto'}<small>${sub}</small></button>
+      <p class="nota" style="text-align:center;margin-top:6px">Solo estetica: la decorazione non dà punti.</p>`;
+@@ PARA
+    const tit = pass ? '✅ Enregistrer' : '⭐ Enregistrer avec le pass', sub = pass ? 'tu peux la changer quand tu veux' : 'dedans et dehors, véhicules, villa et château · 30 ou 90 jours';
+    $('#dec-conto').innerHTML = `<button class="paga-dec" data-dp="salva" ${n || pass ? '' : 'disabled'}>${n || pass ? tit : 'Choisis au moins un effet'}<small>${sub}</small></button>
+      <p class="nota" style="text-align:center;margin-top:6px">Purement esthétique : la décoration ne donne pas de points.</p>`;
+@@ FIM
+@@ DE
+      <h2>${ed.rinnovo ? 'Rinnova la tua casa 🔄' : 'Quasi fatto! 🔒'}</h2>
+      <div class="sub">${ed.modo === 'regalo' ? `Regalo per @${esc(ed.casa.conta)} da @${esc(ed.da)}` : `Casa di @${esc(ed.casa.conta)}`} · ${n} ${n === 1 ? 'effetto' : 'effetti'} · ${this.cfg.giorni} giorni · <b>${eur(this.cfg.prezzo)}</b></div>
+      <div class="vantaggio-dec">✨ Solo estetica, niente punti · ${p ? `scade il ${dataCurta(p.scade)} → <b>nuova scadenza ${dataCurta(fine)}</b>` : `visibile a tutti fino al <b>${dataCurta(fine)}</b>`}</div>
+      <label class="consenso-dec"><input type="checkbox" id="dec-ok"><span>Voglio che la decorazione si attivi subito dopo il pagamento. Ho letto la <a href="privacy.html#decorazioni" target="_blank" rel="noopener">privacy</a>.</span></label>
+      <div class="regola">👨‍👩‍👧 Hai meno di 18 anni? Chiedi a un genitore prima di pagare.</div>
+      <button class="paga-dec" data-dp="paga" style="margin-top:12px">Vai al pagamento sicuro · ${eur(this.cfg.prezzo)}<small>carta, PayPal, Google Pay · con Hotmart</small></button>
+      <div class="bottoni"><button class="sec" data-dp="indietro">← torna</button></div>`);
+@@ PARA
+      <h2>${ed.rinnovo ? 'Renouvelle ta maison 🔄' : 'Presque fini ! 🔒'}</h2>
+      <div class="sub">${ed.modo === 'regalo' ? `Cadeau pour @${esc(ed.casa.conta)} de @${esc(ed.da)}` : `Maison de @${esc(ed.casa.conta)}`} · ${n} ${n === 1 ? 'effet' : 'effets'} · ${this.cfg.giorni} jours · <b>${eur(this.cfg.prezzo)}</b></div>
+      <div class="vantaggio-dec">✨ Purement esthétique, pas de points · ${p ? `expire le ${dataCurta(p.scade)} → <b>nouvelle échéance ${dataCurta(fine)}</b>` : `visible par tous jusqu’au <b>${dataCurta(fine)}</b>`}</div>
+      <label class="consenso-dec"><input type="checkbox" id="dec-ok"><span>Je veux que la décoration s’active tout de suite après le paiement et je renonce à mon droit de rétractation. J’ai lu la <a href="privacy.html#decorazioni" target="_blank" rel="noopener">politique de confidentialité</a>.</span></label>
+      <div class="regola">👨‍👩‍👧 Tu as moins de 18 ans ? Demande à un parent avant de payer.</div>
+      <button class="paga-dec" data-dp="paga" style="margin-top:12px">Paiement sécurisé · ${eur(this.cfg.prezzo)}<small>carte bancaire, Apple Pay, Google Pay · avec Stripe</small></button>
+      <div class="bottoni"><button class="sec" data-dp="indietro">← retour</button></div>`);
+@@ FIM
+@@ DE
+if (!this.diretta) return this.ui.aviso('La vendita diretta è chiusa in questo momento.');
+@@ PARA
+if (!this.diretta) return this.ui.aviso('La vente directe est fermée pour le moment.');
+@@ FIM
+@@ DE
+      <h2>${regalo ? 'Regalo consegnato! 🎁' : 'Fatto! La tua casa brilla ✨'}</h2>
+      <div class="sub">${regalo ? `@${esc(casa.conta)} lo vede appena apre la mappa. Mandagli la storia e taggalo! 👇` : `Ora la vedono tutti sulla mappa, fino al ${dataCurta(p.scade)}.`}</div>
+      <div class="anteprima vuota" id="dec-img">preparo la storia…</div>
+      <div class="bottoni"><button class="sec" data-dp="home">✨ Decora un’altra casa</button></div>`);
+@@ PARA
+      <h2>${regalo ? 'Cadeau livré ! 🎁' : 'C’est fait ! Ta maison brille ✨'}</h2>
+      <div class="sub">${regalo ? `@${esc(casa.conta)} le voit dès qu’il ouvre la carte. Envoie-lui la story et identifie-le ! 👇` : `Maintenant, tout le monde la voit sur la carte, jusqu’au ${dataCurta(p.scade)}.`}</div>
+      <div class="anteprima vuota" id="dec-img">je prépare la story…</div>
+      <div class="bottoni"><button class="sec" data-dp="home">✨ Décorer une autre maison</button></div>`);
+@@ FIM
+@@ DE
+await conto.compra('interni', 'la tua casa dentro e fuori')
+@@ PARA
+await conto.compra('interni', 'ta maison dedans et dehors')
+@@ FIM
+@@ DE
+👀 Stai visitando la casa di <b>@${esc(this.conta)}</b>${tem ? '' : `<button type="button" data-in="miacasa">⭐ Arreda la tua</button>`}
+@@ PARA
+👀 Tu visites la maison de <b>@${esc(this.conta)}</b>${tem ? '' : `<button type="button" data-in="miacasa">⭐ Meuble la tienne</button>`}
+@@ FIM
+@@ DE
+class="${tab === 'mobili' ? 'on' : ''}">🛋️ Arredi</button><button type="button" data-tab="colori" class="${tab === 'colori' ? 'on' : ''}">🎨 Pavimenti e pareti</button>
+@@ PARA
+class="${tab === 'mobili' ? 'on' : ''}">🛋️ Meubles</button><button type="button" data-tab="colori" class="${tab === 'colori' ? 'on' : ''}">🎨 Sols et murs</button>
+@@ FIM
+@@ DE
+const prezzo = ok ? (m.prezzo === 0 ? 'Gratis' : '✅ Pass') : '🔒 ⭐ Pass';
+@@ PARA
+const prezzo = ok ? (m.prezzo === 0 ? 'Gratuit' : '✅ Pass') : '🔒 ⭐ Pass';
+@@ FIM
+@@ DE
+this.ui.conto?.apriPass('🛋️ Arreda la tua casa: inclusa nel pass ⭐');
+@@ PARA
+this.ui.conto?.apriPass('🛋️ Meuble ta maison : inclus dans le pass ⭐');
+@@ FIM
+@@ DE
+${ho ? (this.mezzoId === id ? '✅ in uso' : 'pronto') : '⭐ Pass'}</small>
+@@ PARA
+${ho ? (this.mezzoId === id ? '✅ utilisé' : 'prêt') : '⭐ Pass'}</small>
+@@ FIM
+@@ DE
+    this.menu(`<h4>Come ti muovi?</h4><button type="button" class="ps-opz${!this.mezzoId ? ' on' : ''}" data-m="usa" data-v=""><span>🚶</span><b>A piedi</b><small>gratis</small></button>${righe}
+      <p>Con un veicolo vai più veloce e con la 🛣️ strada ti porta da solo in qualsiasi città. ${own.length ? 'Tutti inclusi nel tuo pass ⭐.' : 'Tutti i veicoli sono inclusi nel ⭐ pass.'}</p>`);
+@@ PARA
+    this.menu(`<h4>Comment tu te déplaces ?</h4><button type="button" class="ps-opz${!this.mezzoId ? ' on' : ''}" data-m="usa" data-v=""><span>🚶</span><b>À pied</b><small>gratuit</small></button>${righe}
+      <p>Avec un véhicule, tu vas plus vite, et la 🛣️ route t’emmène toute seule dans n’importe quelle ville. ${own.length ? 'Tous inclus dans ton pass ⭐.' : 'Tous les véhicules sont inclus dans le ⭐ pass.'}</p>`);
+@@ FIM
+@@ DE
+${id === 'negozio' ? '<i class="ps-new">GRATIS</i>' : ''}
+@@ PARA
+${id === 'negozio' ? '<i class="ps-new">GRATUIT</i>' : ''}
+@@ FIM
+@@ DE
+[['corpo', '🧍 Corpo'], ['capelli', '💇 Capelli'], ['vestiti', '👕 Vestiti'], ['negozio', '✨ Accessori']]
+@@ PARA
+[['corpo', '🧍 Corps'], ['capelli', '💇 Cheveux'], ['vestiti', '👕 Vêtements'], ['negozio', '✨ Accessoires']]
+@@ FIM
+@@ DE
+<h3 class="ct-h">Colore</h3>${sw('colCap', OPZ.colCap)}` : ''}<p class="ct-mini">💇 Altri capelli speciali in ✨ Accessori.</p>
+@@ PARA
+<h3 class="ct-h">Couleur</h3>${sw('colCap', OPZ.colCap)}` : ''}<p class="ct-mini">💇 D’autres coiffures spéciales dans ✨ Accessoires.</p>
+@@ FIM
+@@ DE
+<h3 class="ct-h">Maglia</h3>
+@@ PARA
+<h3 class="ct-h">Haut</h3>
+@@ FIM
+@@ DE
+${pg.gonna ? 'Gonna' : 'Pantaloni'}
+@@ PARA
+${pg.gonna ? 'Jupe' : 'Pantalon'}
+@@ FIM
+@@ DE
+">👖 Pantaloni</button>
+@@ PARA
+">👖 Pantalon</button>
+@@ FIM
+@@ DE
+">👗 Gonna</button>
+@@ PARA
+">👗 Jupe</button>
+@@ FIM
+@@ DE
+<h3 class="ct-h">Scarpe</h3>
+@@ PARA
+<h3 class="ct-h">Chaussures</h3>
+@@ FIM
+@@ DE
+⚽ Colori della maglia
+@@ PARA
+⚽ Couleurs du maillot
+@@ FIM
+@@ DE
+<p class="ct-mini">I capi di ✨ Accessori prendono i colori che scegli qui.</p>
+@@ PARA
+<p class="ct-mini">Les vêtements de ✨ Accessoires prennent les couleurs que tu choisis ici.</p>
+@@ FIM
+@@ DE
+'👕 Indossa tutto'
+@@ PARA
+'👕 Tout porter'
+@@ FIM
+@@ DE
+<p class="ct-mini">🆓 Tutto gratis: tocca per indossarlo, tocca di nuovo per toglierlo. ${own} capi da provare.</p>
+@@ PARA
+<p class="ct-mini">🆓 Tout est gratuit : touche pour le porter, touche encore pour l’enlever. ${own} articles à essayer.</p>
+@@ FIM
+@@ DE
+<h2>🧍 ${this.prima ? 'Crea il tuo personaggio' : 'Il tuo personaggio'}</h2>
+      <div class="sub">${this.prima ? 'Così passeggi per le città. Tutto gratis.' : 'Corpo, faccia, capelli, vestiti, outfit e accessori: tutto gratis.'}</div>
+@@ PARA
+<h2>🧍 ${this.prima ? 'Crée ton personnage' : 'Ton personnage'}</h2>
+      <div class="sub">${this.prima ? 'C’est lui qui se promène dans les villes. Tout est gratuit.' : 'Corps, visage, cheveux, vêtements, tenues et accessoires : tout est gratuit.'}</div>
+@@ FIM
+@@ DE
+      if (pass && mio) corpo = `<small>Con il tuo pass ⭐: cambiala quando vuoi.</small><div class="casa-duo"><button data-dp="fuori" data-v="${k}">🎨 Fuori</button><button data-interni="entra:${k}">🛋️ Dentro</button></div>`;
+      else if (pass) corpo = `<small>Hai il pass ⭐: collega il tuo Instagram per arredarla.</small><div class="casa-duo"><button data-ct="accedi">📸 Collega @${k}</button></div>`;
+      else corpo = `<small>Arredala dentro (5 stanze) e decorala fuori · con il ⭐ pass da ${da}</small><div class="casa-duo"><button data-dp="fuori" data-v="${k}">🎨 Prova fuori</button><button data-interni="compra:${k}">⭐ Pass</button></div>`;
+@@ PARA
+      if (pass && mio) corpo = `<small>Avec ton pass ⭐ : change-la quand tu veux.</small><div class="casa-duo"><button data-dp="fuori" data-v="${k}">🎨 Dehors</button><button data-interni="entra:${k}">🛋️ Dedans</button></div>`;
+      else if (pass) corpo = `<small>Tu as le pass ⭐ : relie ton Instagram pour la meubler.</small><div class="casa-duo"><button data-ct="accedi">📸 Relier @${k}</button></div>`;
+      else corpo = `<small>Meuble-la dedans (5 pièces) et décore-la dehors · avec le ⭐ pass dès ${da}</small><div class="casa-duo"><button data-dp="fuori" data-v="${k}">🎨 Essayer dehors</button><button data-interni="compra:${k}">⭐ Pass</button></div>`;
+@@ FIM
+@@ DE
+<b>Passeggia <span class="ps-new">GRATIS</span></b><small>${esc(txt)}</small></div><button data-passeggia="${esc(alvo)}">${this.passeggio.ativo ? 'Vai qui' : 'Inizia'}</button>
+@@ PARA
+<b>Balade <span class="ps-new">GRATUIT</span></b><small>${esc(txt)}</small></div><button data-passeggia="${esc(alvo)}">${this.passeggio.ativo ? 'Aller ici' : 'Commencer'}</button>
+@@ FIM
+@@ DE
+    const fine = ora(Date.parse(s.a)) === '00:00' ? 'a mezzanotte' : `alle ${ora(Date.parse(s.a))} di ${new Date(s.a).toLocaleDateString('it-IT', { weekday: 'long', timeZone: 'Europe/Paris' })}`;
+@@ PARA
+    const fine = ora(Date.parse(s.a)) === '00:00' ? 'minuit' : `${ora(Date.parse(s.a))} ${new Date(s.a).toLocaleDateString('fr-FR', { weekday: 'long', timeZone: 'Europe/Paris' })}`;
+@@ FIM
+@@ DE
+      <div class="sub">${iniziato ? '' : `dalle ${ora(Date.parse(s.da))} `}fino ${fine} (ora di Roma)</div>
+      <div class="carta meta"><b>Tagga nei commenti un amico che non ha ancora la casa: +${s.tag_nuovo} punti.</b><small>Se commenta la sua città e prende la casa: <b>+${s.recluta}</b> a te e <b>+${s.benvenuto}</b> a lui. Vale solo il primo che lo tagga, fino a ${s.tag_giorno_max} amici a testa; chi ha già la casa non conta. I punti contano anche per le elezioni di domenica.</small></div>
+@@ PARA
+      <div class="sub">${iniziato ? 'jusqu’à ' : `de ${ora(Date.parse(s.da))} à `}${fine} (heure de Paris)</div>
+      <div class="carta meta"><b>Identifie dans les commentaires un ami qui n’a pas encore de maison : +${s.tag_nuovo} points.</b><small>S’il commente sa ville et reçoit sa maison : <b>+${s.recluta}</b> pour toi et <b>+${s.benvenuto}</b> pour lui. Seul le premier qui l’identifie compte, jusqu’à ${s.tag_giorno_max} amis chacun ; ceux qui ont déjà une maison ne comptent pas. Les points comptent aussi pour les élections de dimanche.</small></div>
+@@ FIM

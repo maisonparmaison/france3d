@@ -6,6 +6,7 @@
 //   node strumenti/stripe-links.mjs --natale        também os links do Noël (locale/natale/links.json)
 //   node strumenti/stripe-links.mjs --prezzo pieno  lojas pelo preço cheio (padrão: lancio = preço de lançamento)
 //   node strumenti/stripe-links.mjs --lista         só mostra o que já foi criado
+//   node strumenti/stripe-links.mjs --desativa-ricariche   desliga na Stripe os links das recargas de crediti (04/12)
 // Rodar de novo não duplica: o que já existe (config/stripe-links-<test|live>.json) é reaproveitado.
 // Chave sk_test_ = modo teste (cartão 4242 4242 4242 4242); sk_live_ = de verdade. Os links do modo em uso vão para o site.
 import fs from 'node:fs';
@@ -61,7 +62,11 @@ const volta = (hash = '') => ({ type: 'redirect', redirect: { url: `${SITE}/${ha
 const msg = txt => ({ type: 'hosted_confirmation', hosted_confirmation: { custom_message: txt } });
 const MSG_NEG = 'Merci ! Paiement reçu. Nous vérifions ton commerce et il apparaît sur la carte sous 24 heures. Reçu envoyé par e-mail.';
 const itens = [];
-for (const p of cred.pacchi) itens.push({ chave: `crediti.${p.id}`, nome: `Recharge ${fmt(p.crediti)} crédits`, desc: 'Crédits pour France Maison par Maison (carte 3D)', cent: Math.round(p.prezzo * 100),
+// PASS (04/12): pagamento único, 30/90 dias (crediti.json pass.offerte; webhook: prodotto=pass, offerta=p30/p90)
+for (const o of cred.pass?.offerte ?? []) itens.push({ chave: `pass.${o.id}`, nome: `Pass maison et véhicules · ${o.giorni} jours`, desc: 'Pass France Maison par Maison (carte 3D) : paiement unique, sans renouvellement automatique', cent: Math.round(o.prezzo * 100),
+  meta: { prodotto: 'pass', offerta: o.id }, fim: volta('#conto'), grava: url => { o.checkout = url; } });
+// recargas: fechadas desde 04/12 (o pass substituiu os crediti). --desativa-ricariche desliga os links na Stripe.
+if (cred.ricarica_aperta) for (const p of cred.pacchi) itens.push({ chave: `crediti.${p.id}`, nome: `Recharge ${fmt(p.crediti)} crédits`, desc: 'Crédits pour France Maison par Maison (carte 3D)', cent: Math.round(p.prezzo * 100),
   meta: { prodotto: 'crediti', offerta: p.id }, fim: volta('#conto'), grava: url => { p.checkout = url; delete p.hotmart; } });
 for (const pl of neg.piani) {
   for (const prod of ['negozio', 'cartellone']) {
@@ -88,6 +93,16 @@ if (args.includes('--lista')) {
   console.log(`modo ${MODO}`);
   for (const it of itens) console.log(`${feitos[it.chave] ? '✔' : '·'} ${it.chave.padEnd(32)} ${(it.cent / 100).toFixed(2).padStart(7)} €  ${feitos[it.chave]?.url ?? '(falta criar)'}`);
   process.exit(0);
+}
+
+if (args.includes('--desativa-ricariche')) {
+  for (const [k, f] of Object.entries(feitos).filter(([k]) => k.startsWith('crediti.'))) {
+    if (f.ativo === false) { console.log(`  = ${k} já desativado`); continue; }
+    await api(`payment_links/${f.link}`, { active: false });
+    f.ativo = false; f.desativado_em = new Date().toISOString();
+    fs.writeFileSync(arqFeitos, JSON.stringify(feitos, null, 2));
+    console.log(`  - ${k.padEnd(32)} desativado (${f.url})`);
+  }
 }
 
 // ---------- cria o que falta ----------
